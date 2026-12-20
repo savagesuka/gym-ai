@@ -1,0 +1,211 @@
+{
+  "version": "1.0",
+  "description": "Seed-набор K-3: 10 запросов для черновой проверки поиска на data/seed/. Формат совпадает с data/eval/retrieval_queries.json (D-6): id, query, category, relevant[{kind, id, grade}], notes. id существуют в data/seed/exercises.json или data/seed/kb/**.",
+  "queries": [
+    {
+      "id": "tq01",
+      "query": "жим лёжа",
+      "category": "exercise_by_muscle",
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "barbell_bench_press",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_bench_press",
+          "grade": 1
+        }
+      ],
+      "notes": "«жим лёжа» — алиас barbell_bench_press; гантельный вариант — grade 1."
+    },
+    {
+      "id": "tq02",
+      "query": "присед со штангой",
+      "category": "equipment",
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "barbell_back_squat",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "goblet_squat",
+          "grade": 1
+        },
+        {
+          "kind": "exercise",
+          "id": "bodyweight_squat",
+          "grade": 1
+        }
+      ],
+      "notes": "Штанга → barbell_back_squat; гоблет с гирей и свой вес — альтернативы."
+    },
+    {
+      "id": "tq03",
+      "query": "становая тяга",
+      "category": "slang",
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "barbell_deadlift",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "romanian_deadlift",
+          "grade": 1
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_hip_thrust",
+          "grade": 1
+        }
+      ],
+      "notes": "«становая» → barbell_deadlift; румынская и ягодичный мост — родственные шарниры."
+    },
+    {
+      "id": "tq04",
+      "query": "упражнения на спину",
+      "category": "exercise_by_muscle",
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "pull_up",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "lat_pulldown",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "seated_cable_row",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "one_arm_dumbbell_row",
+          "grade": 2
+        }
+      ],
+      "notes": "Вертикальные и горизонтальные тяги из seed-каталога."
+    },
+    {
+      "id": "tq05",
+      "query": "упражнения на грудь",
+      "category": "exercise_by_muscle",
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "barbell_bench_press",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_bench_press",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "push_up",
+          "grade": 2
+        }
+      ],
+      "notes": "Все упражнения seed с primary_muscles=chest."
+    },
+    {
+      "id": "tq06",
+      "query": "упражнения только с собственным весом",
+      "category": "equipment",
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "push_up",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "bodyweight_squat",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "plank",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "dead_bug",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "glute_bridge",
+          "grade": 2
+        }
+      ],
+      "notes": "equipment == [bodyweight]."
+    },
+    {
+      "id": "tq07",
+      "query": "чем заменить упражнение при боли в колене",
+      "category": "safety",
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "seed_exercise_substitution",
+          "grade": 2
+        }
+      ],
+      "notes": "Мини-документ о замене упражнений при боли/травме."
+    },
+    {
+      "id": "tq08",
+      "query": "программа тренировок на 3 дня для новичка",
+      "category": "goal",
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "seed_full_body_split",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "seed_progression",
+          "grade": 1
+        }
+      ],
+      "notes": "Фулбоди-сплит на 3 дня; прогрессия — дополнение."
+    },
+    {
+      "id": "tq09",
+      "query": "сколько белка при дефиците калорий",
+      "category": "nutrition",
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "seed_calorie_deficit",
+          "grade": 2
+        }
+      ],
+      "notes": "Дефицит калорий и норма белка."
+    },
+    {
+      "id": "tq10",
+      "query": "сколько нужно спать для восстановления",
+      "category": "nutrition",
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "seed_sleep",
+          "grade": 2
+        }
+      ],
+      "notes": "Сон и восстановление."
+    }
+  ]
+}

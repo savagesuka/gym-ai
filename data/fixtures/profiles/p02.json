@@ -1,0 +1,33 @@
+{
+  "user_id": "p02",
+  "name": "Иван",
+  "sex": "male",
+  "age": 35,
+  "height_cm": 182,
+  "weight_kg": 95,
+  "goal": "cut",
+  "experience": "beginner",
+  "days_per_week": 3,
+  "training_place": "gym",
+  "equipment": [
+    "barbell",
+    "dumbbell",
+    "machine",
+    "cable",
+    "bodyweight",
+    "kettlebell",
+    "bands",
+    "pullup_bar",
+    "bench"
+  ],
+  "injuries": [],
+  "medical_notes": [],
+  "dietary": [],
+  "disliked_products": [
+    "гречка"
+  ],
+  "sleep_hours": 6.0,
+  "steps_per_day": 4000,
+  "activity_level": "sedentary",
+  "updated_at": "2026-11-25T09:00:00Z"
+}

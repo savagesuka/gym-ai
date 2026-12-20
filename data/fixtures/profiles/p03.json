@@ -1,0 +1,31 @@
+{
+  "user_id": "p03",
+  "name": "Олег",
+  "sex": "male",
+  "age": 24,
+  "height_cm": 178,
+  "weight_kg": 68,
+  "goal": "bulk",
+  "experience": "intermediate",
+  "days_per_week": 4,
+  "training_place": "gym",
+  "equipment": [
+    "barbell",
+    "dumbbell",
+    "machine",
+    "cable",
+    "bodyweight",
+    "kettlebell",
+    "bands",
+    "pullup_bar",
+    "bench"
+  ],
+  "injuries": [],
+  "medical_notes": [],
+  "dietary": [],
+  "disliked_products": [],
+  "sleep_hours": 8.0,
+  "steps_per_day": 8000,
+  "activity_level": "light",
+  "updated_at": "2026-11-25T09:00:00Z"
+}

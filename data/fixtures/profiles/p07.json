@@ -1,0 +1,28 @@
+{
+  "user_id": "p07",
+  "name": "Елена",
+  "sex": "female",
+  "age": 29,
+  "height_cm": 160,
+  "weight_kg": 58,
+  "goal": "maintain",
+  "experience": "beginner",
+  "days_per_week": 3,
+  "training_place": "home",
+  "equipment": [
+    "bands",
+    "dumbbell",
+    "bodyweight"
+  ],
+  "injuries": [],
+  "medical_notes": [],
+  "dietary": [
+    "vegetarian",
+    "lactose_free"
+  ],
+  "disliked_products": [],
+  "sleep_hours": 7.5,
+  "steps_per_day": 7000,
+  "activity_level": "moderate",
+  "updated_at": "2026-11-25T09:00:00Z"
+}

@@ -1,0 +1,86 @@
+{
+  "plan_id": "pl_p09_balanced",
+  "user_id": "p09",
+  "last_deload_at": "2026-11-17",
+  "last_log_at": "2026-11-28",
+  "exercise_states": {
+    "barbell_back_squat": {
+      "consecutive_failures": 0,
+      "stagnant_weeks": 0,
+      "last_e1rm": 52.0,
+      "last_weight_kg": 40.0
+    },
+    "dumbbell_bench_press": {
+      "consecutive_failures": 0,
+      "stagnant_weeks": 0,
+      "last_e1rm": 19.1,
+      "last_weight_kg": 14.0
+    },
+    "lat_pulldown": {
+      "consecutive_failures": 0,
+      "stagnant_weeks": 0,
+      "last_e1rm": 47.8,
+      "last_weight_kg": 35.0
+    },
+    "seated_cable_row": {
+      "consecutive_failures": 0,
+      "stagnant_weeks": 0,
+      "last_e1rm": 41.0,
+      "last_weight_kg": 30.0
+    },
+    "romanian_deadlift": {
+      "consecutive_failures": 0,
+      "stagnant_weeks": 0,
+      "last_e1rm": 56.0,
+      "last_weight_kg": 40.0
+    },
+    "dumbbell_shoulder_press": {
+      "consecutive_failures": 0,
+      "stagnant_weeks": 0,
+      "last_e1rm": 11.2,
+      "last_weight_kg": 8.0
+    },
+    "lying_leg_curl": {
+      "consecutive_failures": 0,
+      "stagnant_weeks": 0,
+      "last_e1rm": 37.5,
+      "last_weight_kg": 25.0
+    },
+    "leg_press": {
+      "consecutive_failures": 0,
+      "stagnant_weeks": 0,
+      "last_e1rm": 112.0,
+      "last_weight_kg": 80.0
+    },
+    "barbell_hip_thrust": {
+      "consecutive_failures": 0,
+      "stagnant_weeks": 0,
+      "last_e1rm": 56.0,
+      "last_weight_kg": 40.0
+    },
+    "incline_dumbbell_press": {
+      "consecutive_failures": 0,
+      "stagnant_weeks": 0,
+      "last_e1rm": 14.0,
+      "last_weight_kg": 10.0
+    },
+    "one_arm_dumbbell_row": {
+      "consecutive_failures": 0,
+      "stagnant_weeks": 0,
+      "last_e1rm": 19.6,
+      "last_weight_kg": 14.0
+    },
+    "dumbbell_bicep_curl": {
+      "consecutive_failures": 0,
+      "stagnant_weeks": 0,
+      "last_e1rm": 7.0,
+      "last_weight_kg": 5.0
+    },
+    "standing_calf_raise": {
+      "consecutive_failures": 0,
+      "stagnant_weeks": 0,
+      "last_e1rm": 60.0,
+      "last_weight_kg": 40.0
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "user_id": "p04",
+  "name": "Мария",
+  "sex": "female",
+  "age": 31,
+  "height_cm": 170,
+  "weight_kg": 62,
+  "goal": "maintain",
+  "experience": "intermediate",
+  "days_per_week": 4,
+  "training_place": "gym",
+  "equipment": [
+    "barbell",
+    "dumbbell",
+    "machine",
+    "cable",
+    "bodyweight",
+    "kettlebell",
+    "bands",
+    "pullup_bar",
+    "bench"
+  ],
+  "injuries": [
+    "боль в колене (бег, глубокие приседания)"
+  ],
+  "medical_notes": [],
+  "dietary": [],
+  "disliked_products": [],
+  "sleep_hours": 7.0,
+  "steps_per_day": 7000,
+  "activity_level": "moderate",
+  "updated_at": "2026-11-30T18:00:00Z"
+}

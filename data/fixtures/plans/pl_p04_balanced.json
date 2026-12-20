@@ -1,0 +1,301 @@
+{
+  "plan_id": "pl_p04_balanced",
+  "user_id": "p04",
+  "variant": "balanced",
+  "created_at": "2026-11-15T10:00:00Z",
+  "goal": "maintain",
+  "split_name": "upper_lower_4_days",
+  "days_per_week": 4,
+  "days": [
+    {
+      "day_index": 1,
+      "title": "Низ A",
+      "focus_muscles": [
+        "quads",
+        "hamstrings",
+        "glutes"
+      ],
+      "exercises": [
+        {
+          "exercise_id": "barbell_back_squat",
+          "name_ru": "Приседания со штангой на спине",
+          "sets": 4,
+          "rep_min": 6,
+          "rep_max": 8,
+          "rest_sec": 150,
+          "target_weight_kg": 50.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "В целях безопасности это упражнение лучше всего выполнять внутри стойки для приседаний."
+        },
+        {
+          "exercise_id": "romanian_deadlift",
+          "name_ru": "Румынская тяга со штангой",
+          "sets": 3,
+          "rep_min": 8,
+          "rep_max": 10,
+          "rest_sec": 120,
+          "target_weight_kg": 50.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Положите штангу перед собой на пол и возьмите ее пронированным (ладонями вниз) хватом чуть шире ширины плеч."
+        },
+        {
+          "exercise_id": "leg_press",
+          "name_ru": "Жим ногами в тренажёре",
+          "sets": 3,
+          "rep_min": 10,
+          "rep_max": 12,
+          "rest_sec": 120,
+          "target_weight_kg": 90.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Используя тренажер для жима ногами, сядьте на тренажер и поставьте ноги на платформу прямо перед собой на средней (ширине плеч) стойке."
+        },
+        {
+          "exercise_id": "lying_leg_curl",
+          "name_ru": "Сгибания ног лёжа в тренажёре",
+          "sets": 3,
+          "rep_min": 10,
+          "rep_max": 15,
+          "rest_sec": 60,
+          "target_weight_kg": 30.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Отрегулируйте рычаг тренажера в соответствии с вашим ростом и лягте на тренажер для сгибания ног лицом вниз, подушечкой рычага располагайтесь на…"
+        }
+      ],
+      "estimated_minutes": 40
+    },
+    {
+      "day_index": 2,
+      "title": "Верх A",
+      "focus_muscles": [
+        "chest",
+        "back_lats",
+        "shoulders_front",
+        "back_upper",
+        "biceps"
+      ],
+      "exercises": [
+        {
+          "exercise_id": "dumbbell_bench_press",
+          "name_ru": "Жим гантелей лёжа",
+          "sets": 3,
+          "rep_min": 8,
+          "rep_max": 12,
+          "rest_sec": 90,
+          "target_weight_kg": 14.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Лягте на плоскую скамью, положив в каждую руку по гантели на бедра."
+        },
+        {
+          "exercise_id": "lat_pulldown",
+          "name_ru": "Тяга верхнего блока широким хватом",
+          "sets": 3,
+          "rep_min": 8,
+          "rep_max": 12,
+          "rest_sec": 90,
+          "target_weight_kg": 35.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Сядьте на тяговый тренажер с широкой перекладиной, прикрепленной к верхнему шкиву."
+        },
+        {
+          "exercise_id": "dumbbell_shoulder_press",
+          "name_ru": "Жим гантелей сидя",
+          "sets": 3,
+          "rep_min": 8,
+          "rep_max": 12,
+          "rest_sec": 90,
+          "target_weight_kg": 8.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Держа гантели в каждой руке, сядьте на скамью для жима или скамью с поддержкой спины."
+        },
+        {
+          "exercise_id": "seated_cable_row",
+          "name_ru": "Тяга нижнего блока к поясу сидя",
+          "sets": 3,
+          "rep_min": 10,
+          "rep_max": 12,
+          "rest_sec": 90,
+          "target_weight_kg": 35.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Для этого упражнения вам понадобится тренажер для гребли с низкими блоками и V-образным грифом."
+        },
+        {
+          "exercise_id": "dumbbell_bicep_curl",
+          "name_ru": "Подъёмы гантелей на бицепс",
+          "sets": 3,
+          "rep_min": 10,
+          "rep_max": 12,
+          "rest_sec": 60,
+          "target_weight_kg": 6.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Встаньте прямо, взяв в каждую руку по гантели на расстоянии вытянутой руки."
+        }
+      ],
+      "estimated_minutes": 40
+    },
+    {
+      "day_index": 3,
+      "title": "Низ B",
+      "focus_muscles": [
+        "glutes",
+        "quads",
+        "hamstrings",
+        "calves",
+        "abs"
+      ],
+      "exercises": [
+        {
+          "exercise_id": "barbell_hip_thrust",
+          "name_ru": "Ягодичный мост со штангой (хип-траст)",
+          "sets": 3,
+          "rep_min": 8,
+          "rep_max": 12,
+          "rest_sec": 90,
+          "target_weight_kg": 50.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Начните сидеть на земле со скамейкой прямо позади вас."
+        },
+        {
+          "exercise_id": "goblet_squat",
+          "name_ru": "Гоблет-присед с гирей",
+          "sets": 3,
+          "rep_min": 10,
+          "rep_max": 12,
+          "rest_sec": 90,
+          "target_weight_kg": 12.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Встаньте, держа легкую гирю за рожки рядом с грудью."
+        },
+        {
+          "exercise_id": "dumbbell_step_up",
+          "name_ru": "Зашагивания на платформу с гантелями",
+          "sets": 3,
+          "rep_min": 10,
+          "rep_max": 12,
+          "rest_sec": 90,
+          "target_weight_kg": 8.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Встаньте прямо, держа в каждой руке по гантели (ладони обращены в сторону ног)."
+        },
+        {
+          "exercise_id": "seated_calf_raise",
+          "name_ru": "Подъёмы на носки сидя в тренажёре",
+          "sets": 3,
+          "rep_min": 12,
+          "rep_max": 15,
+          "rest_sec": 60,
+          "target_weight_kg": 30.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Сядьте на тренажер и поместите пальцы ног на нижнюю часть платформы так, чтобы пятки выдвинулись наружу."
+        },
+        {
+          "exercise_id": "dead_bug",
+          "name_ru": "Упражнение «мёртвый жук»",
+          "sets": 3,
+          "rep_min": 10,
+          "rep_max": 12,
+          "rest_sec": 60,
+          "target_weight_kg": null,
+          "rir": 2,
+          "note": "Собственный вес",
+          "technique_short": "Начните лежать на спине, вытянув руки над собой к потолку."
+        }
+      ],
+      "estimated_minutes": 40
+    },
+    {
+      "day_index": 4,
+      "title": "Верх B",
+      "focus_muscles": [
+        "chest",
+        "back_upper",
+        "shoulders_side",
+        "triceps",
+        "shoulders_rear"
+      ],
+      "exercises": [
+        {
+          "exercise_id": "incline_dumbbell_press",
+          "name_ru": "Жим гантелей на наклонной скамье",
+          "sets": 3,
+          "rep_min": 8,
+          "rep_max": 12,
+          "rest_sec": 90,
+          "target_weight_kg": 12.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Лягте на наклонную скамью, положив на бедра гантели в каждой руке."
+        },
+        {
+          "exercise_id": "one_arm_dumbbell_row",
+          "name_ru": "Тяга гантели одной рукой к поясу",
+          "sets": 3,
+          "rep_min": 10,
+          "rep_max": 12,
+          "rest_sec": 90,
+          "target_weight_kg": 16.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Выберите плоскую скамью и поставьте по гантели с каждой стороны."
+        },
+        {
+          "exercise_id": "side_lateral_raise",
+          "name_ru": "Махи гантелями в стороны (средние дельты)",
+          "sets": 3,
+          "rep_min": 12,
+          "rep_max": 15,
+          "rest_sec": 60,
+          "target_weight_kg": 5.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Возьмите пару гантелей и встаньте с прямым туловищем, гантели рядом с вами на расстоянии вытянутых рук, ладонями к себе."
+        },
+        {
+          "exercise_id": "triceps_pushdown",
+          "name_ru": "Разгибания на трицепс на блоке (тяга вниз)",
+          "sets": 3,
+          "rep_min": 10,
+          "rep_max": 12,
+          "rest_sec": 60,
+          "target_weight_kg": 15.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Прикрепите прямую или наклонную штангу к высокому блоку и возьмите ее хватом сверху (ладонями вниз) на ширине плеч."
+        },
+        {
+          "exercise_id": "face_pull",
+          "name_ru": "Тяга к лицу на блоке (фейс-пулл)",
+          "sets": 3,
+          "rep_min": 12,
+          "rep_max": 15,
+          "rest_sec": 60,
+          "target_weight_kg": 15.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Стоя лицом к высокому блоку с прикрепленной веревкой или двойными ручками, потяните вес прямо к лицу, разводя при этом руки."
+        }
+      ],
+      "estimated_minutes": 35
+    }
+  ],
+  "summary": "Верх/низ 4 раза в неделю: 3–4 подхода, 6–15 повторов, RIR 2.",
+  "rationale": "Средний уровень, 4 тренировки: верх/низ с двумя вариантами дней. План составлен до обращения с болью в колене; при появлении боли упражнения с нагрузкой на колени заменяются.",
+  "citations": [
+    "upper_lower_4_days",
+    "maintenance_guide",
+    "knee_safety",
+    "progressive_overload"
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "version": "1.0",
+  "note": "Seed-набор K-3: 6 блюд для mock-фасада и черновых тестов. КБЖУ на порцию и теги рассчитаны из data/seed/products.json по тем же правилам, что и scripts/build_meals.py (тег диеты — если он есть у каждого ингредиента; quick_15 при minutes <= 15; high_protein при protein_g >= 25).",
+  "meals": [
+    {
+      "id": "oatmeal_milk_banana",
+      "name": "Овсянка на молоке с бананом",
+      "meal_type": "breakfast",
+      "kcal": 446,
+      "protein_g": 16.0,
+      "fat_g": 10.5,
+      "carbs_g": 75.2,
+      "tags": [
+        "vegetarian",
+        "halal",
+        "quick_15"
+      ],
+      "ingredients": [
+        {
+          "product_id": "oat_flakes",
+          "grams": 60
+        },
+        {
+          "product_id": "milk_2_5",
+          "grams": 250
+        },
+        {
+          "product_id": "banana",
+          "grams": 100
+        }
+      ],
+      "minutes": 10,
+      "instructions_short": "Сварите овсяные хлопья в молоке 5–7 минут, добавьте нарезанный банан."
+    },
+    {
+      "id": "cottage_cheese_berries_banana",
+      "name": "Творог с ягодами и бананом",
+      "meal_type": "breakfast",
+      "kcal": 334,
+      "protein_g": 32.3,
+      "fat_g": 9.5,
+      "carbs_g": 31.5,
+      "tags": [
+        "vegetarian",
+        "gluten_free",
+        "halal",
+        "budget",
+        "quick_15",
+        "high_protein"
+      ],
+      "ingredients": [
+        {
+          "product_id": "cottage_cheese_5",
+          "grams": 180
+        },
+        {
+          "product_id": "berries_frozen",
+          "grams": 100
+        },
+        {
+          "product_id": "banana",
+          "grams": 80
+        }
+      ],
+      "minutes": 5,
+      "instructions_short": "Смешайте творог с размороженными ягодами и нарезанным бананом."
+    },
+    {
+      "id": "chicken_rice_broccoli",
+      "name": "Куриная грудка с рисом и брокколи",
+      "meal_type": "lunch",
+      "kcal": 579,
+      "protein_g": 49.6,
+      "fat_g": 13.8,
+      "carbs_g": 65.7,
+      "tags": [
+        "lactose_free",
+        "gluten_free",
+        "halal",
+        "high_protein"
+      ],
+      "ingredients": [
+        {
+          "product_id": "chicken_breast",
+          "grams": 180
+        },
+        {
+          "product_id": "rice_white",
+          "grams": 70
+        },
+        {
+          "product_id": "broccoli",
+          "grams": 150
+        },
+        {
+          "product_id": "olive_oil",
+          "grams": 8
+        }
+      ],
+      "minutes": 30,
+      "instructions_short": "Отварите рис, обжарьте грудку на оливковом масле, добавьте брокколи и тушите 5 минут."
+    },
+    {
+      "id": "egg_rice_broccoli",
+      "name": "Яичный рис с брокколи",
+      "meal_type": "lunch",
+      "kcal": 577,
+      "protein_g": 27.8,
+      "fat_g": 23.3,
+      "carbs_g": 66.8,
+      "tags": [
+        "vegetarian",
+        "lactose_free",
+        "gluten_free",
+        "halal",
+        "high_protein"
+      ],
+      "ingredients": [
+        {
+          "product_id": "egg",
+          "grams": 150
+        },
+        {
+          "product_id": "rice_white",
+          "grams": 70
+        },
+        {
+          "product_id": "broccoli",
+          "grams": 150
+        },
+        {
+          "product_id": "olive_oil",
+          "grams": 8
+        }
+      ],
+      "minutes": 25,
+      "instructions_short": "Отварите рис и брокколи, обжарьте яйца на масле и смешайте с рисом."
+    },
+    {
+      "id": "chicken_broccoli_egg_dinner",
+      "name": "Курица с брокколи и яйцом",
+      "meal_type": "dinner",
+      "kcal": 427,
+      "protein_g": 50.7,
+      "fat_g": 20.0,
+      "carbs_g": 11.2,
+      "tags": [
+        "lactose_free",
+        "gluten_free",
+        "halal",
+        "high_protein"
+      ],
+      "ingredients": [
+        {
+          "product_id": "chicken_breast",
+          "grams": 150
+        },
+        {
+          "product_id": "egg",
+          "grams": 100
+        },
+        {
+          "product_id": "broccoli",
+          "grams": 150
+        },
+        {
+          "product_id": "olive_oil",
+          "grams": 6
+        }
+      ],
+      "minutes": 25,
+      "instructions_short": "Обжарьте грудку на масле, добавьте брокколи и влейте взбитое яйцо, готовьте 3–4 минуты."
+    },
+    {
+      "id": "cottage_cheese_banana_berries_snack",
+      "name": "Творог с бананом и ягодами (перекус)",
+      "meal_type": "snack",
+      "kcal": 293,
+      "protein_g": 27.0,
+      "fat_g": 8.0,
+      "carbs_g": 30.5,
+      "tags": [
+        "vegetarian",
+        "gluten_free",
+        "halal",
+        "budget",
+        "quick_15",
+        "high_protein"
+      ],
+      "ingredients": [
+        {
+          "product_id": "cottage_cheese_5",
+          "grams": 150
+        },
+        {
+          "product_id": "banana",
+          "grams": 100
+        },
+        {
+          "product_id": "berries_frozen",
+          "grams": 50
+        }
+      ],
+      "minutes": 5,
+      "instructions_short": "Смешайте творог с нарезанным бананом и ягодами."
+    }
+  ]
+}

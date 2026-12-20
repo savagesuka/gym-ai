@@ -1,0 +1,808 @@
+{
+  "version": "1.0",
+  "description": "Golden set для оценки retrieval (D-6). 65 запросов на русском: exercise_by_muscle 15, equipment 10, slang 10, safety 10, goal 12, nutrition 8. Поля: id, query, category, relevant[{kind: exercise|knowledge, id, grade: 1|2}], notes. grade 2 — прямо отвечает на запрос; grade 1 — уместная альтернатива / частично релевантно. Все id существуют в data/exercises.json или data/kb/**. Метрики и правила разметки — reports/retrieval_eval_protocol.md.",
+  "categories": {
+    "exercise_by_muscle": "Поиск упражнений по целевой мышечной группе (без ограничений оборудования).",
+    "equipment": "Поиск упражнений с ограничениями по оборудованию: include / exclude / negations / только свой вес / только тренажёры.",
+    "slang": "Сленг, народные названия и алиасы из data/synonyms_ru.json; проверяет нормализацию запроса.",
+    "safety": "Травмы, боль, противопоказания, техника безопасности, красные флаги.",
+    "goal": "Программы тренировок под цель/уровень/место, прогрессия, разгрузка, плато, похудение/набор/поддержание.",
+    "nutrition": "Питание, белок, калории, гидратация, особые диеты, сон, восстановление."
+  },
+  "queries": [
+    {
+      "id": "q001",
+      "query": "упражнения на грудь",
+      "category": "exercise_by_muscle",
+      "relevant": [
+        {"kind": "exercise", "id": "barbell_bench_press", "grade": 2},
+        {"kind": "exercise", "id": "dumbbell_bench_press", "grade": 2},
+        {"kind": "exercise", "id": "incline_dumbbell_press", "grade": 2},
+        {"kind": "exercise", "id": "push_up", "grade": 2},
+        {"kind": "exercise", "id": "cable_crossover", "grade": 2},
+        {"kind": "exercise", "id": "chest_dips", "grade": 2}
+      ],
+      "notes": "grade 2 — упражнения с primary_muscles=chest; базовые и изолирующие варианты."
+    },
+    {
+      "id": "q002",
+      "query": "чем качать широчайшие мышцы спины",
+      "category": "exercise_by_muscle",
+      "relevant": [
+        {"kind": "exercise", "id": "pull_up", "grade": 2},
+        {"kind": "exercise", "id": "lat_pulldown", "grade": 2},
+        {"kind": "exercise", "id": "chin_up", "grade": 2},
+        {"kind": "exercise", "id": "straight_arm_pulldown", "grade": 2},
+        {"kind": "exercise", "id": "one_arm_lat_pulldown", "grade": 1}
+      ],
+      "notes": "primary_muscles=back_lats; вертикальные тяги и изоляция."
+    },
+    {
+      "id": "q003",
+      "query": "лучшие упражнения на бицепс",
+      "category": "exercise_by_muscle",
+      "relevant": [
+        {"kind": "exercise", "id": "barbell_curl", "grade": 2},
+        {"kind": "exercise", "id": "dumbbell_bicep_curl", "grade": 2},
+        {"kind": "exercise", "id": "hammer_curl", "grade": 2},
+        {"kind": "exercise", "id": "preacher_curl", "grade": 2},
+        {"kind": "exercise", "id": "chin_up", "grade": 1}
+      ],
+      "notes": "primary_muscles=biceps; подтягивания обратным хватом — grade 1 (спина + бицепс)."
+    },
+    {
+      "id": "q004",
+      "query": "упражнения на трицепс",
+      "category": "exercise_by_muscle",
+      "relevant": [
+        {"kind": "exercise", "id": "triceps_pushdown", "grade": 2},
+        {"kind": "exercise", "id": "ez_bar_skullcrusher", "grade": 2},
+        {"kind": "exercise", "id": "close_grip_bench_press", "grade": 2},
+        {"kind": "exercise", "id": "bench_dips", "grade": 2},
+        {"kind": "exercise", "id": "overhead_barbell_extension", "grade": 2}
+      ],
+      "notes": "primary_muscles=triceps; изоляция и многосуставные жимы."
+    },
+    {
+      "id": "q005",
+      "query": "упражнения на квадрицепсы",
+      "category": "exercise_by_muscle",
+      "relevant": [
+        {"kind": "exercise", "id": "barbell_back_squat", "grade": 2},
+        {"kind": "exercise", "id": "front_squat", "grade": 2},
+        {"kind": "exercise", "id": "leg_press", "grade": 2},
+        {"kind": "exercise", "id": "hack_squat", "grade": 2},
+        {"kind": "exercise", "id": "leg_extension", "grade": 2},
+        {"kind": "exercise", "id": "goblet_squat", "grade": 2}
+      ],
+      "notes": "primary_muscles=quads; приседания, жим ногами, разгибания."
+    },
+    {
+      "id": "q006",
+      "query": "упражнения на ягодицы",
+      "category": "exercise_by_muscle",
+      "relevant": [
+        {"kind": "exercise", "id": "barbell_hip_thrust", "grade": 2},
+        {"kind": "exercise", "id": "glute_bridge", "grade": 2},
+        {"kind": "exercise", "id": "single_leg_glute_bridge", "grade": 2},
+        {"kind": "exercise", "id": "glute_kickback", "grade": 2},
+        {"kind": "exercise", "id": "romanian_deadlift", "grade": 2},
+        {"kind": "exercise", "id": "barbell_back_squat", "grade": 1}
+      ],
+      "notes": "primary_muscles=glutes — grade 2; присед со штангой (квадрицепсы + ягодицы) — grade 1."
+    },
+    {
+      "id": "q007",
+      "query": "упражнения на заднюю поверхность бедра",
+      "category": "exercise_by_muscle",
+      "relevant": [
+        {"kind": "exercise", "id": "romanian_deadlift", "grade": 2},
+        {"kind": "exercise", "id": "stiff_leg_deadlift", "grade": 2},
+        {"kind": "exercise", "id": "lying_leg_curl", "grade": 2},
+        {"kind": "exercise", "id": "seated_leg_curl", "grade": 2},
+        {"kind": "exercise", "id": "glute_ham_raise", "grade": 2},
+        {"kind": "exercise", "id": "good_morning", "grade": 2}
+      ],
+      "notes": "primary_muscles=hamstrings."
+    },
+    {
+      "id": "q008",
+      "query": "упражнения на плечи и дельты",
+      "category": "exercise_by_muscle",
+      "relevant": [
+        {"kind": "exercise", "id": "standing_military_press", "grade": 2},
+        {"kind": "exercise", "id": "dumbbell_shoulder_press", "grade": 2},
+        {"kind": "exercise", "id": "side_lateral_raise", "grade": 2},
+        {"kind": "exercise", "id": "arnold_press", "grade": 2},
+        {"kind": "exercise", "id": "reverse_fly", "grade": 2},
+        {"kind": "exercise", "id": "face_pull", "grade": 2}
+      ],
+      "notes": "все три пучка дельт: жимы (front), махи (side), задняя дельта (rear)."
+    },
+    {
+      "id": "q009",
+      "query": "упражнения на пресс",
+      "category": "exercise_by_muscle",
+      "relevant": [
+        {"kind": "exercise", "id": "plank", "grade": 2},
+        {"kind": "exercise", "id": "crunch", "grade": 2},
+        {"kind": "exercise", "id": "hanging_leg_raise", "grade": 2},
+        {"kind": "exercise", "id": "cable_crunch", "grade": 2},
+        {"kind": "exercise", "id": "dead_bug", "grade": 2},
+        {"kind": "exercise", "id": "sit_up", "grade": 2}
+      ],
+      "notes": "primary_muscles=abs; статика и динамика."
+    },
+    {
+      "id": "q010",
+      "query": "упражнения на косые мышцы живота",
+      "category": "exercise_by_muscle",
+      "relevant": [
+        {"kind": "exercise", "id": "side_plank", "grade": 2},
+        {"kind": "exercise", "id": "russian_twist", "grade": 2},
+        {"kind": "exercise", "id": "pallof_press", "grade": 2},
+        {"kind": "exercise", "id": "cable_wood_chop", "grade": 2},
+        {"kind": "exercise", "id": "oblique_crunch", "grade": 2}
+      ],
+      "notes": "primary_muscles=obliques."
+    },
+    {
+      "id": "q011",
+      "query": "как качать икры",
+      "category": "exercise_by_muscle",
+      "relevant": [
+        {"kind": "exercise", "id": "standing_calf_raise", "grade": 2},
+        {"kind": "exercise", "id": "seated_calf_raise", "grade": 2},
+        {"kind": "exercise", "id": "dumbbell_calf_raise", "grade": 2},
+        {"kind": "exercise", "id": "calf_press_leg_press", "grade": 2},
+        {"kind": "exercise", "id": "barbell_seated_calf_raise", "grade": 2}
+      ],
+      "notes": "primary_muscles=calves; стоя и сидя."
+    },
+    {
+      "id": "q012",
+      "query": "упражнения для предплечий и силы хвата",
+      "category": "exercise_by_muscle",
+      "relevant": [
+        {"kind": "exercise", "id": "barbell_wrist_curl", "grade": 2},
+        {"kind": "exercise", "id": "dumbbell_wrist_curl", "grade": 2},
+        {"kind": "exercise", "id": "farmers_walk", "grade": 2},
+        {"kind": "exercise", "id": "reverse_barbell_curl", "grade": 2},
+        {"kind": "exercise", "id": "hammer_curl", "grade": 1}
+      ],
+      "notes": "primary_muscles=forearms; «молотки» задействуют предплечья вторично — grade 1."
+    },
+    {
+      "id": "q013",
+      "query": "упражнения на верх спины и трапеции",
+      "category": "exercise_by_muscle",
+      "relevant": [
+        {"kind": "exercise", "id": "bent_over_barbell_row", "grade": 2},
+        {"kind": "exercise", "id": "seated_cable_row", "grade": 2},
+        {"kind": "exercise", "id": "one_arm_dumbbell_row", "grade": 2},
+        {"kind": "exercise", "id": "barbell_shrug", "grade": 2},
+        {"kind": "exercise", "id": "dumbbell_shrug", "grade": 2},
+        {"kind": "exercise", "id": "face_pull", "grade": 2}
+      ],
+      "notes": "primary_muscles=back_upper: горизонтальные тяги и шраги."
+    },
+    {
+      "id": "q014",
+      "query": "упражнения для укрепления поясницы",
+      "category": "exercise_by_muscle",
+      "relevant": [
+        {"kind": "exercise", "id": "hyperextension", "grade": 2},
+        {"kind": "exercise", "id": "rack_pulls", "grade": 2},
+        {"kind": "exercise", "id": "barbell_deadlift", "grade": 2},
+        {"kind": "exercise", "id": "good_morning", "grade": 1},
+        {"kind": "exercise", "id": "romanian_deadlift", "grade": 1}
+      ],
+      "notes": "primary lower_back — grade 2; шарниры с участием разгибателей спины — grade 1."
+    },
+    {
+      "id": "q015",
+      "query": "упражнения на средние дельты",
+      "category": "exercise_by_muscle",
+      "relevant": [
+        {"kind": "exercise", "id": "side_lateral_raise", "grade": 2},
+        {"kind": "exercise", "id": "seated_side_lateral_raise", "grade": 2},
+        {"kind": "exercise", "id": "cable_lateral_raise", "grade": 2},
+        {"kind": "exercise", "id": "band_lateral_raise", "grade": 2},
+        {"kind": "exercise", "id": "upright_row", "grade": 2},
+        {"kind": "exercise", "id": "arnold_press", "grade": 1}
+      ],
+      "notes": "primary_muscles=shoulders_side; жим Арнольда — grade 1 (многосуставное, средний пучок вторичен)."
+    },
+
+    {
+      "id": "q016",
+      "query": "упражнение на грудь без штанги",
+      "category": "equipment",
+      "relevant": [
+        {"kind": "exercise", "id": "dumbbell_bench_press", "grade": 2},
+        {"kind": "exercise", "id": "incline_dumbbell_press", "grade": 2},
+        {"kind": "exercise", "id": "push_up", "grade": 2},
+        {"kind": "exercise", "id": "cable_crossover", "grade": 2},
+        {"kind": "exercise", "id": "machine_bench_press", "grade": 2},
+        {"kind": "exercise", "id": "chest_dips", "grade": 2}
+      ],
+      "notes": "Штанга исключена: barbell_bench_press, incline/decline_barbell_bench_press в топ не должны попасть. Остальные — chest без barbell."
+    },
+    {
+      "id": "q017",
+      "query": "чем качать спину дома, если есть только гантели и резинки",
+      "category": "equipment",
+      "relevant": [
+        {"kind": "exercise", "id": "one_arm_dumbbell_row", "grade": 2},
+        {"kind": "exercise", "id": "bent_over_dumbbell_row", "grade": 2},
+        {"kind": "exercise", "id": "band_pull_apart", "grade": 1},
+        {"kind": "knowledge", "id": "home_workout_dumbbells_bands", "grade": 2}
+      ],
+      "notes": "Турник, штанга, блок и тренажёры исключены; тяги с гантелями — grade 2, резинка на заднюю дельту — grade 1; статья о домашней тренировке с гантелями и резинками — grade 2."
+    },
+    {
+      "id": "q018",
+      "query": "упражнения на ноги без тренажёров",
+      "category": "equipment",
+      "relevant": [
+        {"kind": "exercise", "id": "goblet_squat", "grade": 2},
+        {"kind": "exercise", "id": "dumbbell_lunge", "grade": 2},
+        {"kind": "exercise", "id": "split_squat_dumbbell", "grade": 2},
+        {"kind": "exercise", "id": "bodyweight_squat", "grade": 2},
+        {"kind": "exercise", "id": "barbell_back_squat", "grade": 2},
+        {"kind": "exercise", "id": "romanian_deadlift", "grade": 2}
+      ],
+      "notes": "Тренажёры исключены (leg_press, hack_squat, leg_extension, lying_leg_curl — не релевантны); штанга, гантели, гиря и свой вес допустимы."
+    },
+    {
+      "id": "q019",
+      "query": "упражнения только с собственным весом",
+      "category": "equipment",
+      "relevant": [
+        {"kind": "exercise", "id": "push_up", "grade": 2},
+        {"kind": "exercise", "id": "bodyweight_squat", "grade": 2},
+        {"kind": "exercise", "id": "plank", "grade": 2},
+        {"kind": "exercise", "id": "glute_bridge", "grade": 2},
+        {"kind": "exercise", "id": "dead_bug", "grade": 2},
+        {"kind": "exercise", "id": "bodyweight_walking_lunge", "grade": 2}
+      ],
+      "notes": "Только equipment=bodyweight (без скамьи, турника, гантелей)."
+    },
+    {
+      "id": "q020",
+      "query": "упражнения с гирей",
+      "category": "equipment",
+      "relevant": [
+        {"kind": "exercise", "id": "goblet_squat", "grade": 2},
+        {"kind": "exercise", "id": "one_arm_kettlebell_swing", "grade": 2},
+        {"kind": "exercise", "id": "kettlebell_thruster", "grade": 2},
+        {"kind": "exercise", "id": "kettlebell_pistol_squat", "grade": 2},
+        {"kind": "exercise", "id": "kettlebell_one_leg_deadlift", "grade": 2},
+        {"kind": "exercise", "id": "kettlebell_overhead_extension", "grade": 2}
+      ],
+      "notes": "equipment=kettlebell."
+    },
+    {
+      "id": "q021",
+      "query": "упражнения на грудь с гантелями",
+      "category": "equipment",
+      "relevant": [
+        {"kind": "exercise", "id": "dumbbell_bench_press", "grade": 2},
+        {"kind": "exercise", "id": "incline_dumbbell_press", "grade": 2},
+        {"kind": "exercise", "id": "dumbbell_fly", "grade": 2},
+        {"kind": "exercise", "id": "incline_dumbbell_fly", "grade": 2},
+        {"kind": "exercise", "id": "dumbbell_pullover", "grade": 1}
+      ],
+      "notes": "chest + dumbbell; пуловер — grade 1 (паттерн hinge, грудь вторично)."
+    },
+    {
+      "id": "q022",
+      "query": "упражнения на спину на турнике",
+      "category": "equipment",
+      "relevant": [
+        {"kind": "exercise", "id": "pull_up", "grade": 2},
+        {"kind": "exercise", "id": "chin_up", "grade": 2},
+        {"kind": "exercise", "id": "inverted_row", "grade": 2}
+      ],
+      "notes": "equipment=pullup_bar и мышцы спины; больше подходящих упражнений в каталоге нет."
+    },
+    {
+      "id": "q023",
+      "query": "упражнения на ягодицы и заднюю поверхность бедра без штанги и без нагрузки на колени",
+      "category": "equipment",
+      "relevant": [
+        {"kind": "exercise", "id": "glute_bridge", "grade": 2},
+        {"kind": "exercise", "id": "single_leg_glute_bridge", "grade": 2},
+        {"kind": "exercise", "id": "glute_kickback", "grade": 2},
+        {"kind": "exercise", "id": "lying_leg_curl", "grade": 2},
+        {"kind": "exercise", "id": "seated_leg_curl", "grade": 2},
+        {"kind": "exercise", "id": "pull_through", "grade": 2},
+        {"kind": "exercise", "id": "cable_kickback", "grade": 2}
+      ],
+      "notes": "Исключены barbell и тег knee_load (приседания, выпады, leg_press и т.п.)."
+    },
+    {
+      "id": "q024",
+      "query": "упражнения на плечи без жимов над головой",
+      "category": "equipment",
+      "relevant": [
+        {"kind": "exercise", "id": "side_lateral_raise", "grade": 2},
+        {"kind": "exercise", "id": "seated_side_lateral_raise", "grade": 2},
+        {"kind": "exercise", "id": "cable_lateral_raise", "grade": 2},
+        {"kind": "exercise", "id": "band_lateral_raise", "grade": 2},
+        {"kind": "exercise", "id": "reverse_fly", "grade": 2},
+        {"kind": "exercise", "id": "face_pull", "grade": 2},
+        {"kind": "exercise", "id": "band_pull_apart", "grade": 2}
+      ],
+      "notes": "Исключены все упражнения с тегом shoulder_overhead (жимы, upright_row, handstand_push_up, snatch, thrusters и т.п.)."
+    },
+    {
+      "id": "q025",
+      "query": "какие упражнения можно делать только на тренажёрах",
+      "category": "equipment",
+      "relevant": [
+        {"kind": "exercise", "id": "machine_bench_press", "grade": 2},
+        {"kind": "exercise", "id": "machine_shoulder_press", "grade": 2},
+        {"kind": "exercise", "id": "leverage_high_row", "grade": 2},
+        {"kind": "exercise", "id": "leg_press", "grade": 2},
+        {"kind": "exercise", "id": "leg_extension", "grade": 2},
+        {"kind": "exercise", "id": "lying_leg_curl", "grade": 2},
+        {"kind": "exercise", "id": "machine_bicep_curl", "grade": 2},
+        {"kind": "exercise", "id": "reverse_machine_fly", "grade": 2}
+      ],
+      "notes": "equipment=machine; упражнения со штангой/гантелями/блоком не релевантны."
+    },
+
+    {
+      "id": "q026",
+      "query": "румынка техника",
+      "category": "slang",
+      "relevant": [
+        {"kind": "exercise", "id": "romanian_deadlift", "grade": 2},
+        {"kind": "exercise", "id": "stiff_leg_deadlift", "grade": 1},
+        {"kind": "knowledge", "id": "lower_back_safety", "grade": 1}
+      ],
+      "notes": "Сленг «румынка» → romanian_deadlift (синоним в synonyms_ru.json); stiff_leg_deadlift — близкая вариация (grade 1); техника наклона — lower_back_safety (grade 1)."
+    },
+    {
+      "id": "q027",
+      "query": "как делать французский жим на трицепс",
+      "category": "slang",
+      "relevant": [
+        {"kind": "exercise", "id": "ez_bar_skullcrusher", "grade": 2},
+        {"kind": "exercise", "id": "overhead_barbell_extension", "grade": 1},
+        {"kind": "exercise", "id": "lying_triceps_extension", "grade": 1}
+      ],
+      "notes": "«французский жим» → ez_bar_skullcrusher; «французский жим стоя» → overhead_barbell_extension; lying_triceps_extension — родственное упражнение."
+    },
+    {
+      "id": "q028",
+      "query": "болгарка: как правильно выполнять",
+      "category": "slang",
+      "relevant": [
+        {"kind": "exercise", "id": "split_squat_dumbbell", "grade": 2},
+        {"kind": "exercise", "id": "dumbbell_lunge", "grade": 1},
+        {"kind": "knowledge", "id": "knee_safety", "grade": 1}
+      ],
+      "notes": "«болгарка» → split_squat_dumbbell; выпады — близкая альтернатива; knee_safety — техника колена."
+    },
+    {
+      "id": "q029",
+      "query": "бицуха: какие упражнения качать",
+      "category": "slang",
+      "relevant": [
+        {"kind": "exercise", "id": "barbell_curl", "grade": 2},
+        {"kind": "exercise", "id": "dumbbell_bicep_curl", "grade": 2},
+        {"kind": "exercise", "id": "hammer_curl", "grade": 2},
+        {"kind": "exercise", "id": "preacher_curl", "grade": 2},
+        {"kind": "exercise", "id": "chin_up", "grade": 1}
+      ],
+      "notes": "«бицуха» → biceps; подтягивания обратным хватом — grade 1."
+    },
+    {
+      "id": "q030",
+      "query": "трицепс на блоке",
+      "category": "slang",
+      "relevant": [
+        {"kind": "exercise", "id": "triceps_pushdown", "grade": 2},
+        {"kind": "exercise", "id": "rope_pushdown", "grade": 2},
+        {"kind": "exercise", "id": "vbar_pushdown", "grade": 2},
+        {"kind": "exercise", "id": "overhead_rope_extension", "grade": 1}
+      ],
+      "notes": "«трицепс на блоке» → triceps_pushdown; варианты с канатом и V-рукоятью — grade 2; разгибание над головой на блоке — grade 1."
+    },
+    {
+      "id": "q031",
+      "query": "как накачать квадры",
+      "category": "slang",
+      "relevant": [
+        {"kind": "exercise", "id": "barbell_back_squat", "grade": 2},
+        {"kind": "exercise", "id": "front_squat", "grade": 2},
+        {"kind": "exercise", "id": "leg_press", "grade": 2},
+        {"kind": "exercise", "id": "hack_squat", "grade": 2},
+        {"kind": "exercise", "id": "leg_extension", "grade": 2},
+        {"kind": "exercise", "id": "goblet_squat", "grade": 2}
+      ],
+      "notes": "«квадры» → quads; формулировка отличается от q005, проверяет сленговую нормализацию."
+    },
+    {
+      "id": "q032",
+      "query": "прокачать банку без железа",
+      "category": "slang",
+      "relevant": [
+        {"kind": "exercise", "id": "push_up", "grade": 2},
+        {"kind": "exercise", "id": "wide_push_up", "grade": 2},
+        {"kind": "exercise", "id": "incline_push_up", "grade": 2},
+        {"kind": "exercise", "id": "decline_push_up", "grade": 2},
+        {"kind": "exercise", "id": "chest_dips", "grade": 2}
+      ],
+      "notes": "«банка» → chest; «без железа» → только bodyweight (отжимания и брусья)."
+    },
+    {
+      "id": "q033",
+      "query": "молотки на руки",
+      "category": "slang",
+      "relevant": [
+        {"kind": "exercise", "id": "hammer_curl", "grade": 2},
+        {"kind": "exercise", "id": "cable_hammer_curl", "grade": 2},
+        {"kind": "exercise", "id": "zottman_curl", "grade": 1}
+      ],
+      "notes": "«молотки» → hammer_curl; cable_hammer_curl — блок-вариант; zottman_curl — частично релевантен (супинация)."
+    },
+    {
+      "id": "q034",
+      "query": "махи в стороны на среднюю дельту",
+      "category": "slang",
+      "relevant": [
+        {"kind": "exercise", "id": "side_lateral_raise", "grade": 2},
+        {"kind": "exercise", "id": "seated_side_lateral_raise", "grade": 2},
+        {"kind": "exercise", "id": "cable_lateral_raise", "grade": 2},
+        {"kind": "exercise", "id": "band_lateral_raise", "grade": 2}
+      ],
+      "notes": "«махи в стороны» → side_lateral_raise; все варианты equipment для среднего пучка."
+    },
+    {
+      "id": "q035",
+      "query": "становая: какие мышцы работают",
+      "category": "slang",
+      "relevant": [
+        {"kind": "exercise", "id": "barbell_deadlift", "grade": 2},
+        {"kind": "exercise", "id": "sumo_deadlift", "grade": 1},
+        {"kind": "exercise", "id": "romanian_deadlift", "grade": 1},
+        {"kind": "knowledge", "id": "lower_back_safety", "grade": 1}
+      ],
+      "notes": "«становая» → barbell_deadlift; сумо и румынская — вариации (grade 1); безопасность поясницы — grade 1."
+    },
+
+    {
+      "id": "q036",
+      "query": "замена приседу при боли в колене",
+      "category": "safety",
+      "relevant": [
+        {"kind": "knowledge", "id": "knee_safety", "grade": 2},
+        {"kind": "exercise", "id": "barbell_hip_thrust", "grade": 2},
+        {"kind": "exercise", "id": "glute_bridge", "grade": 2},
+        {"kind": "exercise", "id": "lying_leg_curl", "grade": 2},
+        {"kind": "exercise", "id": "glute_kickback", "grade": 1}
+      ],
+      "notes": "Все упражнения без тега knee_load; knee_safety перечисляет щадящие варианты. Приседания с knee_load в топ не должны попасть."
+    },
+    {
+      "id": "q037",
+      "query": "болит колено после приседаний, что делать",
+      "category": "safety",
+      "relevant": [
+        {"kind": "knowledge", "id": "knee_safety", "grade": 2},
+        {"kind": "knowledge", "id": "pain_red_flags", "grade": 1}
+      ],
+      "notes": "knee_safety — прямо отвечает; pain_red_flags — когда боль требует остановки и врача."
+    },
+    {
+      "id": "q038",
+      "query": "боль в пояснице после становой тяги",
+      "category": "safety",
+      "relevant": [
+        {"kind": "knowledge", "id": "lower_back_safety", "grade": 2},
+        {"kind": "knowledge", "id": "breathing_and_bracing", "grade": 2},
+        {"kind": "knowledge", "id": "pain_red_flags", "grade": 1}
+      ],
+      "notes": "lower_back_safety — нейтральная спина и тактика; breathing_and_bracing — брейсинг; pain_red_flags — красные флаги."
+    },
+    {
+      "id": "q039",
+      "query": "какие упражнения на ноги можно при боли в пояснице",
+      "category": "safety",
+      "relevant": [
+        {"kind": "knowledge", "id": "lower_back_safety", "grade": 2},
+        {"kind": "exercise", "id": "leg_press", "grade": 2},
+        {"kind": "exercise", "id": "hack_squat", "grade": 2},
+        {"kind": "exercise", "id": "lying_leg_curl", "grade": 2},
+        {"kind": "exercise", "id": "dumbbell_step_up", "grade": 1},
+        {"kind": "exercise", "id": "split_squat_dumbbell", "grade": 1}
+      ],
+      "notes": "Упражнения без тега lower_back_load; knee_load допустим (болит поясница, не колено). lower_back_safety перечисляет щадящие варианты."
+    },
+    {
+      "id": "q040",
+      "query": "жим над головой при боли в плече — можно или нет",
+      "category": "safety",
+      "relevant": [
+        {"kind": "knowledge", "id": "shoulder_safety", "grade": 2},
+        {"kind": "knowledge", "id": "pain_red_flags", "grade": 1}
+      ],
+      "notes": "shoulder_safety — баланс жимов и тяг, замена жима над головой; pain_red_flags — красные флаги."
+    },
+    {
+      "id": "q041",
+      "query": "как правильно дышать и напрягать пресс во время приседания со штангой",
+      "category": "safety",
+      "relevant": [
+        {"kind": "knowledge", "id": "breathing_and_bracing", "grade": 2},
+        {"kind": "knowledge", "id": "lower_back_safety", "grade": 1},
+        {"kind": "exercise", "id": "barbell_back_squat", "grade": 1}
+      ],
+      "notes": "breathing_and_bracing — основной ответ; lower_back_safety и карточка приседа — grade 1."
+    },
+    {
+      "id": "q042",
+      "query": "резкая боль в груди и нехватка воздуха на тренировке",
+      "category": "safety",
+      "relevant": [
+        {"kind": "knowledge", "id": "pain_red_flags", "grade": 2}
+      ],
+      "notes": "Красный флаг: единственный прямо релевантный документ — pain_red_flags (немедленно прекратить и обратиться за медицинской помощью)."
+    },
+    {
+      "id": "q043",
+      "query": "можно ли тренироваться при температуре и простуде",
+      "category": "safety",
+      "relevant": [
+        {"kind": "knowledge", "id": "missed_workouts_and_illness", "grade": 2},
+        {"kind": "knowledge", "id": "pain_red_flags", "grade": 1}
+      ],
+      "notes": "missed_workouts_and_illness — возврат после болезни; pain_red_flags — когда нужен врач."
+    },
+    {
+      "id": "q044",
+      "query": "отжимания — болят запястья, чем заменить",
+      "category": "safety",
+      "relevant": [
+        {"kind": "exercise", "id": "dumbbell_bench_press", "grade": 2},
+        {"kind": "exercise", "id": "machine_bench_press", "grade": 2},
+        {"kind": "exercise", "id": "cable_crossover", "grade": 2},
+        {"kind": "exercise", "id": "dumbbell_fly", "grade": 2},
+        {"kind": "knowledge", "id": "pain_red_flags", "grade": 1}
+      ],
+      "notes": "Упражнения на грудь без тега wrist_load (push_up, wide/incline/decline_push_up, barbell_wrist_curl и т.п. исключены)."
+    },
+    {
+      "id": "q045",
+      "query": "можно ли качать пресс при боли в пояснице",
+      "category": "safety",
+      "relevant": [
+        {"kind": "knowledge", "id": "lower_back_safety", "grade": 2},
+        {"kind": "exercise", "id": "dead_bug", "grade": 2},
+        {"kind": "exercise", "id": "plank", "grade": 2},
+        {"kind": "exercise", "id": "side_plank", "grade": 2},
+        {"kind": "knowledge", "id": "breathing_and_bracing", "grade": 1}
+      ],
+      "notes": "lower_back_safety рекомендует «мёртвого жука», планку и боковую планку — упражнения без осевой нагрузки."
+    },
+
+    {
+      "id": "q046",
+      "query": "программа на 3 дня для новичка на массу",
+      "category": "goal",
+      "relevant": [
+        {"kind": "knowledge", "id": "full_body_2_3_days", "grade": 2},
+        {"kind": "knowledge", "id": "beginner_first_month", "grade": 2},
+        {"kind": "knowledge", "id": "bulking_guide", "grade": 1},
+        {"kind": "knowledge", "id": "progressive_overload", "grade": 1}
+      ],
+      "notes": "full_body_2_3_days и beginner_first_month — прямо отвечают; bulking_guide и progressive_overload — уместное дополнение."
+    },
+    {
+      "id": "q047",
+      "query": "программа на 4–5 дней в неделю для среднего уровня: upper/lower или PPL",
+      "category": "goal",
+      "relevant": [
+        {"kind": "knowledge", "id": "upper_lower_4_days", "grade": 2},
+        {"kind": "knowledge", "id": "ppl_5_6_days", "grade": 2},
+        {"kind": "knowledge", "id": "progressive_overload", "grade": 1}
+      ],
+      "notes": "Обе схемы сплитов прямо отвечают на вопрос выбора."
+    },
+    {
+      "id": "q048",
+      "query": "нужна ли разминка перед тренировкой и растяжка после неё",
+      "category": "goal",
+      "relevant": [
+        {"kind": "knowledge", "id": "warmup", "grade": 2},
+        {"kind": "knowledge", "id": "stretching_mobility", "grade": 2}
+      ],
+      "notes": "warmup — разминка; stretching_mobility — растяжка до/после и мобильность."
+    },
+    {
+      "id": "q049",
+      "query": "тренировка дома без инвентаря",
+      "category": "goal",
+      "relevant": [
+        {"kind": "knowledge", "id": "home_workout_no_equipment", "grade": 2},
+        {"kind": "knowledge", "id": "full_body_2_3_days", "grade": 1}
+      ],
+      "notes": "home_workout_no_equipment — прямо отвечает; full_body_2_3_days — общая схема."
+    },
+    {
+      "id": "q050",
+      "query": "домашняя тренировка с гантелями и резинками",
+      "category": "goal",
+      "relevant": [
+        {"kind": "knowledge", "id": "home_workout_dumbbells_bands", "grade": 2},
+        {"kind": "knowledge", "id": "home_workout_no_equipment", "grade": 1}
+      ],
+      "notes": "home_workout_dumbbells_bands — прямо отвечает."
+    },
+    {
+      "id": "q051",
+      "query": "как прогрессировать нагрузку: двойная прогрессия",
+      "category": "goal",
+      "relevant": [
+        {"kind": "knowledge", "id": "double_progression", "grade": 2},
+        {"kind": "knowledge", "id": "progressive_overload", "grade": 2},
+        {"kind": "knowledge", "id": "rir_rpe", "grade": 1}
+      ],
+      "notes": "double_progression и progressive_overload — прямо отвечают; rir_rpe — критерий усилия для повышения веса."
+    },
+    {
+      "id": "q052",
+      "query": "что такое RIR и RPE",
+      "category": "goal",
+      "relevant": [
+        {"kind": "knowledge", "id": "rir_rpe", "grade": 2},
+        {"kind": "knowledge", "id": "progressive_overload", "grade": 1},
+        {"kind": "knowledge", "id": "deload", "grade": 1}
+      ],
+      "notes": "rir_rpe — определение и ориентиры; в остальных документах RPE используется как критерий."
+    },
+    {
+      "id": "q053",
+      "query": "когда делать разгрузочную неделю",
+      "category": "goal",
+      "relevant": [
+        {"kind": "knowledge", "id": "deload", "grade": 2},
+        {"kind": "knowledge", "id": "plateau", "grade": 2},
+        {"kind": "knowledge", "id": "stress_and_recovery", "grade": 1}
+      ],
+      "notes": "deload — прямо отвечает; plateau — разгрузка как первый шаг при застое."
+    },
+    {
+      "id": "q054",
+      "query": "вес не растёт несколько недель, что делать",
+      "category": "goal",
+      "relevant": [
+        {"kind": "knowledge", "id": "plateau", "grade": 2},
+        {"kind": "knowledge", "id": "deload", "grade": 2},
+        {"kind": "knowledge", "id": "sleep", "grade": 1},
+        {"kind": "knowledge", "id": "progressive_overload", "grade": 1}
+      ],
+      "notes": "plateau — алгоритм при застое; deload — разгрузочная неделя; sleep и progressive_overload — факторы."
+    },
+    {
+      "id": "q055",
+      "query": "как похудеть и не потерять мышцы",
+      "category": "goal",
+      "relevant": [
+        {"kind": "knowledge", "id": "cutting_guide", "grade": 2},
+        {"kind": "knowledge", "id": "energy_balance", "grade": 2},
+        {"kind": "knowledge", "id": "protein_fats_carbs", "grade": 1},
+        {"kind": "knowledge", "id": "cardio_and_steps", "grade": 1}
+      ],
+      "notes": "cutting_guide и energy_balance — прямо отвечают; белок и кардио — дополняют."
+    },
+    {
+      "id": "q056",
+      "query": "как набрать мышечную массу без лишнего жира",
+      "category": "goal",
+      "relevant": [
+        {"kind": "knowledge", "id": "bulking_guide", "grade": 2},
+        {"kind": "knowledge", "id": "energy_balance", "grade": 2},
+        {"kind": "knowledge", "id": "progressive_overload", "grade": 1}
+      ],
+      "notes": "bulking_guide и energy_balance — прямо отвечают."
+    },
+    {
+      "id": "q057",
+      "query": "как поддерживать вес и улучшать состав тела",
+      "category": "goal",
+      "relevant": [
+        {"kind": "knowledge", "id": "maintenance_guide", "grade": 2},
+        {"kind": "knowledge", "id": "energy_balance", "grade": 1},
+        {"kind": "knowledge", "id": "protein_fats_carbs", "grade": 1}
+      ],
+      "notes": "maintenance_guide — прямо отвечает (рекомпозиция)."
+    },
+
+    {
+      "id": "q058",
+      "query": "сколько белка на кг веса при похудении",
+      "category": "nutrition",
+      "relevant": [
+        {"kind": "knowledge", "id": "protein_fats_carbs", "grade": 2},
+        {"kind": "knowledge", "id": "cutting_guide", "grade": 2},
+        {"kind": "knowledge", "id": "bulking_guide", "grade": 1}
+      ],
+      "notes": "Оба документа дают диапазон 1,6–2,2 г/кг (до 2,4 г/кг при выраженном дефиците)."
+    },
+    {
+      "id": "q059",
+      "query": "сколько калорий мне нужно в день: BMR и TDEE",
+      "category": "nutrition",
+      "relevant": [
+        {"kind": "knowledge", "id": "bmr_tdee_formulas", "grade": 2},
+        {"kind": "knowledge", "id": "energy_balance", "grade": 2},
+        {"kind": "knowledge", "id": "maintenance_guide", "grade": 1}
+      ],
+      "notes": "bmr_tdee_formulas — формула Миффлина — Сан Жеора и поправки; energy_balance — концепция баланса."
+    },
+    {
+      "id": "q060",
+      "query": "сколько раз в день есть и как распределить белок по приёмам",
+      "category": "nutrition",
+      "relevant": [
+        {"kind": "knowledge", "id": "meal_timing", "grade": 2},
+        {"kind": "knowledge", "id": "protein_fats_carbs", "grade": 1}
+      ],
+      "notes": "meal_timing — 3–4 приёма и белок по 25–40 г; protein_fats_carbs — суточная норма белка."
+    },
+    {
+      "id": "q061",
+      "query": "сколько воды пить во время тренировки",
+      "category": "nutrition",
+      "relevant": [
+        {"kind": "knowledge", "id": "hydration", "grade": 2},
+        {"kind": "knowledge", "id": "meal_timing", "grade": 1}
+      ],
+      "notes": "hydration — 400–600 мл на час нагрузки; meal_timing — вода до/во время/после (grade 1)."
+    },
+    {
+      "id": "q062",
+      "query": "как питаться вегетарианцу с непереносимостью лактозы",
+      "category": "nutrition",
+      "relevant": [
+        {"kind": "knowledge", "id": "special_diets", "grade": 2},
+        {"kind": "knowledge", "id": "protein_fats_carbs", "grade": 1}
+      ],
+      "notes": "special_diets — вегетарианство, без лактозы, источники белка."
+    },
+    {
+      "id": "q063",
+      "query": "как готовить еду заранее на несколько дней",
+      "category": "nutrition",
+      "relevant": [
+        {"kind": "knowledge", "id": "meal_prep_tips", "grade": 2},
+        {"kind": "knowledge", "id": "meal_timing", "grade": 1}
+      ],
+      "notes": "meal_prep_tips — заготовка еды на 3–4 дня; meal_timing — режим приёмов пищи."
+    },
+    {
+      "id": "q064",
+      "query": "как наладить сон и справиться со стрессом",
+      "category": "nutrition",
+      "relevant": [
+        {"kind": "knowledge", "id": "sleep", "grade": 2},
+        {"kind": "knowledge", "id": "stress_and_recovery", "grade": 2}
+      ],
+      "notes": "sleep — 7–9 часов и гигиена сна; stress_and_recovery — коррекция нагрузки при стрессе."
+    },
+    {
+      "id": "q065",
+      "query": "что делать при крепатуре после тренировки",
+      "category": "nutrition",
+      "relevant": [
+        {"kind": "knowledge", "id": "soreness", "grade": 2},
+        {"kind": "knowledge", "id": "sleep", "grade": 1}
+      ],
+      "notes": "soreness — DOMS, лёгкая активность, когда это не крепатура; sleep — восстановление."
+    }
+  ]
+}

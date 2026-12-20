@@ -1,0 +1,1173 @@
+{
+  "version": "1.0",
+  "note": "Шаблоны приёмов пищи. КБЖУ на порцию (kcal, protein_g, fat_g, carbs_g) НЕ задаются вручную — их пересчитывает и записывает scripts/build_meals.py из ингредиентов и data/products.json. Диетические теги (vegan, vegetarian, lactose_free, gluten_free, halal, budget) скрипт выводит автоматически: тег ставится, если он есть у КАЖДОГО ингредиента. quick_15 ставится при minutes <= 15, high_protein — при protein_g >= 25.",
+  "meals": [
+    {
+      "id": "oatmeal_banana_peanut_butter",
+      "name": "Овсянка на молоке с бананом и арахисовой пастой",
+      "meal_type": "breakfast",
+      "kcal": 535,
+      "protein_g": 19.8,
+      "fat_g": 18.0,
+      "carbs_g": 78.2,
+      "tags": [
+        "vegetarian",
+        "halal",
+        "quick_15"
+      ],
+      "ingredients": [
+        {
+          "product_id": "oat_flakes",
+          "grams": 60
+        },
+        {
+          "product_id": "milk_2_5",
+          "grams": 250
+        },
+        {
+          "product_id": "banana",
+          "grams": 100
+        },
+        {
+          "product_id": "peanut_butter",
+          "grams": 15
+        }
+      ],
+      "minutes": 10,
+      "instructions_short": "Сварите хлопья в молоке 5–7 минут на среднем огне. Добавьте нарезанный банан и арахисовую пасту, перемешайте."
+    },
+    {
+      "id": "oatmeal_soy_berries_almonds",
+      "name": "Овсянка на соевом напитке с ягодами и миндалём",
+      "meal_type": "breakfast",
+      "kcal": 429,
+      "protein_g": 18.8,
+      "fat_g": 15.5,
+      "carbs_g": 53.3,
+      "tags": [
+        "vegan",
+        "vegetarian",
+        "lactose_free",
+        "halal",
+        "quick_15"
+      ],
+      "ingredients": [
+        {
+          "product_id": "oat_flakes",
+          "grams": 50
+        },
+        {
+          "product_id": "soy_milk",
+          "grams": 250
+        },
+        {
+          "product_id": "berries_frozen",
+          "grams": 100
+        },
+        {
+          "product_id": "almonds",
+          "grams": 15
+        }
+      ],
+      "minutes": 10,
+      "instructions_short": "Отварите хлопья в соевом напитке 5–7 минут. Добавьте ягоды (можно прямо замороженными) и рубленый миндаль."
+    },
+    {
+      "id": "omelette_vegetables_toast",
+      "name": "Омлет с овощами и цельнозерновым тостом",
+      "meal_type": "breakfast",
+      "kcal": 444,
+      "protein_g": 28.9,
+      "fat_g": 21.7,
+      "carbs_g": 33.4,
+      "tags": [
+        "vegetarian",
+        "lactose_free",
+        "halal",
+        "budget",
+        "quick_15",
+        "high_protein"
+      ],
+      "ingredients": [
+        {
+          "product_id": "egg",
+          "grams": 150
+        },
+        {
+          "product_id": "tomato",
+          "grams": 80
+        },
+        {
+          "product_id": "bell_pepper",
+          "grams": 60
+        },
+        {
+          "product_id": "spinach",
+          "grams": 30
+        },
+        {
+          "product_id": "whole_grain_bread",
+          "grams": 60
+        },
+        {
+          "product_id": "sunflower_oil",
+          "grams": 5
+        }
+      ],
+      "minutes": 12,
+      "instructions_short": "Обжарьте нарезанные овощи 2–3 минуты на масле, залейте взбитыми яйцами и готовьте под крышкой до схватывания. Подавайте с тостом."
+    },
+    {
+      "id": "cottage_cheese_berries_honey",
+      "name": "Творог с ягодами и мёдом",
+      "meal_type": "breakfast",
+      "kcal": 317,
+      "protein_g": 34.8,
+      "fat_g": 10.3,
+      "carbs_g": 21.8,
+      "tags": [
+        "vegetarian",
+        "gluten_free",
+        "halal",
+        "quick_15",
+        "high_protein"
+      ],
+      "ingredients": [
+        {
+          "product_id": "cottage_cheese_5",
+          "grams": 200
+        },
+        {
+          "product_id": "berries_frozen",
+          "grams": 100
+        },
+        {
+          "product_id": "honey",
+          "grams": 10
+        }
+      ],
+      "minutes": 5,
+      "instructions_short": "Выложите творог в миску, добавьте размороженные ягоды и полейте мёдом."
+    },
+    {
+      "id": "greek_yogurt_apple_walnuts",
+      "name": "Греческий йогурт с яблоком, грецкими орехами и мёдом",
+      "meal_type": "breakfast",
+      "kcal": 373,
+      "protein_g": 27.7,
+      "fat_g": 15.0,
+      "carbs_g": 35.8,
+      "tags": [
+        "vegetarian",
+        "gluten_free",
+        "halal",
+        "quick_15",
+        "high_protein"
+      ],
+      "ingredients": [
+        {
+          "product_id": "greek_yogurt",
+          "grams": 250
+        },
+        {
+          "product_id": "apple",
+          "grams": 120
+        },
+        {
+          "product_id": "walnuts",
+          "grams": 15
+        },
+        {
+          "product_id": "honey",
+          "grams": 10
+        }
+      ],
+      "minutes": 5,
+      "instructions_short": "Смешайте йогурт с нарезанным яблоком, посыпьте рублеными орехами и добавьте мёд."
+    },
+    {
+      "id": "tofu_scramble_vegetables",
+      "name": "Тофу-скрэмбл с овощами и безглютеновым хлебом",
+      "meal_type": "breakfast",
+      "kcal": 452,
+      "protein_g": 24.9,
+      "fat_g": 23.4,
+      "carbs_g": 40.9,
+      "tags": [
+        "vegetarian",
+        "lactose_free",
+        "gluten_free",
+        "halal",
+        "quick_15"
+      ],
+      "ingredients": [
+        {
+          "product_id": "tofu",
+          "grams": 250
+        },
+        {
+          "product_id": "bell_pepper",
+          "grams": 80
+        },
+        {
+          "product_id": "spinach",
+          "grams": 40
+        },
+        {
+          "product_id": "tomato",
+          "grams": 60
+        },
+        {
+          "product_id": "olive_oil",
+          "grams": 8
+        },
+        {
+          "product_id": "gluten_free_bread",
+          "grams": 60
+        }
+      ],
+      "minutes": 12,
+      "instructions_short": "Разомните тофу вилкой, обжарьте с овощами на оливковом масле 5–7 минут, посолите. Подавайте с поджаренным безглютеновым хлебом."
+    },
+    {
+      "id": "buckwheat_porridge_milk",
+      "name": "Гречневая каша на молоке с мёдом",
+      "meal_type": "breakfast",
+      "kcal": 384,
+      "protein_g": 13.6,
+      "fat_g": 12.0,
+      "carbs_g": 60.5,
+      "tags": [
+        "vegetarian",
+        "gluten_free",
+        "halal"
+      ],
+      "ingredients": [
+        {
+          "product_id": "buckwheat",
+          "grams": 60
+        },
+        {
+          "product_id": "milk_2_5",
+          "grams": 200
+        },
+        {
+          "product_id": "honey",
+          "grams": 10
+        },
+        {
+          "product_id": "olive_oil",
+          "grams": 5
+        }
+      ],
+      "minutes": 25,
+      "instructions_short": "Отварите гречку в воде до полуготовности, влейте молоко и варите ещё 5–7 минут. Добавьте масло и мёд."
+    },
+    {
+      "id": "lactose_free_cottage_avocado_toast",
+      "name": "Тост с безлактозным творогом, авокадо и яйцом",
+      "meal_type": "breakfast",
+      "kcal": 490,
+      "protein_g": 35.6,
+      "fat_g": 22.7,
+      "carbs_g": 37.4,
+      "tags": [
+        "vegetarian",
+        "lactose_free",
+        "gluten_free",
+        "halal",
+        "quick_15",
+        "high_protein"
+      ],
+      "ingredients": [
+        {
+          "product_id": "gluten_free_bread",
+          "grams": 60
+        },
+        {
+          "product_id": "lactose_free_cottage",
+          "grams": 150
+        },
+        {
+          "product_id": "avocado",
+          "grams": 50
+        },
+        {
+          "product_id": "cucumber",
+          "grams": 60
+        },
+        {
+          "product_id": "egg",
+          "grams": 50
+        }
+      ],
+      "minutes": 10,
+      "instructions_short": "Подсушите хлеб в тостере. Смажьте творогом, сверху выложите ломтики авокадо, огурец и половинку варёного яйца."
+    },
+    {
+      "id": "lactose_free_cottage_banana_almonds",
+      "name": "Безлактозный творог с бананом и миндалём",
+      "meal_type": "breakfast",
+      "kcal": 422,
+      "protein_g": 34.9,
+      "fat_g": 16.8,
+      "carbs_g": 37.8,
+      "tags": [
+        "vegetarian",
+        "lactose_free",
+        "gluten_free",
+        "halal",
+        "quick_15",
+        "high_protein"
+      ],
+      "ingredients": [
+        {
+          "product_id": "lactose_free_cottage",
+          "grams": 180
+        },
+        {
+          "product_id": "banana",
+          "grams": 100
+        },
+        {
+          "product_id": "almonds",
+          "grams": 15
+        },
+        {
+          "product_id": "honey",
+          "grams": 10
+        }
+      ],
+      "minutes": 5,
+      "instructions_short": "Выложите творог в миску, добавьте кружочки банана, рубленый миндаль и мёд."
+    },
+    {
+      "id": "chicken_breast_rice_broccoli",
+      "name": "Куриная грудка с рисом, брокколи и морковью",
+      "meal_type": "lunch",
+      "kcal": 603,
+      "protein_g": 50.1,
+      "fat_g": 13.9,
+      "carbs_g": 71.5,
+      "tags": [
+        "lactose_free",
+        "gluten_free",
+        "halal",
+        "high_protein"
+      ],
+      "ingredients": [
+        {
+          "product_id": "chicken_breast",
+          "grams": 180
+        },
+        {
+          "product_id": "rice_white",
+          "grams": 70
+        },
+        {
+          "product_id": "broccoli",
+          "grams": 150
+        },
+        {
+          "product_id": "carrot",
+          "grams": 60
+        },
+        {
+          "product_id": "olive_oil",
+          "grams": 8
+        }
+      ],
+      "minutes": 30,
+      "instructions_short": "Отварите рис. Грудку нарежьте и обжарьте на масле до готовности, добавьте брокколи и морковь, тушите 5–7 минут под крышкой. Подавайте с рисом."
+    },
+    {
+      "id": "turkey_buckwheat_vegetable_salad",
+      "name": "Индейка с гречкой и овощным салатом",
+      "meal_type": "lunch",
+      "kcal": 538,
+      "protein_g": 47.6,
+      "fat_g": 15.2,
+      "carbs_g": 57.5,
+      "tags": [
+        "lactose_free",
+        "gluten_free",
+        "halal",
+        "high_protein"
+      ],
+      "ingredients": [
+        {
+          "product_id": "turkey_breast",
+          "grams": 170
+        },
+        {
+          "product_id": "buckwheat",
+          "grams": 70
+        },
+        {
+          "product_id": "cucumber",
+          "grams": 100
+        },
+        {
+          "product_id": "tomato",
+          "grams": 100
+        },
+        {
+          "product_id": "olive_oil",
+          "grams": 10
+        }
+      ],
+      "minutes": 30,
+      "instructions_short": "Отварите гречку. Индейку нарежьте и обжарьте на сухой сковороде или запеките. Нарежьте овощи, заправьте маслом, подавайте с гречкой и индейкой."
+    },
+    {
+      "id": "lentil_vegetable_stew_gluten_free_bread",
+      "name": "Чечевичное рагу с овощами и безглютеновым хлебом",
+      "meal_type": "lunch",
+      "kcal": 683,
+      "protein_g": 27.1,
+      "fat_g": 14.1,
+      "carbs_g": 112.9,
+      "tags": [
+        "vegetarian",
+        "lactose_free",
+        "gluten_free",
+        "halal",
+        "high_protein"
+      ],
+      "ingredients": [
+        {
+          "product_id": "lentils",
+          "grams": 80
+        },
+        {
+          "product_id": "potato",
+          "grams": 150
+        },
+        {
+          "product_id": "carrot",
+          "grams": 80
+        },
+        {
+          "product_id": "bell_pepper",
+          "grams": 80
+        },
+        {
+          "product_id": "tomato",
+          "grams": 100
+        },
+        {
+          "product_id": "olive_oil",
+          "grams": 10
+        },
+        {
+          "product_id": "gluten_free_bread",
+          "grams": 50
+        }
+      ],
+      "minutes": 35,
+      "instructions_short": "Промойте чечевицу, залейте водой и варите 15 минут. Добавьте нарезанные овощи и томат, тушите до мягкости, в конце влейте масло. Подавайте с безглютеновым хлебом."
+    },
+    {
+      "id": "chickpea_quinoa_vegetable_bowl",
+      "name": "Боул из нута, киноа и свежих овощей",
+      "meal_type": "lunch",
+      "kcal": 662,
+      "protein_g": 26.9,
+      "fat_g": 19.0,
+      "carbs_g": 100.6,
+      "tags": [
+        "vegan",
+        "vegetarian",
+        "lactose_free",
+        "gluten_free",
+        "halal",
+        "high_protein"
+      ],
+      "ingredients": [
+        {
+          "product_id": "chickpeas",
+          "grams": 80
+        },
+        {
+          "product_id": "quinoa",
+          "grams": 60
+        },
+        {
+          "product_id": "cucumber",
+          "grams": 100
+        },
+        {
+          "product_id": "tomato",
+          "grams": 100
+        },
+        {
+          "product_id": "bell_pepper",
+          "grams": 80
+        },
+        {
+          "product_id": "spinach",
+          "grams": 30
+        },
+        {
+          "product_id": "olive_oil",
+          "grams": 10
+        }
+      ],
+      "minutes": 30,
+      "instructions_short": "Замочите нут на ночь и отварите до мягкости (или используйте консервированный). Отварите киноа 12–15 минут. Смешайте с нарезанными овощами и заправьте маслом."
+    },
+    {
+      "id": "pasta_tuna_tomato",
+      "name": "Паста с тунцом, помидорами и шпинатом",
+      "meal_type": "lunch",
+      "kcal": 546,
+      "protein_g": 44.8,
+      "fat_g": 13.1,
+      "carbs_g": 63.7,
+      "tags": [
+        "lactose_free",
+        "halal",
+        "high_protein"
+      ],
+      "ingredients": [
+        {
+          "product_id": "pasta",
+          "grams": 80
+        },
+        {
+          "product_id": "tuna_canned",
+          "grams": 150
+        },
+        {
+          "product_id": "tomato",
+          "grams": 150
+        },
+        {
+          "product_id": "spinach",
+          "grams": 30
+        },
+        {
+          "product_id": "olive_oil",
+          "grams": 10
+        }
+      ],
+      "minutes": 20,
+      "instructions_short": "Отварите макароны. Обжарьте помидоры на масле 3 минуты, добавьте тунец и шпинат, прогрейте. Смешайте с пастой."
+    },
+    {
+      "id": "chicken_quinoa_avocado_salad",
+      "name": "Салат с курицей, киноа и авокадо",
+      "meal_type": "lunch",
+      "kcal": 548,
+      "protein_g": 43.5,
+      "fat_g": 22.6,
+      "carbs_g": 43.8,
+      "tags": [
+        "lactose_free",
+        "gluten_free",
+        "halal",
+        "quick_15",
+        "high_protein"
+      ],
+      "ingredients": [
+        {
+          "product_id": "chicken_breast",
+          "grams": 150
+        },
+        {
+          "product_id": "quinoa",
+          "grams": 50
+        },
+        {
+          "product_id": "cucumber",
+          "grams": 100
+        },
+        {
+          "product_id": "tomato",
+          "grams": 100
+        },
+        {
+          "product_id": "avocado",
+          "grams": 50
+        },
+        {
+          "product_id": "olive_oil",
+          "grams": 8
+        }
+      ],
+      "minutes": 15,
+      "instructions_short": "Отварите киноа 12–15 минут и остудите. Курицу нарежьте и обжарьте до готовности. Смешайте с овощами и авокадо, заправьте маслом."
+    },
+    {
+      "id": "tofu_rice_frozen_vegetables",
+      "name": "Тофу с рисом и замороженной овощной смесью",
+      "meal_type": "lunch",
+      "kcal": 554,
+      "protein_g": 24.7,
+      "fat_g": 19.1,
+      "carbs_g": 75.0,
+      "tags": [
+        "vegan",
+        "vegetarian",
+        "lactose_free",
+        "gluten_free",
+        "halal",
+        "quick_15"
+      ],
+      "ingredients": [
+        {
+          "product_id": "tofu",
+          "grams": 200
+        },
+        {
+          "product_id": "rice_white",
+          "grams": 70
+        },
+        {
+          "product_id": "frozen_veg_mix",
+          "grams": 200
+        },
+        {
+          "product_id": "sunflower_oil",
+          "grams": 8
+        }
+      ],
+      "minutes": 15,
+      "instructions_short": "Отварите рис (или возьмите вчерашний). Обжарьте тофу кубиками на масле 5 минут, добавьте овощную смесь и готовьте ещё 5 минут. Смешайте с рисом."
+    },
+    {
+      "id": "eggs_potato_vegetable_salad",
+      "name": "Яйца с картофелем и овощным салатом",
+      "meal_type": "lunch",
+      "kcal": 511,
+      "protein_g": 25.5,
+      "fat_g": 22.8,
+      "carbs_g": 51.0,
+      "tags": [
+        "vegetarian",
+        "lactose_free",
+        "gluten_free",
+        "halal",
+        "high_protein"
+      ],
+      "ingredients": [
+        {
+          "product_id": "egg",
+          "grams": 150
+        },
+        {
+          "product_id": "potato",
+          "grams": 250
+        },
+        {
+          "product_id": "cucumber",
+          "grams": 100
+        },
+        {
+          "product_id": "tomato",
+          "grams": 100
+        },
+        {
+          "product_id": "olive_oil",
+          "grams": 8
+        }
+      ],
+      "minutes": 20,
+      "instructions_short": "Отварите картофель и яйца вкрутую. Нарежьте, добавьте свежие овощи, заправьте маслом."
+    },
+    {
+      "id": "salmon_sweet_potato_broccoli",
+      "name": "Лосось с бататом и брокколи",
+      "meal_type": "dinner",
+      "kcal": 622,
+      "protein_g": 38.2,
+      "fat_g": 25.4,
+      "carbs_g": 60.5,
+      "tags": [
+        "lactose_free",
+        "gluten_free",
+        "halal",
+        "high_protein"
+      ],
+      "ingredients": [
+        {
+          "product_id": "salmon",
+          "grams": 150
+        },
+        {
+          "product_id": "sweet_potato",
+          "grams": 250
+        },
+        {
+          "product_id": "broccoli",
+          "grams": 150
+        },
+        {
+          "product_id": "olive_oil",
+          "grams": 5
+        }
+      ],
+      "minutes": 30,
+      "instructions_short": "Запеките батат и брокколи при 200 °C 20–25 минут. Лосось запеките или обжарьте по 4–5 минут с каждой стороны. Сбрызните всё маслом."
+    },
+    {
+      "id": "pollock_potato_cucumber_tomato",
+      "name": "Минтай с картофелем и салатом из огурцов и помидоров",
+      "meal_type": "dinner",
+      "kcal": 440,
+      "protein_g": 38.6,
+      "fat_g": 10.3,
+      "carbs_g": 50.0,
+      "tags": [
+        "lactose_free",
+        "gluten_free",
+        "halal",
+        "budget",
+        "high_protein"
+      ],
+      "ingredients": [
+        {
+          "product_id": "pollock",
+          "grams": 200
+        },
+        {
+          "product_id": "potato",
+          "grams": 250
+        },
+        {
+          "product_id": "cucumber",
+          "grams": 100
+        },
+        {
+          "product_id": "tomato",
+          "grams": 100
+        },
+        {
+          "product_id": "sunflower_oil",
+          "grams": 8
+        }
+      ],
+      "minutes": 30,
+      "instructions_short": "Отварите картофель. Минтай запеките в духовке 15–20 минут или обжарьте на сухой сковороде. Овощи нарежьте и заправьте маслом."
+    },
+    {
+      "id": "chicken_vegetable_stew",
+      "name": "Курица с овощным рагу",
+      "meal_type": "dinner",
+      "kcal": 533,
+      "protein_g": 49.6,
+      "fat_g": 14.3,
+      "carbs_g": 49.4,
+      "tags": [
+        "lactose_free",
+        "gluten_free",
+        "halal",
+        "budget",
+        "high_protein"
+      ],
+      "ingredients": [
+        {
+          "product_id": "chicken_breast",
+          "grams": 180
+        },
+        {
+          "product_id": "frozen_veg_mix",
+          "grams": 250
+        },
+        {
+          "product_id": "potato",
+          "grams": 150
+        },
+        {
+          "product_id": "tomato",
+          "grams": 100
+        },
+        {
+          "product_id": "sunflower_oil",
+          "grams": 8
+        }
+      ],
+      "minutes": 35,
+      "instructions_short": "Обжарьте нарезанную курицу 5 минут, добавьте картофель, томат и овощную смесь. Влейте немного воды и тушите под крышкой 20–25 минут."
+    },
+    {
+      "id": "beef_buckwheat_cucumber_tomato",
+      "name": "Нежирная говядина с гречкой и овощами",
+      "meal_type": "dinner",
+      "kcal": 614,
+      "protein_g": 40.9,
+      "fat_g": 27.2,
+      "carbs_g": 57.5,
+      "tags": [
+        "lactose_free",
+        "gluten_free",
+        "halal",
+        "high_protein"
+      ],
+      "ingredients": [
+        {
+          "product_id": "beef_lean",
+          "grams": 150
+        },
+        {
+          "product_id": "buckwheat",
+          "grams": 70
+        },
+        {
+          "product_id": "cucumber",
+          "grams": 100
+        },
+        {
+          "product_id": "tomato",
+          "grams": 100
+        },
+        {
+          "product_id": "olive_oil",
+          "grams": 8
+        }
+      ],
+      "minutes": 35,
+      "instructions_short": "Отварите гречку. Говядину нарежьте и обжарьте до готовности. Овощи нарежьте, заправьте маслом, подавайте с гречкой и мясом."
+    },
+    {
+      "id": "tofu_vegetable_stir_fry_rice",
+      "name": "Тофу-стир-фрай с рисом и овощами",
+      "meal_type": "dinner",
+      "kcal": 549,
+      "protein_g": 25.8,
+      "fat_g": 20.9,
+      "carbs_g": 73.4,
+      "tags": [
+        "vegan",
+        "vegetarian",
+        "lactose_free",
+        "gluten_free",
+        "halal",
+        "high_protein"
+      ],
+      "ingredients": [
+        {
+          "product_id": "tofu",
+          "grams": 200
+        },
+        {
+          "product_id": "rice_white",
+          "grams": 60
+        },
+        {
+          "product_id": "broccoli",
+          "grams": 150
+        },
+        {
+          "product_id": "bell_pepper",
+          "grams": 100
+        },
+        {
+          "product_id": "carrot",
+          "grams": 60
+        },
+        {
+          "product_id": "sunflower_oil",
+          "grams": 10
+        }
+      ],
+      "minutes": 25,
+      "instructions_short": "Отварите рис. Обжарьте тофу на сильном огне 5 минут, добавьте нарезанные овощи и жарьте ещё 5–7 минут, помешивая. Подавайте с рисом."
+    },
+    {
+      "id": "lentils_rice_vegetables_spinach",
+      "name": "Чечевица с рисом, овощами и шпинатом",
+      "meal_type": "dinner",
+      "kcal": 675,
+      "protein_g": 28.2,
+      "fat_g": 12.2,
+      "carbs_g": 116.7,
+      "tags": [
+        "vegan",
+        "vegetarian",
+        "lactose_free",
+        "gluten_free",
+        "halal",
+        "high_protein"
+      ],
+      "ingredients": [
+        {
+          "product_id": "lentils",
+          "grams": 80
+        },
+        {
+          "product_id": "rice_white",
+          "grams": 60
+        },
+        {
+          "product_id": "carrot",
+          "grams": 80
+        },
+        {
+          "product_id": "bell_pepper",
+          "grams": 100
+        },
+        {
+          "product_id": "tomato",
+          "grams": 150
+        },
+        {
+          "product_id": "spinach",
+          "grams": 50
+        },
+        {
+          "product_id": "olive_oil",
+          "grams": 10
+        }
+      ],
+      "minutes": 30,
+      "instructions_short": "Отварите чечевицу 15–20 минут. Обжарьте морковь и перец на масле, добавьте томат и шпинат, потушите 5 минут. Смешайте с чечевицей и отварным рисом."
+    },
+    {
+      "id": "omelette_spinach_avocado_salad",
+      "name": "Омлет со шпинатом и салат с авокадо",
+      "meal_type": "dinner",
+      "kcal": 402,
+      "protein_g": 23.4,
+      "fat_g": 28.6,
+      "carbs_g": 15.8,
+      "tags": [
+        "vegetarian",
+        "lactose_free",
+        "gluten_free",
+        "halal",
+        "quick_15"
+      ],
+      "ingredients": [
+        {
+          "product_id": "egg",
+          "grams": 150
+        },
+        {
+          "product_id": "spinach",
+          "grams": 60
+        },
+        {
+          "product_id": "tomato",
+          "grams": 100
+        },
+        {
+          "product_id": "cucumber",
+          "grams": 100
+        },
+        {
+          "product_id": "avocado",
+          "grams": 60
+        },
+        {
+          "product_id": "olive_oil",
+          "grams": 5
+        }
+      ],
+      "minutes": 12,
+      "instructions_short": "Припустите шпинат 1 минуту, залейте взбитыми яйцами и готовьте под крышкой. Овощи и авокадо нарежьте, заправьте маслом, подавайте с омлетом."
+    },
+    {
+      "id": "red_beans_rice_vegetables",
+      "name": "Красная фасоль с рисом и овощами",
+      "meal_type": "dinner",
+      "kcal": 625,
+      "protein_g": 25.8,
+      "fat_g": 9.7,
+      "carbs_g": 113.7,
+      "tags": [
+        "vegan",
+        "vegetarian",
+        "lactose_free",
+        "gluten_free",
+        "halal",
+        "budget",
+        "high_protein"
+      ],
+      "ingredients": [
+        {
+          "product_id": "beans_red",
+          "grams": 80
+        },
+        {
+          "product_id": "rice_white",
+          "grams": 60
+        },
+        {
+          "product_id": "tomato",
+          "grams": 150
+        },
+        {
+          "product_id": "carrot",
+          "grams": 80
+        },
+        {
+          "product_id": "bell_pepper",
+          "grams": 80
+        },
+        {
+          "product_id": "sunflower_oil",
+          "grams": 8
+        }
+      ],
+      "minutes": 35,
+      "instructions_short": "Замочите фасоль на ночь и отварите до мягкости. Обжарьте морковь и перец, добавьте томат и фасоль, потушите 10 минут. Подавайте с рисом."
+    },
+    {
+      "id": "greek_yogurt_berries",
+      "name": "Греческий йогурт с ягодами и мёдом",
+      "meal_type": "snack",
+      "kcal": 170,
+      "protein_g": 15.8,
+      "fat_g": 3.3,
+      "carbs_g": 19.5,
+      "tags": [
+        "vegetarian",
+        "gluten_free",
+        "halal",
+        "quick_15"
+      ],
+      "ingredients": [
+        {
+          "product_id": "greek_yogurt",
+          "grams": 150
+        },
+        {
+          "product_id": "berries_frozen",
+          "grams": 100
+        },
+        {
+          "product_id": "honey",
+          "grams": 5
+        }
+      ],
+      "minutes": 3,
+      "instructions_short": "Смешайте йогурт с размороженными ягодами, добавьте мёд."
+    },
+    {
+      "id": "cottage_cheese_apple",
+      "name": "Творог с яблоком",
+      "meal_type": "snack",
+      "kcal": 244,
+      "protein_g": 25.9,
+      "fat_g": 7.7,
+      "carbs_g": 19.3,
+      "tags": [
+        "vegetarian",
+        "gluten_free",
+        "halal",
+        "budget",
+        "quick_15",
+        "high_protein"
+      ],
+      "ingredients": [
+        {
+          "product_id": "cottage_cheese_5",
+          "grams": 150
+        },
+        {
+          "product_id": "apple",
+          "grams": 120
+        }
+      ],
+      "minutes": 3,
+      "instructions_short": "Нарежьте яблоко ломтиками и подавайте с творогом."
+    },
+    {
+      "id": "protein_shake_banana",
+      "name": "Соевый протеиновый коктейль с бананом",
+      "meal_type": "snack",
+      "kcal": 296,
+      "protein_g": 35.8,
+      "fat_g": 6.0,
+      "carbs_g": 29.1,
+      "tags": [
+        "vegan",
+        "vegetarian",
+        "lactose_free",
+        "gluten_free",
+        "halal",
+        "quick_15",
+        "high_protein"
+      ],
+      "ingredients": [
+        {
+          "product_id": "soy_protein",
+          "grams": 30
+        },
+        {
+          "product_id": "soy_milk",
+          "grams": 250
+        },
+        {
+          "product_id": "banana",
+          "grams": 100
+        }
+      ],
+      "minutes": 3,
+      "instructions_short": "Взбейте в шейкере или блендере соевый протеин, напиток и банан до однородности."
+    },
+    {
+      "id": "apple_almonds",
+      "name": "Яблоко с миндалём",
+      "meal_type": "snack",
+      "kcal": 223,
+      "protein_g": 5.8,
+      "fat_g": 12.8,
+      "carbs_g": 26.1,
+      "tags": [
+        "vegan",
+        "vegetarian",
+        "lactose_free",
+        "gluten_free",
+        "halal",
+        "quick_15"
+      ],
+      "ingredients": [
+        {
+          "product_id": "apple",
+          "grams": 150
+        },
+        {
+          "product_id": "almonds",
+          "grams": 25
+        }
+      ],
+      "minutes": 1,
+      "instructions_short": "Возьмите с собой яблоко и горсть миндаля — перекус без готовки."
+    },
+    {
+      "id": "lactose_free_cottage_banana_walnuts",
+      "name": "Безлактозный творог с бананом и грецкими орехами",
+      "meal_type": "snack",
+      "kcal": 334,
+      "protein_g": 28.1,
+      "fat_g": 14.3,
+      "carbs_g": 27.2,
+      "tags": [
+        "vegetarian",
+        "lactose_free",
+        "gluten_free",
+        "halal",
+        "quick_15",
+        "high_protein"
+      ],
+      "ingredients": [
+        {
+          "product_id": "lactose_free_cottage",
+          "grams": 150
+        },
+        {
+          "product_id": "banana",
+          "grams": 100
+        },
+        {
+          "product_id": "walnuts",
+          "grams": 10
+        }
+      ],
+      "minutes": 3,
+      "instructions_short": "Смешайте творог с кружочками банана и рублеными грецкими орехами."
+    }
+  ]
+}

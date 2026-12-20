@@ -1,0 +1,194 @@
+{
+  "log_id": "l09_plateau_3weeks",
+  "user_id": "p06",
+  "plan_id": "pl_p06_intense",
+  "day_index": 1,
+  "date": "2026-12-01",
+  "entries": [
+    {
+      "exercise_id": "barbell_bench_press",
+      "target_sets": 4,
+      "target_rep_min": 5,
+      "target_rep_max": 8,
+      "target_weight_kg": 90.0,
+      "sets": [
+        {
+          "set_index": 1,
+          "weight_kg": 90.0,
+          "reps": 8,
+          "rpe": 9,
+          "done": true
+        },
+        {
+          "set_index": 2,
+          "weight_kg": 90.0,
+          "reps": 8,
+          "rpe": 9,
+          "done": true
+        },
+        {
+          "set_index": 3,
+          "weight_kg": 90.0,
+          "reps": 8,
+          "rpe": 9.5,
+          "done": true
+        },
+        {
+          "set_index": 4,
+          "weight_kg": 90.0,
+          "reps": 8,
+          "rpe": 9.5,
+          "done": true
+        }
+      ],
+      "note": "Верх диапазона, но тяжело: 4-я неделя без роста e1RM",
+      "pain": false,
+      "pain_location": null,
+      "substituted_from": null
+    },
+    {
+      "exercise_id": "incline_dumbbell_press",
+      "target_sets": 3,
+      "target_rep_min": 8,
+      "target_rep_max": 12,
+      "target_weight_kg": 30.0,
+      "sets": [
+        {
+          "set_index": 1,
+          "weight_kg": 30.0,
+          "reps": 12,
+          "rpe": 8,
+          "done": true
+        },
+        {
+          "set_index": 2,
+          "weight_kg": 30.0,
+          "reps": 12,
+          "rpe": 8,
+          "done": true
+        },
+        {
+          "set_index": 3,
+          "weight_kg": 30.0,
+          "reps": 12,
+          "rpe": 8,
+          "done": true
+        }
+      ],
+      "note": "",
+      "pain": false,
+      "pain_location": null,
+      "substituted_from": null
+    },
+    {
+      "exercise_id": "cable_lateral_raise",
+      "target_sets": 3,
+      "target_rep_min": 12,
+      "target_rep_max": 15,
+      "target_weight_kg": 10.0,
+      "sets": [
+        {
+          "set_index": 1,
+          "weight_kg": 10.0,
+          "reps": 15,
+          "rpe": 8,
+          "done": true
+        },
+        {
+          "set_index": 2,
+          "weight_kg": 10.0,
+          "reps": 15,
+          "rpe": 8,
+          "done": true
+        },
+        {
+          "set_index": 3,
+          "weight_kg": 10.0,
+          "reps": 15,
+          "rpe": 8,
+          "done": true
+        }
+      ],
+      "note": "",
+      "pain": false,
+      "pain_location": null,
+      "substituted_from": null
+    },
+    {
+      "exercise_id": "triceps_pushdown",
+      "target_sets": 3,
+      "target_rep_min": 10,
+      "target_rep_max": 12,
+      "target_weight_kg": 30.0,
+      "sets": [
+        {
+          "set_index": 1,
+          "weight_kg": 30.0,
+          "reps": 12,
+          "rpe": 8,
+          "done": true
+        },
+        {
+          "set_index": 2,
+          "weight_kg": 30.0,
+          "reps": 12,
+          "rpe": 8,
+          "done": true
+        },
+        {
+          "set_index": 3,
+          "weight_kg": 30.0,
+          "reps": 12,
+          "rpe": 8,
+          "done": true
+        }
+      ],
+      "note": "",
+      "pain": false,
+      "pain_location": null,
+      "substituted_from": null
+    },
+    {
+      "exercise_id": "rope_pushdown",
+      "target_sets": 3,
+      "target_rep_min": 10,
+      "target_rep_max": 12,
+      "target_weight_kg": 25.0,
+      "sets": [
+        {
+          "set_index": 1,
+          "weight_kg": 25.0,
+          "reps": 12,
+          "rpe": 8,
+          "done": true
+        },
+        {
+          "set_index": 2,
+          "weight_kg": 25.0,
+          "reps": 12,
+          "rpe": 8,
+          "done": true
+        },
+        {
+          "set_index": 3,
+          "weight_kg": 25.0,
+          "reps": 12,
+          "rpe": 8,
+          "done": true
+        }
+      ],
+      "note": "",
+      "pain": false,
+      "pain_location": null,
+      "substituted_from": null
+    }
+  ],
+  "readiness": {
+    "sleep_quality": 4,
+    "soreness": 2,
+    "energy": 4,
+    "stress": 2
+  },
+  "duration_min": 65,
+  "note": "Жим штанги снова на том же весе и повторах — четвёртую неделю без роста e1RM; остальные упражнения растут."
+}

@@ -1,0 +1,254 @@
+{
+  "plan_id": "pl_p07_balanced",
+  "user_id": "p07",
+  "variant": "balanced",
+  "created_at": "2026-11-20T10:00:00Z",
+  "goal": "maintain",
+  "split_name": "full_body_3_days",
+  "days_per_week": 3,
+  "days": [
+    {
+      "day_index": 1,
+      "title": "Всё тело A (дом)",
+      "focus_muscles": [
+        "quads",
+        "back_upper",
+        "shoulders_front",
+        "biceps"
+      ],
+      "exercises": [
+        {
+          "exercise_id": "dumbbell_squat",
+          "name_ru": "Приседания с гантелями",
+          "sets": 3,
+          "rep_min": 8,
+          "rep_max": 12,
+          "rest_sec": 90,
+          "target_weight_kg": 20.0,
+          "rir": 3,
+          "note": "",
+          "technique_short": "Встаньте прямо, держа в каждой руке по гантели (ладони обращены в сторону ног)."
+        },
+        {
+          "exercise_id": "one_arm_dumbbell_row",
+          "name_ru": "Тяга гантели одной рукой к поясу",
+          "sets": 3,
+          "rep_min": 8,
+          "rep_max": 12,
+          "rest_sec": 90,
+          "target_weight_kg": 10.0,
+          "rir": 3,
+          "note": "",
+          "technique_short": "Выберите плоскую скамью и поставьте по гантели с каждой стороны."
+        },
+        {
+          "exercise_id": "dumbbell_shoulder_press",
+          "name_ru": "Жим гантелей сидя",
+          "sets": 3,
+          "rep_min": 8,
+          "rep_max": 12,
+          "rest_sec": 90,
+          "target_weight_kg": 10.0,
+          "rir": 3,
+          "note": "",
+          "technique_short": "Держа гантели в каждой руке, сядьте на скамью для жима или скамью с поддержкой спины."
+        },
+        {
+          "exercise_id": "dumbbell_bicep_curl",
+          "name_ru": "Подъёмы гантелей на бицепс",
+          "sets": 3,
+          "rep_min": 10,
+          "rep_max": 12,
+          "rest_sec": 60,
+          "target_weight_kg": 10.0,
+          "rir": 3,
+          "note": "",
+          "technique_short": "Встаньте прямо, взяв в каждую руку по гантели на расстоянии вытянутой руки."
+        }
+      ],
+      "estimated_minutes": 30
+    },
+    {
+      "day_index": 2,
+      "title": "Всё тело B (дом)",
+      "focus_muscles": [
+        "glutes",
+        "hamstrings",
+        "back_upper",
+        "shoulders_side",
+        "shoulders_rear",
+        "chest"
+      ],
+      "exercises": [
+        {
+          "exercise_id": "glute_bridge",
+          "name_ru": "Ягодичный мост без веса",
+          "sets": 3,
+          "rep_min": 12,
+          "rep_max": 15,
+          "rest_sec": 60,
+          "target_weight_kg": null,
+          "rir": 3,
+          "note": "Собственный вес",
+          "technique_short": "Лягте на пол на спину, руки по бокам, колени согнуты."
+        },
+        {
+          "exercise_id": "stiff_leg_dumbbell_deadlift",
+          "name_ru": "Становая тяга на прямых ногах с гантелями",
+          "sets": 3,
+          "rep_min": 10,
+          "rep_max": 12,
+          "rest_sec": 90,
+          "target_weight_kg": 14.0,
+          "rir": 3,
+          "note": "",
+          "technique_short": "Возьмите пару гантелей, держа их рядом с собой на расстоянии вытянутой руки."
+        },
+        {
+          "exercise_id": "bent_over_dumbbell_row",
+          "name_ru": "Тяга двух гантелей в наклоне",
+          "sets": 3,
+          "rep_min": 10,
+          "rep_max": 12,
+          "rest_sec": 90,
+          "target_weight_kg": 10.0,
+          "rir": 3,
+          "note": "",
+          "technique_short": "Возьмите в каждую руку по гантели (ладони обращены к туловищу), слегка согните колени и подайте туловище вперед, сгибаясь в талии; наклоняясь,…"
+        },
+        {
+          "exercise_id": "band_lateral_raise",
+          "name_ru": "Махи в стороны с резинкой",
+          "sets": 3,
+          "rep_min": 12,
+          "rep_max": 15,
+          "rest_sec": 60,
+          "target_weight_kg": null,
+          "rir": 3,
+          "note": "Собственный вес",
+          "technique_short": "Для начала встаньте на эластичную ленту так, чтобы напряжение начиналось на расстоянии вытянутой руки."
+        },
+        {
+          "exercise_id": "band_pull_apart",
+          "name_ru": "Разведение резинки перед собой",
+          "sets": 3,
+          "rep_min": 12,
+          "rep_max": 15,
+          "rest_sec": 60,
+          "target_weight_kg": null,
+          "rir": 3,
+          "note": "Собственный вес",
+          "technique_short": "Начните с вытянутых прямо перед собой рук, удерживая ленту обеими руками."
+        },
+        {
+          "exercise_id": "push_up",
+          "name_ru": "Отжимания от пола",
+          "sets": 3,
+          "rep_min": 8,
+          "rep_max": 12,
+          "rest_sec": 90,
+          "target_weight_kg": null,
+          "rir": 3,
+          "note": "Собственный вес",
+          "technique_short": "Лягте на пол лицом вниз и поставьте руки на расстоянии около 36 дюймов друг от друга, удерживая туловище на расстоянии вытянутой руки."
+        }
+      ],
+      "estimated_minutes": 40
+    },
+    {
+      "day_index": 3,
+      "title": "Всё тело C (дом)",
+      "focus_muscles": [
+        "quads",
+        "glutes",
+        "shoulders_rear",
+        "biceps",
+        "abs",
+        "hamstrings"
+      ],
+      "exercises": [
+        {
+          "exercise_id": "bodyweight_walking_lunge",
+          "name_ru": "Выпады в ходьбе без веса",
+          "sets": 3,
+          "rep_min": 10,
+          "rep_max": 12,
+          "rest_sec": 60,
+          "target_weight_kg": null,
+          "rir": 3,
+          "note": "Собственный вес",
+          "technique_short": "Начните стоять, поставив ноги на ширине плеч и положив руки на бедра."
+        },
+        {
+          "exercise_id": "split_squat_dumbbell",
+          "name_ru": "Сплит-присед с гантелями",
+          "sets": 3,
+          "rep_min": 10,
+          "rep_max": 12,
+          "rest_sec": 90,
+          "target_weight_kg": 8.0,
+          "rir": 3,
+          "note": "",
+          "technique_short": "Встаньте в шахматную стойку, подняв заднюю ногу и выдвинув переднюю ногу."
+        },
+        {
+          "exercise_id": "reverse_fly",
+          "name_ru": "Разводка гантелей в наклоне на задние дельты",
+          "sets": 3,
+          "rep_min": 12,
+          "rep_max": 15,
+          "rest_sec": 60,
+          "target_weight_kg": 4.0,
+          "rir": 3,
+          "note": "",
+          "technique_short": "Для начала лягте на наклонную скамью, прижав грудь и живот к наклону."
+        },
+        {
+          "exercise_id": "hammer_curl",
+          "name_ru": "Молотковые сгибания (молотки)",
+          "sets": 3,
+          "rep_min": 10,
+          "rep_max": 12,
+          "rest_sec": 60,
+          "target_weight_kg": 6.0,
+          "rir": 3,
+          "note": "",
+          "technique_short": "Встаньте, выпрямив туловище и держа гантели в каждой руке на расстоянии вытянутой руки."
+        },
+        {
+          "exercise_id": "plank",
+          "name_ru": "Планка",
+          "sets": 3,
+          "rep_min": 30,
+          "rep_max": 60,
+          "rest_sec": 60,
+          "target_weight_kg": null,
+          "rir": 3,
+          "note": "Собственный вес",
+          "technique_short": "Примите положение лежа на полу, перенеся вес тела на пальцы ног и предплечья."
+        },
+        {
+          "exercise_id": "band_good_morning",
+          "name_ru": "Наклоны вперёд с резинкой (гуд морнинг)",
+          "sets": 3,
+          "rep_min": 12,
+          "rep_max": 15,
+          "rest_sec": 60,
+          "target_weight_kg": null,
+          "rir": 3,
+          "note": "Собственный вес",
+          "technique_short": "Используя ленту длиной 41 дюйм, встаньте на один конец, немного расставив ноги."
+        }
+      ],
+      "estimated_minutes": 40
+    }
+  ],
+  "summary": "Домашнее фулбоди 3 раза в неделю с гантелями, резинками и собственным весом: 3 подхода, 8–15 повторов, RIR 3.",
+  "rationale": "Три домашние тренировки в неделю поддерживают силу и состав тела. Упражнения подобраны только под доступный инвентарь (резинки, гантели, собственный вес).",
+  "citations": [
+    "full_body_2_3_days",
+    "home_workout_dumbbells_bands",
+    "maintenance_guide",
+    "special_diets"
+  ]
+}
