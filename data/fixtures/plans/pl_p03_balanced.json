@@ -1,0 +1,288 @@
+{
+  "plan_id": "pl_p03_balanced",
+  "user_id": "p03",
+  "variant": "balanced",
+  "created_at": "2026-11-20T10:00:00Z",
+  "goal": "bulk",
+  "split_name": "upper_lower_4_days",
+  "days_per_week": 4,
+  "days": [
+    {
+      "day_index": 1,
+      "title": "Верх A",
+      "focus_muscles": [
+        "chest",
+        "back_upper",
+        "back_lats",
+        "shoulders_front"
+      ],
+      "exercises": [
+        {
+          "exercise_id": "barbell_bench_press",
+          "name_ru": "Жим штанги лёжа средним хватом",
+          "sets": 4,
+          "rep_min": 6,
+          "rep_max": 10,
+          "rest_sec": 150,
+          "target_weight_kg": 80.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Лягте на ровную скамью."
+        },
+        {
+          "exercise_id": "bent_over_barbell_row",
+          "name_ru": "Тяга штанги в наклоне",
+          "sets": 4,
+          "rep_min": 6,
+          "rep_max": 10,
+          "rest_sec": 120,
+          "target_weight_kg": 60.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Удерживая штангу пронированным хватом (ладони обращены вниз), слегка согните ноги в коленях и подайте туловище вперед, сгибаясь в талии, сохраняя…"
+        },
+        {
+          "exercise_id": "lat_pulldown",
+          "name_ru": "Тяга верхнего блока широким хватом",
+          "sets": 3,
+          "rep_min": 8,
+          "rep_max": 12,
+          "rest_sec": 90,
+          "target_weight_kg": 60.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Сядьте на тяговый тренажер с широкой перекладиной, прикрепленной к верхнему шкиву."
+        },
+        {
+          "exercise_id": "dumbbell_shoulder_press",
+          "name_ru": "Жим гантелей сидя",
+          "sets": 3,
+          "rep_min": 8,
+          "rep_max": 12,
+          "rest_sec": 90,
+          "target_weight_kg": 22.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Держа гантели в каждой руке, сядьте на скамью для жима или скамью с поддержкой спины."
+        }
+      ],
+      "estimated_minutes": 45
+    },
+    {
+      "day_index": 2,
+      "title": "Низ A",
+      "focus_muscles": [
+        "quads",
+        "hamstrings",
+        "glutes",
+        "calves"
+      ],
+      "exercises": [
+        {
+          "exercise_id": "barbell_back_squat",
+          "name_ru": "Приседания со штангой на спине",
+          "sets": 4,
+          "rep_min": 6,
+          "rep_max": 8,
+          "rest_sec": 180,
+          "target_weight_kg": 95.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "В целях безопасности это упражнение лучше всего выполнять внутри стойки для приседаний."
+        },
+        {
+          "exercise_id": "romanian_deadlift",
+          "name_ru": "Румынская тяга со штангой",
+          "sets": 3,
+          "rep_min": 8,
+          "rep_max": 10,
+          "rest_sec": 120,
+          "target_weight_kg": 80.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Положите штангу перед собой на пол и возьмите ее пронированным (ладонями вниз) хватом чуть шире ширины плеч."
+        },
+        {
+          "exercise_id": "leg_press",
+          "name_ru": "Жим ногами в тренажёре",
+          "sets": 3,
+          "rep_min": 10,
+          "rep_max": 12,
+          "rest_sec": 120,
+          "target_weight_kg": 140.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Используя тренажер для жима ногами, сядьте на тренажер и поставьте ноги на платформу прямо перед собой на средней (ширине плеч) стойке."
+        },
+        {
+          "exercise_id": "standing_calf_raise",
+          "name_ru": "Подъёмы на носки стоя в тренажёре",
+          "sets": 4,
+          "rep_min": 10,
+          "rep_max": 15,
+          "rest_sec": 60,
+          "target_weight_kg": 60.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Отрегулируйте мягкий рычаг тренажера для подъема икр в соответствии с вашим ростом."
+        }
+      ],
+      "estimated_minutes": 45
+    },
+    {
+      "day_index": 3,
+      "title": "Верх B",
+      "focus_muscles": [
+        "chest",
+        "back_upper",
+        "back_lats",
+        "shoulders_side",
+        "biceps"
+      ],
+      "exercises": [
+        {
+          "exercise_id": "incline_barbell_bench_press",
+          "name_ru": "Жим штанги на наклонной скамье",
+          "sets": 4,
+          "rep_min": 6,
+          "rep_max": 10,
+          "rest_sec": 150,
+          "target_weight_kg": 65.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Лягте на наклонную скамью."
+        },
+        {
+          "exercise_id": "seated_cable_row",
+          "name_ru": "Тяга нижнего блока к поясу сидя",
+          "sets": 4,
+          "rep_min": 8,
+          "rep_max": 12,
+          "rest_sec": 120,
+          "target_weight_kg": 55.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Для этого упражнения вам понадобится тренажер для гребли с низкими блоками и V-образным грифом."
+        },
+        {
+          "exercise_id": "pull_up",
+          "name_ru": "Подтягивания на турнике",
+          "sets": 3,
+          "rep_min": 6,
+          "rep_max": 10,
+          "rest_sec": 120,
+          "target_weight_kg": null,
+          "rir": 2,
+          "note": "Собственный вес",
+          "technique_short": "Возьмитесь за перекладину ладонями вперед предписанным хватом."
+        },
+        {
+          "exercise_id": "side_lateral_raise",
+          "name_ru": "Махи гантелями в стороны (средние дельты)",
+          "sets": 3,
+          "rep_min": 12,
+          "rep_max": 15,
+          "rest_sec": 60,
+          "target_weight_kg": 10.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Возьмите пару гантелей и встаньте с прямым туловищем, гантели рядом с вами на расстоянии вытянутых рук, ладонями к себе."
+        },
+        {
+          "exercise_id": "barbell_curl",
+          "name_ru": "Подъёмы штанги на бицепс",
+          "sets": 3,
+          "rep_min": 8,
+          "rep_max": 12,
+          "rest_sec": 60,
+          "target_weight_kg": 30.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Встаньте, выпрямив туловище, удерживая штангу хватом на ширине плеч."
+        }
+      ],
+      "estimated_minutes": 50
+    },
+    {
+      "day_index": 4,
+      "title": "Низ B",
+      "focus_muscles": [
+        "glutes",
+        "hamstrings",
+        "quads",
+        "abs"
+      ],
+      "exercises": [
+        {
+          "exercise_id": "barbell_deadlift",
+          "name_ru": "Становая тяга со штангой",
+          "sets": 4,
+          "rep_min": 4,
+          "rep_max": 6,
+          "rest_sec": 180,
+          "target_weight_kg": 120.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Встаньте перед нагруженной штангой."
+        },
+        {
+          "exercise_id": "front_squat",
+          "name_ru": "Фронтальный присед со штангой",
+          "sets": 3,
+          "rep_min": 6,
+          "rep_max": 8,
+          "rest_sec": 150,
+          "target_weight_kg": 70.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "В целях безопасности это упражнение лучше всего выполнять внутри стойки для приседаний."
+        },
+        {
+          "exercise_id": "dumbbell_lunge",
+          "name_ru": "Выпады с гантелями",
+          "sets": 3,
+          "rep_min": 10,
+          "rep_max": 12,
+          "rest_sec": 90,
+          "target_weight_kg": 20.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Встаньте прямо, держа туловище прямо, держа в руках по бокам две гантели."
+        },
+        {
+          "exercise_id": "seated_leg_curl",
+          "name_ru": "Сгибания ног сидя в тренажёре",
+          "sets": 3,
+          "rep_min": 10,
+          "rep_max": 15,
+          "rest_sec": 60,
+          "target_weight_kg": 45.0,
+          "rir": 2,
+          "note": "",
+          "technique_short": "Отрегулируйте рычаг машины в соответствии с вашим ростом и сядьте на машину, прижавшись спиной к опоре для спины."
+        },
+        {
+          "exercise_id": "hanging_leg_raise",
+          "name_ru": "Подъёмы ног в висе",
+          "sets": 3,
+          "rep_min": 8,
+          "rep_max": 12,
+          "rest_sec": 60,
+          "target_weight_kg": null,
+          "rir": 2,
+          "note": "Собственный вес",
+          "technique_short": "Повисните на перекладине, вытянув обе руки на расстоянии вытянутой руки над собой, используя широкий или средний хват."
+        }
+      ],
+      "estimated_minutes": 50
+    }
+  ],
+  "summary": "Верх/низ 4 раза в неделю: 4 базовых упражнения в день, 6–12 повторов, RIR 2, прогрессия по двойной прогрессии.",
+  "rationale": "При 4 тренировках в неделю и среднем уровне подготовки верх/низ даёт по 2 стимула на каждую мышцу и достаточно объёма для набора массы. База — в начале дня, изоляция — в конце.",
+  "citations": [
+    "upper_lower_4_days",
+    "bulking_guide",
+    "progressive_overload",
+    "double_progression"
+  ]
+}

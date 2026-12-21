@@ -1,0 +1,179 @@
+{
+  "plan_id": "pl_p05_balanced",
+  "user_id": "p05",
+  "variant": "balanced",
+  "created_at": "2026-11-20T10:00:00Z",
+  "goal": "cut",
+  "split_name": "full_body_2_days",
+  "days_per_week": 2,
+  "days": [
+    {
+      "day_index": 1,
+      "title": "Всё тело A (дом)",
+      "focus_muscles": [
+        "quads",
+        "glutes",
+        "back_upper",
+        "shoulders_front",
+        "biceps"
+      ],
+      "exercises": [
+        {
+          "exercise_id": "dumbbell_squat",
+          "name_ru": "Приседания с гантелями",
+          "sets": 3,
+          "rep_min": 8,
+          "rep_max": 12,
+          "rest_sec": 90,
+          "target_weight_kg": 20.0,
+          "rir": 3,
+          "note": "",
+          "technique_short": "Встаньте прямо, держа в каждой руке по гантели (ладони обращены в сторону ног)."
+        },
+        {
+          "exercise_id": "dumbbell_lunge",
+          "name_ru": "Выпады с гантелями",
+          "sets": 3,
+          "rep_min": 10,
+          "rep_max": 12,
+          "rest_sec": 90,
+          "target_weight_kg": 20.0,
+          "rir": 3,
+          "note": "",
+          "technique_short": "Встаньте прямо, держа туловище прямо, держа в руках по бокам две гантели."
+        },
+        {
+          "exercise_id": "one_arm_dumbbell_row",
+          "name_ru": "Тяга гантели одной рукой к поясу",
+          "sets": 3,
+          "rep_min": 8,
+          "rep_max": 12,
+          "rest_sec": 90,
+          "target_weight_kg": 20.0,
+          "rir": 3,
+          "note": "",
+          "technique_short": "Выберите плоскую скамью и поставьте по гантели с каждой стороны."
+        },
+        {
+          "exercise_id": "dumbbell_shoulder_press",
+          "name_ru": "Жим гантелей сидя",
+          "sets": 3,
+          "rep_min": 8,
+          "rep_max": 12,
+          "rest_sec": 90,
+          "target_weight_kg": 10.0,
+          "rir": 3,
+          "note": "",
+          "technique_short": "Держа гантели в каждой руке, сядьте на скамью для жима или скамью с поддержкой спины."
+        },
+        {
+          "exercise_id": "dumbbell_bicep_curl",
+          "name_ru": "Подъёмы гантелей на бицепс",
+          "sets": 3,
+          "rep_min": 10,
+          "rep_max": 12,
+          "rest_sec": 60,
+          "target_weight_kg": 10.0,
+          "rir": 3,
+          "note": "",
+          "technique_short": "Встаньте прямо, взяв в каждую руку по гантели на расстоянии вытянутой руки."
+        }
+      ],
+      "estimated_minutes": 40
+    },
+    {
+      "day_index": 2,
+      "title": "Всё тело B (дом)",
+      "focus_muscles": [
+        "hamstrings",
+        "glutes",
+        "chest",
+        "shoulders_side",
+        "shoulders_rear",
+        "biceps"
+      ],
+      "exercises": [
+        {
+          "exercise_id": "stiff_leg_dumbbell_deadlift",
+          "name_ru": "Становая тяга на прямых ногах с гантелями",
+          "sets": 3,
+          "rep_min": 10,
+          "rep_max": 12,
+          "rest_sec": 90,
+          "target_weight_kg": 20.0,
+          "rir": 3,
+          "note": "",
+          "technique_short": "Возьмите пару гантелей, держа их рядом с собой на расстоянии вытянутой руки."
+        },
+        {
+          "exercise_id": "bent_over_dumbbell_row",
+          "name_ru": "Тяга двух гантелей в наклоне",
+          "sets": 3,
+          "rep_min": 10,
+          "rep_max": 12,
+          "rest_sec": 90,
+          "target_weight_kg": 16.0,
+          "rir": 3,
+          "note": "",
+          "technique_short": "Возьмите в каждую руку по гантели (ладони обращены к туловищу), слегка согните колени и подайте туловище вперед, сгибаясь в талии; наклоняясь,…"
+        },
+        {
+          "exercise_id": "push_up",
+          "name_ru": "Отжимания от пола",
+          "sets": 3,
+          "rep_min": 8,
+          "rep_max": 12,
+          "rest_sec": 90,
+          "target_weight_kg": null,
+          "rir": 3,
+          "note": "Собственный вес",
+          "technique_short": "Лягте на пол лицом вниз и поставьте руки на расстоянии около 36 дюймов друг от друга, удерживая туловище на расстоянии вытянутой руки."
+        },
+        {
+          "exercise_id": "side_lateral_raise",
+          "name_ru": "Махи гантелями в стороны (средние дельты)",
+          "sets": 3,
+          "rep_min": 12,
+          "rep_max": 15,
+          "rest_sec": 60,
+          "target_weight_kg": 6.0,
+          "rir": 3,
+          "note": "",
+          "technique_short": "Возьмите пару гантелей и встаньте с прямым туловищем, гантели рядом с вами на расстоянии вытянутых рук, ладонями к себе."
+        },
+        {
+          "exercise_id": "band_pull_apart",
+          "name_ru": "Разведение резинки перед собой",
+          "sets": 3,
+          "rep_min": 12,
+          "rep_max": 15,
+          "rest_sec": 60,
+          "target_weight_kg": null,
+          "rir": 3,
+          "note": "Собственный вес",
+          "technique_short": "Начните с вытянутых прямо перед собой рук, удерживая ленту обеими руками."
+        },
+        {
+          "exercise_id": "hammer_curl",
+          "name_ru": "Молотковые сгибания (молотки)",
+          "sets": 3,
+          "rep_min": 10,
+          "rep_max": 12,
+          "rest_sec": 60,
+          "target_weight_kg": 10.0,
+          "rir": 3,
+          "note": "",
+          "technique_short": "Встаньте, выпрямив туловище и держа гантели в каждой руке на расстоянии вытянутой руки."
+        }
+      ],
+      "estimated_minutes": 40
+    }
+  ],
+  "summary": "Домашнее фулбоди 2 раза в неделю с гантелями: 3 подхода, 8–15 повторов, RIR 3.",
+  "rationale": "Две тренировки в неделю — минимально достаточный объём, чтобы сохранить мышцы на дефиците. Все упражнения выполняются гантелями и собственным весом, без штанги и тренажёров.",
+  "citations": [
+    "full_body_2_3_days",
+    "home_workout_dumbbells_bands",
+    "cutting_guide"
+  ]
+}

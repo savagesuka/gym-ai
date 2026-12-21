@@ -1,0 +1,92 @@
+{
+  "plan_id": "pl_p02_balanced",
+  "user_id": "p02",
+  "last_deload_at": "2026-11-17",
+  "last_log_at": "2026-11-28",
+  "exercise_states": {
+    "leg_press": {
+      "consecutive_failures": 0,
+      "stagnant_weeks": 0,
+      "last_e1rm": 106.7,
+      "last_weight_kg": 80.0
+    },
+    "dumbbell_bench_press": {
+      "consecutive_failures": 0,
+      "stagnant_weeks": 0,
+      "last_e1rm": 20.8,
+      "last_weight_kg": 16.0
+    },
+    "lat_pulldown": {
+      "consecutive_failures": 0,
+      "stagnant_weeks": 0,
+      "last_e1rm": 60.0,
+      "last_weight_kg": 45.0
+    },
+    "seated_cable_row": {
+      "consecutive_failures": 0,
+      "stagnant_weeks": 0,
+      "last_e1rm": 53.3,
+      "last_weight_kg": 40.0
+    },
+    "goblet_squat": {
+      "consecutive_failures": 0,
+      "stagnant_weeks": 0,
+      "last_e1rm": 16.8,
+      "last_weight_kg": 12.0
+    },
+    "barbell_bench_press": {
+      "consecutive_failures": 0,
+      "stagnant_weeks": 0,
+      "last_e1rm": 46.7,
+      "last_weight_kg": 35.0
+    },
+    "one_arm_dumbbell_row": {
+      "consecutive_failures": 0,
+      "stagnant_weeks": 0,
+      "last_e1rm": 25.2,
+      "last_weight_kg": 18.0
+    },
+    "dumbbell_shoulder_press": {
+      "consecutive_failures": 0,
+      "stagnant_weeks": 0,
+      "last_e1rm": 14.0,
+      "last_weight_kg": 10.0
+    },
+    "lying_leg_curl": {
+      "consecutive_failures": 0,
+      "stagnant_weeks": 0,
+      "last_e1rm": 45.0,
+      "last_weight_kg": 30.0
+    },
+    "dumbbell_squat": {
+      "consecutive_failures": 0,
+      "stagnant_weeks": 0,
+      "last_e1rm": 28.0,
+      "last_weight_kg": 20.0
+    },
+    "barbell_hip_thrust": {
+      "consecutive_failures": 0,
+      "stagnant_weeks": 0,
+      "last_e1rm": 70.0,
+      "last_weight_kg": 50.0
+    },
+    "machine_bench_press": {
+      "consecutive_failures": 0,
+      "stagnant_weeks": 0,
+      "last_e1rm": 56.0,
+      "last_weight_kg": 40.0
+    },
+    "dumbbell_bicep_curl": {
+      "consecutive_failures": 0,
+      "stagnant_weeks": 0,
+      "last_e1rm": 14.0,
+      "last_weight_kg": 10.0
+    },
+    "standing_calf_raise": {
+      "consecutive_failures": 0,
+      "stagnant_weeks": 0,
+      "last_e1rm": 75.0,
+      "last_weight_kg": 50.0
+    }
+  }
+}

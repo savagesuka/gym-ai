@@ -1,0 +1,28 @@
+{
+  "user_id": "p05",
+  "name": "Дмитрий",
+  "sex": "male",
+  "age": 42,
+  "height_cm": 176,
+  "weight_kg": 88,
+  "goal": "cut",
+  "experience": "beginner",
+  "days_per_week": 2,
+  "training_place": "home",
+  "equipment": [
+    "dumbbell",
+    "bands",
+    "pullup_bar",
+    "bodyweight"
+  ],
+  "injuries": [],
+  "medical_notes": [],
+  "dietary": [],
+  "disliked_products": [
+    "тофу"
+  ],
+  "sleep_hours": 6.5,
+  "steps_per_day": 7000,
+  "activity_level": "moderate",
+  "updated_at": "2026-11-25T09:00:00Z"
+}

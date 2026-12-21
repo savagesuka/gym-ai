@@ -1,0 +1,254 @@
+[
+  {
+    "log_id": "s_l01",
+    "user_id": "s01",
+    "plan_id": "seed_plan_s01",
+    "day_index": 1,
+    "date": "2026-11-05",
+    "entries": [
+      {
+        "exercise_id": "barbell_bench_press",
+        "target_sets": 3,
+        "target_rep_min": 6,
+        "target_rep_max": 8,
+        "target_weight_kg": 30.0,
+        "sets": [
+          {
+            "set_index": 1,
+            "weight_kg": 30.0,
+            "reps": 8,
+            "rpe": 7,
+            "done": true
+          },
+          {
+            "set_index": 2,
+            "weight_kg": 30.0,
+            "reps": 8,
+            "rpe": 7,
+            "done": true
+          },
+          {
+            "set_index": 3,
+            "weight_kg": 30.0,
+            "reps": 8,
+            "rpe": 8,
+            "done": true
+          }
+        ],
+        "note": "Все подходы на верхней границе",
+        "pain": false,
+        "pain_location": null,
+        "substituted_from": null
+      },
+      {
+        "exercise_id": "lat_pulldown",
+        "target_sets": 3,
+        "target_rep_min": 8,
+        "target_rep_max": 12,
+        "target_weight_kg": 35.0,
+        "sets": [
+          {
+            "set_index": 1,
+            "weight_kg": 35.0,
+            "reps": 12,
+            "rpe": 8,
+            "done": true
+          },
+          {
+            "set_index": 2,
+            "weight_kg": 35.0,
+            "reps": 12,
+            "rpe": 8,
+            "done": true
+          },
+          {
+            "set_index": 3,
+            "weight_kg": 35.0,
+            "reps": 12,
+            "rpe": 8,
+            "done": true
+          }
+        ],
+        "note": "Все подходы на верхней границе",
+        "pain": false,
+        "pain_location": null,
+        "substituted_from": null
+      },
+      {
+        "exercise_id": "barbell_back_squat",
+        "target_sets": 3,
+        "target_rep_min": 8,
+        "target_rep_max": 10,
+        "target_weight_kg": 40.0,
+        "sets": [
+          {
+            "set_index": 1,
+            "weight_kg": 40.0,
+            "reps": 10,
+            "rpe": 8,
+            "done": true
+          },
+          {
+            "set_index": 2,
+            "weight_kg": 40.0,
+            "reps": 10,
+            "rpe": 8,
+            "done": true
+          },
+          {
+            "set_index": 3,
+            "weight_kg": 40.0,
+            "reps": 10,
+            "rpe": 8,
+            "done": true
+          }
+        ],
+        "note": "Все подходы на верхней границе",
+        "pain": false,
+        "pain_location": null,
+        "substituted_from": null
+      }
+    ],
+    "readiness": {
+      "sleep_quality": 4,
+      "soreness": 2,
+      "energy": 4,
+      "stress": 2
+    },
+    "duration_min": 50,
+    "note": "Seed-лог: все подходы на верхней границе, RPE 7–8 (ожидается повышение веса)."
+  },
+  {
+    "log_id": "s_l02",
+    "user_id": "s02",
+    "plan_id": "seed_plan_s02",
+    "day_index": 1,
+    "date": "2026-11-05",
+    "entries": [
+      {
+        "exercise_id": "barbell_bench_press",
+        "target_sets": 4,
+        "target_rep_min": 5,
+        "target_rep_max": 8,
+        "target_weight_kg": 80.0,
+        "sets": [
+          {
+            "set_index": 1,
+            "weight_kg": 80.0,
+            "reps": 6,
+            "rpe": 9.5,
+            "done": true
+          },
+          {
+            "set_index": 2,
+            "weight_kg": 80.0,
+            "reps": 5,
+            "rpe": 9.5,
+            "done": true
+          },
+          {
+            "set_index": 3,
+            "weight_kg": 80.0,
+            "reps": 4,
+            "rpe": 9.5,
+            "done": true
+          },
+          {
+            "set_index": 4,
+            "weight_kg": 80.0,
+            "reps": 4,
+            "rpe": 10,
+            "done": true
+          }
+        ],
+        "note": "Недобор повторов в последних подходах",
+        "pain": false,
+        "pain_location": null,
+        "substituted_from": null
+      },
+      {
+        "exercise_id": "barbell_deadlift",
+        "target_sets": 4,
+        "target_rep_min": 4,
+        "target_rep_max": 6,
+        "target_weight_kg": 120.0,
+        "sets": [
+          {
+            "set_index": 1,
+            "weight_kg": 120.0,
+            "reps": 6,
+            "rpe": 7,
+            "done": true
+          },
+          {
+            "set_index": 2,
+            "weight_kg": 120.0,
+            "reps": 6,
+            "rpe": 7,
+            "done": true
+          },
+          {
+            "set_index": 3,
+            "weight_kg": 120.0,
+            "reps": 6,
+            "rpe": 8,
+            "done": true
+          },
+          {
+            "set_index": 4,
+            "weight_kg": 120.0,
+            "reps": 6,
+            "rpe": 8,
+            "done": true
+          }
+        ],
+        "note": "Все подходы на верхней границе",
+        "pain": false,
+        "pain_location": null,
+        "substituted_from": null
+      },
+      {
+        "exercise_id": "one_arm_dumbbell_row",
+        "target_sets": 3,
+        "target_rep_min": 8,
+        "target_rep_max": 12,
+        "target_weight_kg": 30.0,
+        "sets": [
+          {
+            "set_index": 1,
+            "weight_kg": 30.0,
+            "reps": 12,
+            "rpe": 8,
+            "done": true
+          },
+          {
+            "set_index": 2,
+            "weight_kg": 30.0,
+            "reps": 12,
+            "rpe": 8,
+            "done": true
+          },
+          {
+            "set_index": 3,
+            "weight_kg": 30.0,
+            "reps": 12,
+            "rpe": 8,
+            "done": true
+          }
+        ],
+        "note": "Все подходы на верхней границе",
+        "pain": false,
+        "pain_location": null,
+        "substituted_from": null
+      }
+    ],
+    "readiness": {
+      "sleep_quality": 4,
+      "soreness": 2,
+      "energy": 4,
+      "stress": 2
+    },
+    "duration_min": 65,
+    "note": "Seed-лог: жим не добран (ожидается удержание), тяги на верхней границе (ожидается повышение веса)."
+  }
+]

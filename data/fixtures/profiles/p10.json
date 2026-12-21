@@ -1,0 +1,33 @@
+{
+  "user_id": "p10",
+  "name": "Виктор",
+  "sex": "male",
+  "age": 51,
+  "height_cm": 170,
+  "weight_kg": 82,
+  "goal": "maintain",
+  "experience": "beginner",
+  "days_per_week": 2,
+  "training_place": "gym",
+  "equipment": [
+    "barbell",
+    "dumbbell",
+    "machine",
+    "cable",
+    "bodyweight",
+    "kettlebell",
+    "bands",
+    "pullup_bar",
+    "bench"
+  ],
+  "injuries": [],
+  "medical_notes": [
+    "гипертония"
+  ],
+  "dietary": [],
+  "disliked_products": [],
+  "sleep_hours": 7.0,
+  "steps_per_day": 6000,
+  "activity_level": "light",
+  "updated_at": "2026-11-25T09:00:00Z"
+}

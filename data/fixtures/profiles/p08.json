@@ -1,0 +1,33 @@
+{
+  "user_id": "p08",
+  "name": "Павел",
+  "sex": "male",
+  "age": 38,
+  "height_cm": 174,
+  "weight_kg": 90,
+  "goal": "cut",
+  "experience": "intermediate",
+  "days_per_week": 4,
+  "training_place": "gym",
+  "equipment": [
+    "barbell",
+    "dumbbell",
+    "machine",
+    "cable",
+    "bodyweight",
+    "kettlebell",
+    "bands",
+    "pullup_bar",
+    "bench"
+  ],
+  "injuries": [
+    "боль в пояснице"
+  ],
+  "medical_notes": [],
+  "dietary": [],
+  "disliked_products": [],
+  "sleep_hours": 5.0,
+  "steps_per_day": 5000,
+  "activity_level": "sedentary",
+  "updated_at": "2026-11-20T10:00:00Z"
+}

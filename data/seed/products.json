@@ -1,0 +1,170 @@
+{
+  "version": "1.0",
+  "basis": "Значения на 100 г съедобной части продукта (крупы — в сухом виде, мясо — в сыром виде).",
+  "source": "Подвыборка data/products.json (USDA FoodData Central, public domain / CC0; сверка: Open Food Facts, ODbL).",
+  "products": [
+    {
+      "id": "chicken_breast",
+      "name_ru": "Куриная грудка (сырая)",
+      "category": "meat",
+      "kcal": 120,
+      "protein_g": 22.6,
+      "fat_g": 2.6,
+      "carbs_g": 0.0,
+      "tags": [
+        "halal",
+        "high_protein",
+        "budget",
+        "gluten_free",
+        "lactose_free"
+      ]
+    },
+    {
+      "id": "egg",
+      "name_ru": "Яйцо куриное",
+      "category": "eggs",
+      "kcal": 143,
+      "protein_g": 12.6,
+      "fat_g": 9.5,
+      "carbs_g": 0.7,
+      "tags": [
+        "vegetarian",
+        "gluten_free",
+        "halal",
+        "budget",
+        "high_protein",
+        "lactose_free"
+      ]
+    },
+    {
+      "id": "rice_white",
+      "name_ru": "Рис белый (сухой)",
+      "category": "grain",
+      "kcal": 344,
+      "protein_g": 6.7,
+      "fat_g": 0.7,
+      "carbs_g": 78.9,
+      "tags": [
+        "vegan",
+        "vegetarian",
+        "lactose_free",
+        "gluten_free",
+        "halal",
+        "budget"
+      ]
+    },
+    {
+      "id": "broccoli",
+      "name_ru": "Брокколи",
+      "category": "vegetable",
+      "kcal": 34,
+      "protein_g": 2.8,
+      "fat_g": 0.4,
+      "carbs_g": 7.0,
+      "tags": [
+        "vegan",
+        "vegetarian",
+        "lactose_free",
+        "gluten_free",
+        "halal",
+        "budget"
+      ]
+    },
+    {
+      "id": "olive_oil",
+      "name_ru": "Масло оливковое",
+      "category": "fat",
+      "kcal": 884,
+      "protein_g": 0.0,
+      "fat_g": 100.0,
+      "carbs_g": 0.0,
+      "tags": [
+        "vegan",
+        "vegetarian",
+        "lactose_free",
+        "gluten_free",
+        "halal"
+      ]
+    },
+    {
+      "id": "oat_flakes",
+      "name_ru": "Овсяные хлопья",
+      "category": "grain",
+      "kcal": 379,
+      "protein_g": 13.2,
+      "fat_g": 6.5,
+      "carbs_g": 67.7,
+      "tags": [
+        "vegan",
+        "vegetarian",
+        "lactose_free",
+        "halal",
+        "budget"
+      ]
+    },
+    {
+      "id": "milk_2_5",
+      "name_ru": "Молоко 2,5%",
+      "category": "dairy",
+      "kcal": 52,
+      "protein_g": 2.8,
+      "fat_g": 2.5,
+      "carbs_g": 4.7,
+      "tags": [
+        "vegetarian",
+        "gluten_free",
+        "halal"
+      ]
+    },
+    {
+      "id": "banana",
+      "name_ru": "Банан",
+      "category": "fruit",
+      "kcal": 89,
+      "protein_g": 1.1,
+      "fat_g": 0.3,
+      "carbs_g": 22.8,
+      "tags": [
+        "vegan",
+        "vegetarian",
+        "lactose_free",
+        "gluten_free",
+        "halal",
+        "budget"
+      ]
+    },
+    {
+      "id": "cottage_cheese_5",
+      "name_ru": "Творог 5%",
+      "category": "dairy",
+      "kcal": 121,
+      "protein_g": 17.0,
+      "fat_g": 5.0,
+      "carbs_g": 1.8,
+      "tags": [
+        "vegetarian",
+        "gluten_free",
+        "halal",
+        "high_protein",
+        "budget"
+      ]
+    },
+    {
+      "id": "berries_frozen",
+      "name_ru": "Ягоды замороженные",
+      "category": "fruit",
+      "kcal": 45,
+      "protein_g": 0.8,
+      "fat_g": 0.3,
+      "carbs_g": 10.0,
+      "tags": [
+        "vegan",
+        "vegetarian",
+        "lactose_free",
+        "gluten_free",
+        "halal",
+        "budget"
+      ]
+    }
+  ]
+}

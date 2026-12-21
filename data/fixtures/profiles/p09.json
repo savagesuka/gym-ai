@@ -1,0 +1,31 @@
+{
+  "user_id": "p09",
+  "name": "Алина",
+  "sex": "female",
+  "age": 26,
+  "height_cm": 168,
+  "weight_kg": 60,
+  "goal": "bulk",
+  "experience": "beginner",
+  "days_per_week": 3,
+  "training_place": "gym",
+  "equipment": [
+    "barbell",
+    "dumbbell",
+    "machine",
+    "cable",
+    "bodyweight",
+    "kettlebell",
+    "bands",
+    "pullup_bar",
+    "bench"
+  ],
+  "injuries": [],
+  "medical_notes": [],
+  "dietary": [],
+  "disliked_products": [],
+  "sleep_hours": 7.0,
+  "steps_per_day": 6000,
+  "activity_level": "moderate",
+  "updated_at": "2026-11-25T09:00:00Z"
+}
