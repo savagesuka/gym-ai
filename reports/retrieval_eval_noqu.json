@@ -1,0 +1,7889 @@
+{
+  "version": "1.0",
+  "n_queries": 65,
+  "config": {
+    "mode": "hybrid",
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "k": 10,
+    "use_query_understanding": false,
+    "min_score": 0.0
+  },
+  "overall": {
+    "recall@5": 0.5001648351648351,
+    "recall@10": 0.6176007326007326,
+    "mrr@10": 0.7567032967032966,
+    "ndcg@10": 0.6000609120103831,
+    "p50_ms": 11.615443974733353,
+    "p95_ms": 17.193476855754852,
+    "mean_ms": 138.62072492484003
+  },
+  "by_category": {
+    "equipment": {
+      "recall@5": 0.32940476190476187,
+      "recall@10": 0.42440476190476184,
+      "mrr@10": 0.7166666666666667,
+      "ndcg@10": 0.4654994865578274
+    },
+    "exercise_by_muscle": {
+      "recall@5": 0.3244444444444444,
+      "recall@10": 0.4266666666666667,
+      "mrr@10": 0.7833333333333333,
+      "ndcg@10": 0.48176827690891244
+    },
+    "goal": {
+      "recall@5": 0.7013888888888888,
+      "recall@10": 0.8402777777777778,
+      "mrr@10": 0.8313492063492064,
+      "ndcg@10": 0.7818850079411538
+    },
+    "nutrition": {
+      "recall@5": 0.7916666666666666,
+      "recall@10": 0.9375,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.9173727902373908
+    },
+    "safety": {
+      "recall@5": 0.5066666666666666,
+      "recall@10": 0.6433333333333333,
+      "mrr@10": 0.48166666666666663,
+      "ndcg@10": 0.4335720480203359
+    },
+    "slang": {
+      "recall@5": 0.4533333333333333,
+      "recall@10": 0.5483333333333333,
+      "mrr@10": 0.7476190476190476,
+      "ndcg@10": 0.6065117364066613
+    }
+  },
+  "by_kind": {
+    "exercise": {
+      "recall@5": 0.3506845238095238,
+      "recall@10": 0.43026785714285715,
+      "mrr@10": 0.6854166666666667,
+      "ndcg@10": 0.4765513085050445,
+      "n_queries": 40
+    },
+    "knowledge": {
+      "recall@5": 0.7720588235294118,
+      "recall@10": 0.8406862745098039,
+      "mrr@10": 0.9019607843137255,
+      "ndcg@10": 0.8465111778475122,
+      "n_queries": 34
+    }
+  },
+  "failures": [
+    {
+      "id": "q001",
+      "query": "упражнения на грудь",
+      "category": "exercise_by_muscle",
+      "recall@5": 0.5,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.6448244864271548,
+      "retrieved": [
+        "exercise:push_up",
+        "exercise:dumbbell_bench_press",
+        "exercise:chest_dips",
+        "exercise:cable_chest_press",
+        "exercise:incline_barbell_bench_press",
+        "exercise:decline_push_up",
+        "exercise:wide_push_up",
+        "exercise:decline_barbell_bench_press",
+        "exercise:machine_bench_press",
+        "knowledge:ppl_5_6_days"
+      ],
+      "relevant": [
+        "exercise:barbell_bench_press",
+        "exercise:dumbbell_bench_press",
+        "exercise:incline_dumbbell_press",
+        "exercise:push_up",
+        "exercise:cable_crossover",
+        "exercise:chest_dips"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q002",
+      "query": "чем качать широчайшие мышцы спины",
+      "category": "exercise_by_muscle",
+      "recall@5": 0.4,
+      "mrr@10": 0.5,
+      "ndcg@10": 0.3945674498005166,
+      "retrieved": [
+        "exercise:seated_cable_row",
+        "exercise:straight_arm_pulldown",
+        "exercise:crunch",
+        "exercise:chin_up",
+        "exercise:machine_bench_press",
+        "exercise:one_arm_dumbbell_row",
+        "exercise:incline_barbell_bench_press",
+        "exercise:cable_hammer_curl",
+        "knowledge:lower_back_safety",
+        "knowledge:breathing_and_bracing"
+      ],
+      "relevant": [
+        "exercise:pull_up",
+        "exercise:lat_pulldown",
+        "exercise:chin_up",
+        "exercise:straight_arm_pulldown",
+        "exercise:one_arm_lat_pulldown"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q003",
+      "query": "лучшие упражнения на бицепс",
+      "category": "exercise_by_muscle",
+      "recall@5": 0.4,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.7300580906838029,
+      "retrieved": [
+        "exercise:barbell_curl",
+        "exercise:dumbbell_bicep_curl",
+        "exercise:incline_dumbbell_curl",
+        "exercise:ez_bar_curl",
+        "exercise:cable_curl",
+        "exercise:concentration_curl",
+        "exercise:hammer_curl",
+        "exercise:cable_hammer_curl",
+        "exercise:machine_bicep_curl",
+        "exercise:seated_triceps_press"
+      ],
+      "relevant": [
+        "exercise:barbell_curl",
+        "exercise:dumbbell_bicep_curl",
+        "exercise:hammer_curl",
+        "exercise:preacher_curl",
+        "exercise:chin_up"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q004",
+      "query": "упражнения на трицепс",
+      "category": "exercise_by_muscle",
+      "recall@5": 0.2,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.4522136070314882,
+      "retrieved": [
+        "exercise:triceps_pushdown",
+        "exercise:triceps_dips",
+        "exercise:overhead_rope_extension",
+        "exercise:tricep_kickback",
+        "exercise:rope_pushdown",
+        "exercise:machine_triceps_extension",
+        "exercise:bench_dips",
+        "exercise:vbar_pushdown",
+        "exercise:lying_triceps_extension",
+        "knowledge:ppl_5_6_days"
+      ],
+      "relevant": [
+        "exercise:triceps_pushdown",
+        "exercise:ez_bar_skullcrusher",
+        "exercise:close_grip_bench_press",
+        "exercise:bench_dips",
+        "exercise:overhead_barbell_extension"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q005",
+      "query": "упражнения на квадрицепсы",
+      "category": "exercise_by_muscle",
+      "recall@5": 0.3333333333333333,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.45390362024822023,
+      "retrieved": [
+        "exercise:leg_press",
+        "exercise:box_squat",
+        "exercise:leg_extension",
+        "knowledge:stretching_mobility",
+        "knowledge:knee_safety",
+        "exercise:chest_dips",
+        "exercise:bench_dips",
+        "knowledge:upper_lower_4_days",
+        "exercise:barbell_hip_thrust",
+        "exercise:dumbbell_lunge"
+      ],
+      "relevant": [
+        "exercise:barbell_back_squat",
+        "exercise:front_squat",
+        "exercise:leg_press",
+        "exercise:hack_squat",
+        "exercise:leg_extension",
+        "exercise:goblet_squat"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q006",
+      "query": "упражнения на ягодицы",
+      "category": "exercise_by_muscle",
+      "recall@5": 0.6666666666666666,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.8351625634040925,
+      "retrieved": [
+        "exercise:glute_kickback",
+        "exercise:single_leg_glute_bridge",
+        "exercise:glute_bridge",
+        "exercise:barbell_hip_thrust",
+        "exercise:dead_bug",
+        "exercise:good_morning",
+        "exercise:barbell_glute_bridge",
+        "exercise:dumbbell_shoulder_press",
+        "exercise:standing_dumbbell_press",
+        "knowledge:knee_safety"
+      ],
+      "relevant": [
+        "exercise:barbell_hip_thrust",
+        "exercise:glute_bridge",
+        "exercise:single_leg_glute_bridge",
+        "exercise:glute_kickback",
+        "exercise:romanian_deadlift",
+        "exercise:barbell_back_squat"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q007",
+      "query": "упражнения на заднюю поверхность бедра",
+      "category": "exercise_by_muscle",
+      "recall@5": 0.16666666666666666,
+      "mrr@10": 0.5,
+      "ndcg@10": 0.2917883373452058,
+      "retrieved": [
+        "exercise:glute_bridge",
+        "exercise:good_morning",
+        "exercise:barbell_hip_thrust",
+        "exercise:sumo_deadlift",
+        "exercise:band_good_morning",
+        "exercise:barbell_glute_bridge",
+        "exercise:romanian_deadlift",
+        "exercise:reverse_hyperextension",
+        "exercise:kettlebell_one_leg_deadlift",
+        "knowledge:knee_safety"
+      ],
+      "relevant": [
+        "exercise:romanian_deadlift",
+        "exercise:stiff_leg_deadlift",
+        "exercise:lying_leg_curl",
+        "exercise:seated_leg_curl",
+        "exercise:glute_ham_raise",
+        "exercise:good_morning"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q008",
+      "query": "упражнения на плечи и дельты",
+      "category": "exercise_by_muscle",
+      "recall@5": 0.3333333333333333,
+      "mrr@10": 0.5,
+      "ndcg@10": 0.32124463208930537,
+      "retrieved": [
+        "exercise:reverse_machine_fly",
+        "exercise:reverse_fly",
+        "exercise:machine_shoulder_press",
+        "exercise:side_lateral_raise",
+        "exercise:cable_rear_delt_fly",
+        "knowledge:ppl_5_6_days",
+        "exercise:plank",
+        "knowledge:shoulder_safety",
+        "exercise:seated_rear_delt_raise",
+        "knowledge:upper_lower_4_days"
+      ],
+      "relevant": [
+        "exercise:standing_military_press",
+        "exercise:dumbbell_shoulder_press",
+        "exercise:side_lateral_raise",
+        "exercise:arnold_press",
+        "exercise:reverse_fly",
+        "exercise:face_pull"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q009",
+      "query": "упражнения на пресс",
+      "category": "exercise_by_muscle",
+      "recall@5": 0.3333333333333333,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.5943907508440193,
+      "retrieved": [
+        "exercise:crunch",
+        "exercise:cable_crunch",
+        "exercise:machine_shoulder_press",
+        "exercise:barbell_ab_rollout",
+        "exercise:ab_crunch_machine",
+        "exercise:exercise_ball_crunch",
+        "exercise:plank",
+        "exercise:arnold_press",
+        "exercise:standing_dumbbell_press",
+        "exercise:barbell_shoulder_press"
+      ],
+      "relevant": [
+        "exercise:plank",
+        "exercise:crunch",
+        "exercise:hanging_leg_raise",
+        "exercise:cable_crunch",
+        "exercise:dead_bug",
+        "exercise:sit_up"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q010",
+      "query": "упражнения на косые мышцы живота",
+      "category": "exercise_by_muscle",
+      "recall@5": 0.2,
+      "mrr@10": 0.5,
+      "ndcg@10": 0.3347975674340218,
+      "retrieved": [
+        "exercise:crunch",
+        "exercise:oblique_crunch",
+        "exercise:exercise_ball_crunch",
+        "exercise:plank",
+        "exercise:reverse_crunch",
+        "exercise:side_plank",
+        "exercise:dead_bug",
+        "exercise:sit_up",
+        "exercise:cable_crunch",
+        "knowledge:breathing_and_bracing"
+      ],
+      "relevant": [
+        "exercise:side_plank",
+        "exercise:russian_twist",
+        "exercise:pallof_press",
+        "exercise:cable_wood_chop",
+        "exercise:oblique_crunch"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q011",
+      "query": "как качать икры",
+      "category": "exercise_by_muscle",
+      "recall@5": 0.6,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.956591277102318,
+      "retrieved": [
+        "exercise:standing_calf_raise",
+        "exercise:seated_calf_raise",
+        "exercise:barbell_seated_calf_raise",
+        "exercise:band_calf_raise",
+        "exercise:smith_machine_calf_raise",
+        "exercise:dumbbell_calf_raise",
+        "exercise:calf_press_leg_press",
+        "exercise:glute_kickback",
+        "exercise:seated_rear_delt_raise",
+        "exercise:zercher_squat"
+      ],
+      "relevant": [
+        "exercise:standing_calf_raise",
+        "exercise:seated_calf_raise",
+        "exercise:dumbbell_calf_raise",
+        "exercise:calf_press_leg_press",
+        "exercise:barbell_seated_calf_raise"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q012",
+      "query": "упражнения для предплечий и силы хвата",
+      "category": "exercise_by_muscle",
+      "recall@5": 0.2,
+      "mrr@10": 0.25,
+      "ndcg@10": 0.2839597232684595,
+      "retrieved": [
+        "exercise:lat_pulldown",
+        "exercise:pull_up",
+        "exercise:close_grip_lat_pulldown",
+        "exercise:barbell_wrist_curl",
+        "exercise:barbell_reverse_wrist_curl",
+        "exercise:chin_up",
+        "exercise:dumbbell_wrist_curl",
+        "exercise:cable_wrist_curl",
+        "exercise:overhead_barbell_extension",
+        "exercise:seated_barbell_military_press"
+      ],
+      "relevant": [
+        "exercise:barbell_wrist_curl",
+        "exercise:dumbbell_wrist_curl",
+        "exercise:farmers_walk",
+        "exercise:reverse_barbell_curl",
+        "exercise:hammer_curl"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q013",
+      "query": "упражнения на верх спины и трапеции",
+      "category": "exercise_by_muscle",
+      "recall@5": 0.16666666666666666,
+      "mrr@10": 0.5,
+      "ndcg@10": 0.19092086617893467,
+      "retrieved": [
+        "exercise:overhead_squat",
+        "exercise:seated_cable_row",
+        "knowledge:upper_lower_4_days",
+        "exercise:bent_over_dumbbell_row",
+        "exercise:barbell_hip_thrust",
+        "exercise:barbell_deadlift",
+        "exercise:barbell_glute_bridge",
+        "exercise:barbell_ab_rollout",
+        "exercise:barbell_shoulder_press",
+        "knowledge:breathing_and_bracing"
+      ],
+      "relevant": [
+        "exercise:bent_over_barbell_row",
+        "exercise:seated_cable_row",
+        "exercise:one_arm_dumbbell_row",
+        "exercise:barbell_shrug",
+        "exercise:dumbbell_shrug",
+        "exercise:face_pull"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q014",
+      "query": "упражнения для укрепления поясницы",
+      "category": "exercise_by_muscle",
+      "recall@5": 0.2,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.41607037852292533,
+      "retrieved": [
+        "exercise:hyperextension",
+        "exercise:dead_bug",
+        "exercise:seated_cable_row",
+        "knowledge:lower_back_safety",
+        "exercise:oblique_crunch",
+        "exercise:barbell_hip_thrust",
+        "exercise:exercise_ball_crunch",
+        "exercise:front_squat",
+        "knowledge:upper_lower_4_days",
+        "knowledge:stretching_mobility"
+      ],
+      "relevant": [
+        "exercise:hyperextension",
+        "exercise:rack_pulls",
+        "exercise:barbell_deadlift",
+        "exercise:good_morning",
+        "exercise:romanian_deadlift"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q015",
+      "query": "упражнения на средние дельты",
+      "category": "exercise_by_muscle",
+      "recall@5": 0.16666666666666666,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.3260308032532214,
+      "retrieved": [
+        "exercise:side_lateral_raise",
+        "exercise:reverse_machine_fly",
+        "exercise:reverse_fly",
+        "exercise:cable_rear_delt_fly",
+        "exercise:seated_rear_delt_raise",
+        "exercise:barbell_bench_press",
+        "exercise:front_squat",
+        "knowledge:ppl_5_6_days",
+        "exercise:barbell_deadlift",
+        "knowledge:upper_lower_4_days"
+      ],
+      "relevant": [
+        "exercise:side_lateral_raise",
+        "exercise:seated_side_lateral_raise",
+        "exercise:cable_lateral_raise",
+        "exercise:band_lateral_raise",
+        "exercise:upright_row",
+        "exercise:arnold_press"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q016",
+      "query": "упражнение на грудь без штанги",
+      "category": "equipment",
+      "recall@5": 0.0,
+      "mrr@10": 0.16666666666666666,
+      "ndcg@10": 0.2086566256907821,
+      "retrieved": [
+        "exercise:barbell_bench_press",
+        "exercise:incline_barbell_bench_press",
+        "exercise:standing_military_press",
+        "exercise:close_grip_bench_press",
+        "exercise:decline_barbell_bench_press",
+        "exercise:push_up",
+        "exercise:chest_dips",
+        "exercise:power_clean",
+        "exercise:barbell_shoulder_press",
+        "knowledge:ppl_5_6_days"
+      ],
+      "relevant": [
+        "exercise:dumbbell_bench_press",
+        "exercise:incline_dumbbell_press",
+        "exercise:push_up",
+        "exercise:cable_crossover",
+        "exercise:machine_bench_press",
+        "exercise:chest_dips"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q017",
+      "query": "чем качать спину дома, если есть только гантели и резинки",
+      "category": "equipment",
+      "recall@5": 0.5,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.6594889048333293,
+      "retrieved": [
+        "exercise:one_arm_dumbbell_row",
+        "exercise:incline_dumbbell_press",
+        "knowledge:home_workout_dumbbells_bands",
+        "exercise:dumbbell_bench_press",
+        "exercise:seated_triceps_press",
+        "exercise:dumbbell_shoulder_press",
+        "knowledge:shoulder_safety",
+        "knowledge:home_workout_no_equipment",
+        "knowledge:warmup",
+        "knowledge:lower_back_safety"
+      ],
+      "relevant": [
+        "exercise:one_arm_dumbbell_row",
+        "exercise:bent_over_dumbbell_row",
+        "exercise:band_pull_apart",
+        "knowledge:home_workout_dumbbells_bands"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q018",
+      "query": "упражнения на ноги без тренажёров",
+      "category": "equipment",
+      "recall@5": 0.0,
+      "mrr@10": 0.0,
+      "ndcg@10": 0.0,
+      "retrieved": [
+        "exercise:leg_extension",
+        "exercise:leg_press",
+        "exercise:calf_press_leg_press",
+        "exercise:bodyweight_walking_lunge",
+        "exercise:seated_calf_raise",
+        "exercise:seated_leg_curl",
+        "knowledge:upper_lower_4_days",
+        "knowledge:knee_safety",
+        "knowledge:home_workout_no_equipment",
+        "knowledge:lower_back_safety"
+      ],
+      "relevant": [
+        "exercise:goblet_squat",
+        "exercise:dumbbell_lunge",
+        "exercise:split_squat_dumbbell",
+        "exercise:bodyweight_squat",
+        "exercise:barbell_back_squat",
+        "exercise:romanian_deadlift"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q019",
+      "query": "упражнения только с собственным весом",
+      "category": "equipment",
+      "recall@5": 0.16666666666666666,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.3026024134988135,
+      "retrieved": [
+        "exercise:bodyweight_squat",
+        "exercise:ez_bar_curl",
+        "knowledge:home_workout_no_equipment",
+        "exercise:cable_hammer_curl",
+        "exercise:hammer_curl",
+        "exercise:barbell_shoulder_press",
+        "exercise:kettlebell_one_leg_deadlift",
+        "knowledge:full_body_2_3_days",
+        "knowledge:bulking_guide",
+        "knowledge:breathing_and_bracing"
+      ],
+      "relevant": [
+        "exercise:push_up",
+        "exercise:bodyweight_squat",
+        "exercise:plank",
+        "exercise:glute_bridge",
+        "exercise:dead_bug",
+        "exercise:bodyweight_walking_lunge"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q020",
+      "query": "упражнения с гирей",
+      "category": "equipment",
+      "recall@5": 0.8333333333333334,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0000000000000002,
+      "retrieved": [
+        "exercise:goblet_squat",
+        "exercise:kettlebell_thruster",
+        "exercise:kettlebell_overhead_extension",
+        "exercise:one_arm_kettlebell_swing",
+        "exercise:kettlebell_pistol_squat",
+        "exercise:kettlebell_one_leg_deadlift",
+        "exercise:reverse_fly",
+        "exercise:dumbbell_floor_press",
+        "exercise:bent_over_dumbbell_row",
+        "exercise:standing_dumbbell_press"
+      ],
+      "relevant": [
+        "exercise:goblet_squat",
+        "exercise:one_arm_kettlebell_swing",
+        "exercise:kettlebell_thruster",
+        "exercise:kettlebell_pistol_squat",
+        "exercise:kettlebell_one_leg_deadlift",
+        "exercise:kettlebell_overhead_extension"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q021",
+      "query": "упражнения на грудь с гантелями",
+      "category": "equipment",
+      "recall@5": 0.8,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.9692497500753633,
+      "retrieved": [
+        "exercise:dumbbell_fly",
+        "exercise:dumbbell_bench_press",
+        "exercise:incline_dumbbell_press",
+        "exercise:dumbbell_pullover",
+        "exercise:bent_arm_dumbbell_pullover",
+        "exercise:dumbbell_floor_press",
+        "exercise:incline_dumbbell_fly",
+        "exercise:dumbbell_shoulder_press",
+        "knowledge:home_workout_dumbbells_bands",
+        "knowledge:ppl_5_6_days"
+      ],
+      "relevant": [
+        "exercise:dumbbell_bench_press",
+        "exercise:incline_dumbbell_press",
+        "exercise:dumbbell_fly",
+        "exercise:incline_dumbbell_fly",
+        "exercise:dumbbell_pullover"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q022",
+      "query": "упражнения на спину на турнике",
+      "category": "equipment",
+      "recall@5": 0.3333333333333333,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.4692787260227565,
+      "retrieved": [
+        "exercise:pull_up",
+        "exercise:hanging_leg_raise",
+        "exercise:glute_bridge",
+        "exercise:seated_cable_row",
+        "exercise:barbell_hip_thrust",
+        "knowledge:home_workout_no_equipment",
+        "exercise:barbell_glute_bridge",
+        "exercise:good_morning",
+        "exercise:overhead_squat",
+        "knowledge:upper_lower_4_days"
+      ],
+      "relevant": [
+        "exercise:pull_up",
+        "exercise:chin_up",
+        "exercise:inverted_row"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q023",
+      "query": "упражнения на ягодицы и заднюю поверхность бедра без штанги и без нагрузки на колени",
+      "category": "equipment",
+      "recall@5": 0.2857142857142857,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.39325912586965384,
+      "retrieved": [
+        "exercise:glute_bridge",
+        "exercise:good_morning",
+        "exercise:barbell_hip_thrust",
+        "exercise:single_leg_glute_bridge",
+        "exercise:barbell_glute_bridge",
+        "exercise:romanian_deadlift",
+        "exercise:bodyweight_walking_lunge",
+        "exercise:power_clean",
+        "exercise:stiff_leg_deadlift",
+        "knowledge:knee_safety"
+      ],
+      "relevant": [
+        "exercise:glute_bridge",
+        "exercise:single_leg_glute_bridge",
+        "exercise:glute_kickback",
+        "exercise:lying_leg_curl",
+        "exercise:seated_leg_curl",
+        "exercise:pull_through",
+        "exercise:cable_kickback"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q024",
+      "query": "упражнения на плечи без жимов над головой",
+      "category": "equipment",
+      "recall@5": 0.0,
+      "mrr@10": 0.0,
+      "ndcg@10": 0.0,
+      "retrieved": [
+        "exercise:overhead_barbell_extension",
+        "exercise:push_press",
+        "exercise:kettlebell_overhead_extension",
+        "knowledge:shoulder_safety",
+        "exercise:barbell_shoulder_press",
+        "exercise:machine_shoulder_press",
+        "exercise:standing_dumbbell_press",
+        "exercise:seated_barbell_military_press",
+        "exercise:dumbbell_floor_press",
+        "knowledge:ppl_5_6_days"
+      ],
+      "relevant": [
+        "exercise:side_lateral_raise",
+        "exercise:seated_side_lateral_raise",
+        "exercise:cable_lateral_raise",
+        "exercise:band_lateral_raise",
+        "exercise:reverse_fly",
+        "exercise:face_pull",
+        "exercise:band_pull_apart"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q025",
+      "query": "какие упражнения можно делать только на тренажёрах",
+      "category": "equipment",
+      "recall@5": 0.375,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.6524593195875756,
+      "retrieved": [
+        "exercise:leg_extension",
+        "exercise:seated_leg_curl",
+        "exercise:lying_leg_curl",
+        "exercise:machine_shoulder_press",
+        "exercise:ab_crunch_machine",
+        "exercise:seated_calf_raise",
+        "exercise:leg_press",
+        "exercise:machine_bicep_curl",
+        "knowledge:home_workout_no_equipment",
+        "knowledge:home_workout_dumbbells_bands"
+      ],
+      "relevant": [
+        "exercise:machine_bench_press",
+        "exercise:machine_shoulder_press",
+        "exercise:leverage_high_row",
+        "exercise:leg_press",
+        "exercise:leg_extension",
+        "exercise:lying_leg_curl",
+        "exercise:machine_bicep_curl",
+        "exercise:reverse_machine_fly"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q026",
+      "query": "румынка техника",
+      "category": "slang",
+      "recall@5": 0.3333333333333333,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.7262287617954056,
+      "retrieved": [
+        "exercise:romanian_deadlift",
+        "exercise:face_pull",
+        "exercise:pull_through",
+        "exercise:band_pull_apart",
+        "exercise:reverse_machine_fly",
+        "exercise:machine_bicep_curl",
+        "exercise:dumbbell_shrug",
+        "exercise:plank",
+        "exercise:cable_hammer_curl",
+        "knowledge:beginner_first_month"
+      ],
+      "relevant": [
+        "exercise:romanian_deadlift",
+        "exercise:stiff_leg_deadlift",
+        "knowledge:lower_back_safety"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q028",
+      "query": "болгарка: как правильно выполнять",
+      "category": "slang",
+      "recall@5": 0.3333333333333333,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.7262287617954056,
+      "retrieved": [
+        "exercise:split_squat_dumbbell",
+        "exercise:side_plank",
+        "exercise:barbell_back_squat",
+        "exercise:plank",
+        "exercise:dead_bug",
+        "exercise:pallof_press",
+        "exercise:cable_chest_press",
+        "exercise:barbell_lunge",
+        "exercise:hanging_leg_raise",
+        "exercise:barbell_shoulder_press"
+      ],
+      "relevant": [
+        "exercise:split_squat_dumbbell",
+        "exercise:dumbbell_lunge",
+        "knowledge:knee_safety"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q029",
+      "query": "бицуха: какие упражнения качать",
+      "category": "slang",
+      "recall@5": 0.2,
+      "mrr@10": 0.3333333333333333,
+      "ndcg@10": 0.06194503641517457,
+      "retrieved": [
+        "exercise:oblique_crunch",
+        "exercise:dead_bug",
+        "exercise:chin_up",
+        "exercise:sit_up",
+        "exercise:bench_dips",
+        "exercise:plank",
+        "exercise:reverse_crunch",
+        "exercise:barbell_shrug",
+        "knowledge:home_workout_no_equipment",
+        "knowledge:upper_lower_4_days"
+      ],
+      "relevant": [
+        "exercise:barbell_curl",
+        "exercise:dumbbell_bicep_curl",
+        "exercise:hammer_curl",
+        "exercise:preacher_curl",
+        "exercise:chin_up"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q031",
+      "query": "как накачать квадры",
+      "category": "slang",
+      "recall@5": 0.0,
+      "mrr@10": 0.0,
+      "ndcg@10": 0.0,
+      "retrieved": [
+        "exercise:seated_calf_raise",
+        "exercise:band_calf_raise",
+        "exercise:side_lateral_raise",
+        "exercise:cable_shrug",
+        "exercise:cable_lateral_raise",
+        "exercise:barbell_seated_calf_raise",
+        "exercise:band_lateral_raise",
+        "knowledge:home_workout_no_equipment",
+        "knowledge:stretching_mobility",
+        "knowledge:beginner_first_month"
+      ],
+      "relevant": [
+        "exercise:barbell_back_squat",
+        "exercise:front_squat",
+        "exercise:leg_press",
+        "exercise:hack_squat",
+        "exercise:leg_extension",
+        "exercise:goblet_squat"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q032",
+      "query": "прокачать банку без железа",
+      "category": "slang",
+      "recall@5": 0.0,
+      "mrr@10": 0.14285714285714285,
+      "ndcg@10": 0.11305340175787205,
+      "retrieved": [
+        "knowledge:home_workout_no_equipment",
+        "exercise:barbell_bench_press",
+        "exercise:cable_chest_press",
+        "exercise:machine_bench_press",
+        "exercise:incline_barbell_bench_press",
+        "exercise:decline_barbell_bench_press",
+        "exercise:incline_push_up",
+        "knowledge:meal_prep_tips",
+        "knowledge:bulking_guide",
+        "knowledge:shoulder_safety"
+      ],
+      "relevant": [
+        "exercise:push_up",
+        "exercise:wide_push_up",
+        "exercise:incline_push_up",
+        "exercise:decline_push_up",
+        "exercise:chest_dips"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q033",
+      "query": "молотки на руки",
+      "category": "slang",
+      "recall@5": 0.6666666666666666,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.9072836011519267,
+      "retrieved": [
+        "exercise:hammer_curl",
+        "exercise:cable_hammer_curl",
+        "exercise:cable_crossover",
+        "exercise:straight_arm_pulldown",
+        "exercise:pallof_press",
+        "exercise:handstand_push_up",
+        "exercise:reverse_fly",
+        "exercise:incline_push_up",
+        "exercise:incline_dumbbell_press",
+        "exercise:chest_dips"
+      ],
+      "relevant": [
+        "exercise:hammer_curl",
+        "exercise:cable_hammer_curl",
+        "exercise:zottman_curl"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q034",
+      "query": "махи в стороны на среднюю дельту",
+      "category": "slang",
+      "recall@5": 0.5,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.8477774488692932,
+      "retrieved": [
+        "exercise:side_lateral_raise",
+        "exercise:reverse_machine_fly",
+        "exercise:seated_side_lateral_raise",
+        "exercise:reverse_fly",
+        "exercise:cable_rear_delt_fly",
+        "exercise:band_lateral_raise",
+        "exercise:seated_rear_delt_raise",
+        "exercise:cable_lateral_raise",
+        "exercise:glute_kickback",
+        "exercise:one_arm_kettlebell_swing"
+      ],
+      "relevant": [
+        "exercise:side_lateral_raise",
+        "exercise:seated_side_lateral_raise",
+        "exercise:cable_lateral_raise",
+        "exercise:band_lateral_raise"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q035",
+      "query": "становая: какие мышцы работают",
+      "category": "slang",
+      "recall@5": 0.5,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.8364301117011402,
+      "retrieved": [
+        "exercise:barbell_deadlift",
+        "exercise:kettlebell_one_leg_deadlift",
+        "exercise:sumo_deadlift",
+        "exercise:stiff_leg_deadlift",
+        "exercise:stiff_leg_dumbbell_deadlift",
+        "exercise:rack_pulls",
+        "knowledge:ppl_5_6_days",
+        "knowledge:lower_back_safety",
+        "knowledge:breathing_and_bracing",
+        "knowledge:upper_lower_4_days"
+      ],
+      "relevant": [
+        "exercise:barbell_deadlift",
+        "exercise:sumo_deadlift",
+        "exercise:romanian_deadlift",
+        "knowledge:lower_back_safety"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q036",
+      "query": "замена приседу при боли в колене",
+      "category": "safety",
+      "recall@5": 0.2,
+      "mrr@10": 0.25,
+      "ndcg@10": 0.16006965043811028,
+      "retrieved": [
+        "exercise:goblet_squat",
+        "exercise:split_squat_dumbbell",
+        "exercise:bodyweight_squat",
+        "knowledge:knee_safety",
+        "exercise:front_squat",
+        "exercise:kettlebell_pistol_squat",
+        "knowledge:lower_back_safety",
+        "knowledge:pain_red_flags",
+        "exercise:kettlebell_thruster",
+        "knowledge:stretching_mobility"
+      ],
+      "relevant": [
+        "knowledge:knee_safety",
+        "exercise:barbell_hip_thrust",
+        "exercise:glute_bridge",
+        "exercise:lying_leg_curl",
+        "exercise:glute_kickback"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q038",
+      "query": "боль в пояснице после становой тяги",
+      "category": "safety",
+      "recall@5": 0.6666666666666666,
+      "mrr@10": 0.5,
+      "ndcg@10": 0.6208778922003421,
+      "retrieved": [
+        "exercise:barbell_deadlift",
+        "knowledge:lower_back_safety",
+        "exercise:stiff_leg_deadlift",
+        "exercise:kettlebell_one_leg_deadlift",
+        "knowledge:pain_red_flags",
+        "knowledge:breathing_and_bracing",
+        "knowledge:shoulder_safety",
+        "knowledge:soreness",
+        "knowledge:stretching_mobility",
+        "knowledge:knee_safety"
+      ],
+      "relevant": [
+        "knowledge:lower_back_safety",
+        "knowledge:breathing_and_bracing",
+        "knowledge:pain_red_flags"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q039",
+      "query": "какие упражнения на ноги можно при боли в пояснице",
+      "category": "safety",
+      "recall@5": 0.16666666666666666,
+      "mrr@10": 0.5,
+      "ndcg@10": 0.22458666962325746,
+      "retrieved": [
+        "exercise:barbell_hip_thrust",
+        "knowledge:lower_back_safety",
+        "exercise:barbell_glute_bridge",
+        "knowledge:upper_lower_4_days",
+        "knowledge:knee_safety",
+        "exercise:pull_through",
+        "exercise:bodyweight_squat",
+        "knowledge:pain_red_flags",
+        "exercise:handstand_push_up",
+        "knowledge:ppl_5_6_days"
+      ],
+      "relevant": [
+        "knowledge:lower_back_safety",
+        "exercise:leg_press",
+        "exercise:hack_squat",
+        "exercise:lying_leg_curl",
+        "exercise:dumbbell_step_up",
+        "exercise:split_squat_dumbbell"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q040",
+      "query": "жим над головой при боли в плече — можно или нет",
+      "category": "safety",
+      "recall@5": 0.5,
+      "mrr@10": 0.2,
+      "ndcg@10": 0.39924298909821465,
+      "retrieved": [
+        "exercise:overhead_barbell_extension",
+        "exercise:kettlebell_overhead_extension",
+        "exercise:seated_triceps_press",
+        "exercise:dumbbell_floor_press",
+        "knowledge:shoulder_safety",
+        "exercise:seated_barbell_military_press",
+        "exercise:push_press",
+        "exercise:handstand_push_up",
+        "exercise:barbell_shoulder_press",
+        "knowledge:pain_red_flags"
+      ],
+      "relevant": [
+        "knowledge:shoulder_safety",
+        "knowledge:pain_red_flags"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q041",
+      "query": "как правильно дышать и напрягать пресс во время приседания со штангой",
+      "category": "safety",
+      "recall@5": 0.3333333333333333,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.4606928949461313,
+      "retrieved": [
+        "exercise:barbell_back_squat",
+        "exercise:standing_military_press",
+        "exercise:barbell_ab_rollout",
+        "exercise:seated_barbell_military_press",
+        "exercise:barbell_shoulder_press",
+        "exercise:good_morning",
+        "exercise:push_press",
+        "exercise:barbell_lunge",
+        "knowledge:breathing_and_bracing",
+        "exercise:ab_crunch_machine"
+      ],
+      "relevant": [
+        "knowledge:breathing_and_bracing",
+        "knowledge:lower_back_safety",
+        "exercise:barbell_back_squat"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q044",
+      "query": "отжимания — болят запястья, чем заменить",
+      "category": "safety",
+      "recall@5": 0.2,
+      "mrr@10": 0.2,
+      "ndcg@10": 0.04792722246291238,
+      "retrieved": [
+        "exercise:barbell_wrist_curl",
+        "exercise:barbell_reverse_wrist_curl",
+        "exercise:cable_wrist_curl",
+        "exercise:dumbbell_wrist_curl",
+        "knowledge:pain_red_flags",
+        "exercise:incline_push_up",
+        "knowledge:shoulder_safety",
+        "exercise:barbell_ab_rollout",
+        "knowledge:soreness",
+        "knowledge:plateau"
+      ],
+      "relevant": [
+        "exercise:dumbbell_bench_press",
+        "exercise:machine_bench_press",
+        "exercise:cable_crossover",
+        "exercise:dumbbell_fly",
+        "knowledge:pain_red_flags"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q045",
+      "query": "можно ли качать пресс при боли в пояснице",
+      "category": "safety",
+      "recall@5": 0.0,
+      "mrr@10": 0.16666666666666666,
+      "ndcg@10": 0.13239160306052003,
+      "retrieved": [
+        "exercise:barbell_ab_rollout",
+        "exercise:handstand_push_up",
+        "exercise:crunch",
+        "exercise:ab_crunch_machine",
+        "exercise:cable_crunch",
+        "knowledge:lower_back_safety",
+        "exercise:exercise_ball_crunch",
+        "knowledge:pain_red_flags",
+        "exercise:arnold_press",
+        "knowledge:shoulder_safety"
+      ],
+      "relevant": [
+        "knowledge:lower_back_safety",
+        "exercise:dead_bug",
+        "exercise:plank",
+        "exercise:side_plank",
+        "knowledge:breathing_and_bracing"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q049",
+      "query": "тренировка дома без инвентаря",
+      "category": "goal",
+      "recall@5": 0.5,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.8262346571285599,
+      "retrieved": [
+        "knowledge:home_workout_no_equipment",
+        "exercise:bodyweight_squat",
+        "knowledge:warmup",
+        "exercise:bodyweight_walking_lunge",
+        "exercise:glute_bridge",
+        "knowledge:home_workout_dumbbells_bands",
+        "exercise:incline_push_up",
+        "exercise:machine_bench_press",
+        "exercise:cable_chest_press",
+        "knowledge:cardio_and_steps"
+      ],
+      "relevant": [
+        "knowledge:home_workout_no_equipment",
+        "knowledge:full_body_2_3_days"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q050",
+      "query": "домашняя тренировка с гантелями и резинками",
+      "category": "goal",
+      "recall@5": 0.5,
+      "mrr@10": 0.3333333333333333,
+      "ndcg@10": 0.5049211793563422,
+      "retrieved": [
+        "exercise:dumbbell_bicep_curl",
+        "exercise:side_lateral_raise",
+        "knowledge:home_workout_dumbbells_bands",
+        "exercise:dumbbell_shoulder_press",
+        "exercise:concentration_curl",
+        "exercise:incline_dumbbell_fly",
+        "knowledge:home_workout_no_equipment",
+        "exercise:dumbbell_pullover",
+        "knowledge:ppl_5_6_days",
+        "exercise:seated_triceps_press"
+      ],
+      "relevant": [
+        "knowledge:home_workout_dumbbells_bands",
+        "knowledge:home_workout_no_equipment"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q051",
+      "query": "как прогрессировать нагрузку: двойная прогрессия",
+      "category": "goal",
+      "recall@5": 0.6666666666666666,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.7958830702855284,
+      "retrieved": [
+        "knowledge:double_progression",
+        "knowledge:full_body_2_3_days",
+        "knowledge:home_workout_no_equipment",
+        "knowledge:progressive_overload",
+        "knowledge:home_workout_dumbbells_bands",
+        "knowledge:stress_and_recovery",
+        "knowledge:bulking_guide",
+        "knowledge:beginner_first_month",
+        "knowledge:deload",
+        "knowledge:maintenance_guide"
+      ],
+      "relevant": [
+        "knowledge:double_progression",
+        "knowledge:progressive_overload",
+        "knowledge:rir_rpe"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q052",
+      "query": "что такое RIR и RPE",
+      "category": "goal",
+      "recall@5": 0.6666666666666666,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.9518340867055421,
+      "retrieved": [
+        "knowledge:rir_rpe",
+        "knowledge:progressive_overload",
+        "knowledge:stress_and_recovery",
+        "exercise:reverse_machine_fly",
+        "knowledge:full_body_2_3_days",
+        "knowledge:double_progression",
+        "knowledge:home_workout_dumbbells_bands",
+        "knowledge:upper_lower_4_days",
+        "knowledge:deload",
+        "knowledge:beginner_first_month"
+      ],
+      "relevant": [
+        "knowledge:rir_rpe",
+        "knowledge:progressive_overload",
+        "knowledge:deload"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q054",
+      "query": "вес не растёт несколько недель, что делать",
+      "category": "goal",
+      "recall@5": 0.75,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.8228827683267327,
+      "retrieved": [
+        "knowledge:plateau",
+        "knowledge:bulking_guide",
+        "knowledge:progressive_overload",
+        "knowledge:deload",
+        "knowledge:full_body_2_3_days",
+        "knowledge:stress_and_recovery",
+        "knowledge:maintenance_guide",
+        "knowledge:missed_workouts_and_illness",
+        "knowledge:bmr_tdee_formulas",
+        "knowledge:rir_rpe"
+      ],
+      "relevant": [
+        "knowledge:plateau",
+        "knowledge:deload",
+        "knowledge:sleep",
+        "knowledge:progressive_overload"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q055",
+      "query": "как похудеть и не потерять мышцы",
+      "category": "goal",
+      "recall@5": 0.0,
+      "mrr@10": 0.14285714285714285,
+      "ndcg@10": 0.21975366620369594,
+      "retrieved": [
+        "exercise:plank",
+        "knowledge:stress_and_recovery",
+        "knowledge:bulking_guide",
+        "knowledge:progressive_overload",
+        "knowledge:stretching_mobility",
+        "knowledge:hydration",
+        "knowledge:cardio_and_steps",
+        "knowledge:cutting_guide",
+        "knowledge:breathing_and_bracing",
+        "knowledge:ppl_5_6_days"
+      ],
+      "relevant": [
+        "knowledge:cutting_guide",
+        "knowledge:energy_balance",
+        "knowledge:protein_fats_carbs",
+        "knowledge:cardio_and_steps"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q056",
+      "query": "как набрать мышечную массу без лишнего жира",
+      "category": "goal",
+      "recall@5": 0.3333333333333333,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.7171046914674696,
+      "retrieved": [
+        "knowledge:bulking_guide",
+        "exercise:push_up",
+        "knowledge:cutting_guide",
+        "knowledge:protein_fats_carbs",
+        "knowledge:maintenance_guide",
+        "knowledge:hydration",
+        "knowledge:plateau",
+        "knowledge:full_body_2_3_days",
+        "knowledge:cardio_and_steps",
+        "knowledge:energy_balance"
+      ],
+      "relevant": [
+        "knowledge:bulking_guide",
+        "knowledge:energy_balance",
+        "knowledge:progressive_overload"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q058",
+      "query": "сколько белка на кг веса при похудении",
+      "category": "nutrition",
+      "recall@5": 0.6666666666666666,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.8576940028509106,
+      "retrieved": [
+        "knowledge:protein_fats_carbs",
+        "knowledge:meal_timing",
+        "knowledge:maintenance_guide",
+        "knowledge:cutting_guide",
+        "knowledge:bmr_tdee_formulas",
+        "knowledge:hydration",
+        "knowledge:bulking_guide",
+        "knowledge:energy_balance",
+        "knowledge:beginner_first_month",
+        "knowledge:plateau"
+      ],
+      "relevant": [
+        "knowledge:protein_fats_carbs",
+        "knowledge:cutting_guide",
+        "knowledge:bulking_guide"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q059",
+      "query": "сколько калорий мне нужно в день: BMR и TDEE",
+      "category": "nutrition",
+      "recall@5": 0.6666666666666666,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.8261910772252947,
+      "retrieved": [
+        "knowledge:bmr_tdee_formulas",
+        "knowledge:protein_fats_carbs",
+        "knowledge:meal_timing",
+        "knowledge:cutting_guide",
+        "knowledge:maintenance_guide",
+        "knowledge:energy_balance",
+        "knowledge:cardio_and_steps",
+        "knowledge:plateau",
+        "knowledge:beginner_first_month",
+        "knowledge:full_body_2_3_days"
+      ],
+      "relevant": [
+        "knowledge:bmr_tdee_formulas",
+        "knowledge:energy_balance",
+        "knowledge:maintenance_guide"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q062",
+      "query": "как питаться вегетарианцу с непереносимостью лактозы",
+      "category": "nutrition",
+      "recall@5": 0.5,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.9091417955461737,
+      "retrieved": [
+        "knowledge:special_diets",
+        "knowledge:beginner_first_month",
+        "knowledge:bulking_guide",
+        "knowledge:maintenance_guide",
+        "knowledge:meal_timing",
+        "knowledge:meal_prep_tips",
+        "knowledge:cutting_guide",
+        "knowledge:double_progression",
+        "knowledge:protein_fats_carbs",
+        "knowledge:hydration"
+      ],
+      "relevant": [
+        "knowledge:special_diets",
+        "knowledge:protein_fats_carbs"
+      ],
+      "detected_filters": {}
+    },
+    {
+      "id": "q065",
+      "query": "что делать при крепатуре после тренировки",
+      "category": "nutrition",
+      "recall@5": 0.5,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.8262346571285599,
+      "retrieved": [
+        "knowledge:soreness",
+        "knowledge:beginner_first_month",
+        "knowledge:pain_red_flags",
+        "knowledge:missed_workouts_and_illness",
+        "knowledge:breathing_and_bracing",
+        "knowledge:shoulder_safety",
+        "knowledge:plateau",
+        "knowledge:lower_back_safety",
+        "knowledge:stretching_mobility",
+        "knowledge:stress_and_recovery"
+      ],
+      "relevant": [
+        "knowledge:soreness",
+        "knowledge:sleep"
+      ],
+      "detected_filters": {}
+    }
+  ],
+  "queries": [
+    {
+      "id": "q001",
+      "query": "упражнения на грудь",
+      "category": "exercise_by_muscle",
+      "metrics": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.6448244864271548
+      },
+      "latency_ms": 8093.66,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "push_up",
+          "score": 0.03827
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_bench_press",
+          "score": 0.0368
+        },
+        {
+          "kind": "exercise",
+          "id": "chest_dips",
+          "score": 0.03652
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_chest_press",
+          "score": 0.03601
+        },
+        {
+          "kind": "exercise",
+          "id": "incline_barbell_bench_press",
+          "score": 0.03591
+        },
+        {
+          "kind": "exercise",
+          "id": "decline_push_up",
+          "score": 0.03486
+        },
+        {
+          "kind": "exercise",
+          "id": "wide_push_up",
+          "score": 0.03408
+        },
+        {
+          "kind": "exercise",
+          "id": "decline_barbell_bench_press",
+          "score": 0.03298
+        },
+        {
+          "kind": "exercise",
+          "id": "machine_bench_press",
+          "score": 0.03226
+        },
+        {
+          "kind": "knowledge",
+          "id": "ppl_5_6_days",
+          "score": 0.03128
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "barbell_bench_press",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_bench_press",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "incline_dumbbell_press",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "push_up",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_crossover",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "chest_dips",
+          "grade": 2
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6448244864271548
+        }
+      }
+    },
+    {
+      "id": "q002",
+      "query": "чем качать широчайшие мышцы спины",
+      "category": "exercise_by_muscle",
+      "metrics": {
+        "recall@5": 0.4,
+        "recall@10": 0.4,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.3945674498005166
+      },
+      "latency_ms": 165.5,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "seated_cable_row",
+          "score": 0.03564
+        },
+        {
+          "kind": "exercise",
+          "id": "straight_arm_pulldown",
+          "score": 0.0325
+        },
+        {
+          "kind": "exercise",
+          "id": "crunch",
+          "score": 0.03166
+        },
+        {
+          "kind": "exercise",
+          "id": "chin_up",
+          "score": 0.03156
+        },
+        {
+          "kind": "exercise",
+          "id": "machine_bench_press",
+          "score": 0.03079
+        },
+        {
+          "kind": "exercise",
+          "id": "one_arm_dumbbell_row",
+          "score": 0.02958
+        },
+        {
+          "kind": "exercise",
+          "id": "incline_barbell_bench_press",
+          "score": 0.0291
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_hammer_curl",
+          "score": 0.02822
+        },
+        {
+          "kind": "knowledge",
+          "id": "lower_back_safety",
+          "score": 0.02482
+        },
+        {
+          "kind": "knowledge",
+          "id": "breathing_and_bracing",
+          "score": 0.02451
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "pull_up",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "lat_pulldown",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "chin_up",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "straight_arm_pulldown",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "one_arm_lat_pulldown",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.4,
+          "recall@10": 0.4,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.3945674498005166
+        }
+      }
+    },
+    {
+      "id": "q003",
+      "query": "лучшие упражнения на бицепс",
+      "category": "exercise_by_muscle",
+      "metrics": {
+        "recall@5": 0.4,
+        "recall@10": 0.6,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.7300580906838029
+      },
+      "latency_ms": 16.26,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "barbell_curl",
+          "score": 0.03802
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_bicep_curl",
+          "score": 0.038
+        },
+        {
+          "kind": "exercise",
+          "id": "incline_dumbbell_curl",
+          "score": 0.03601
+        },
+        {
+          "kind": "exercise",
+          "id": "ez_bar_curl",
+          "score": 0.03586
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_curl",
+          "score": 0.03531
+        },
+        {
+          "kind": "exercise",
+          "id": "concentration_curl",
+          "score": 0.03486
+        },
+        {
+          "kind": "exercise",
+          "id": "hammer_curl",
+          "score": 0.03478
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_hammer_curl",
+          "score": 0.03424
+        },
+        {
+          "kind": "exercise",
+          "id": "machine_bicep_curl",
+          "score": 0.03391
+        },
+        {
+          "kind": "exercise",
+          "id": "seated_triceps_press",
+          "score": 0.03317
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "barbell_curl",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_bicep_curl",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "hammer_curl",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "preacher_curl",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "chin_up",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.4,
+          "recall@10": 0.6,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.7300580906838029
+        }
+      }
+    },
+    {
+      "id": "q004",
+      "query": "упражнения на трицепс",
+      "category": "exercise_by_muscle",
+      "metrics": {
+        "recall@5": 0.2,
+        "recall@10": 0.4,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.4522136070314882
+      },
+      "latency_ms": 14.66,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "triceps_pushdown",
+          "score": 0.03875
+        },
+        {
+          "kind": "exercise",
+          "id": "triceps_dips",
+          "score": 0.03779
+        },
+        {
+          "kind": "exercise",
+          "id": "overhead_rope_extension",
+          "score": 0.03726
+        },
+        {
+          "kind": "exercise",
+          "id": "tricep_kickback",
+          "score": 0.03544
+        },
+        {
+          "kind": "exercise",
+          "id": "rope_pushdown",
+          "score": 0.03501
+        },
+        {
+          "kind": "exercise",
+          "id": "machine_triceps_extension",
+          "score": 0.03501
+        },
+        {
+          "kind": "exercise",
+          "id": "bench_dips",
+          "score": 0.0344
+        },
+        {
+          "kind": "exercise",
+          "id": "vbar_pushdown",
+          "score": 0.0339
+        },
+        {
+          "kind": "exercise",
+          "id": "lying_triceps_extension",
+          "score": 0.0322
+        },
+        {
+          "kind": "knowledge",
+          "id": "ppl_5_6_days",
+          "score": 0.02861
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "triceps_pushdown",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "ez_bar_skullcrusher",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "close_grip_bench_press",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "bench_dips",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "overhead_barbell_extension",
+          "grade": 2
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.2,
+          "recall@10": 0.4,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.4522136070314882
+        }
+      }
+    },
+    {
+      "id": "q005",
+      "query": "упражнения на квадрицепсы",
+      "category": "exercise_by_muscle",
+      "metrics": {
+        "recall@5": 0.3333333333333333,
+        "recall@10": 0.3333333333333333,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.45390362024822023
+      },
+      "latency_ms": 13.61,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "leg_press",
+          "score": 0.03601
+        },
+        {
+          "kind": "exercise",
+          "id": "box_squat",
+          "score": 0.03428
+        },
+        {
+          "kind": "exercise",
+          "id": "leg_extension",
+          "score": 0.03286
+        },
+        {
+          "kind": "knowledge",
+          "id": "stretching_mobility",
+          "score": 0.03175
+        },
+        {
+          "kind": "knowledge",
+          "id": "knee_safety",
+          "score": 0.03062
+        },
+        {
+          "kind": "exercise",
+          "id": "chest_dips",
+          "score": 0.03055
+        },
+        {
+          "kind": "exercise",
+          "id": "bench_dips",
+          "score": 0.03013
+        },
+        {
+          "kind": "knowledge",
+          "id": "upper_lower_4_days",
+          "score": 0.02938
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_hip_thrust",
+          "score": 0.02904
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_lunge",
+          "score": 0.02719
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "barbell_back_squat",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "front_squat",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "leg_press",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "hack_squat",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "leg_extension",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "goblet_squat",
+          "grade": 2
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.3333333333333333,
+          "recall@10": 0.3333333333333333,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.45390362024822023
+        }
+      }
+    },
+    {
+      "id": "q006",
+      "query": "упражнения на ягодицы",
+      "category": "exercise_by_muscle",
+      "metrics": {
+        "recall@5": 0.6666666666666666,
+        "recall@10": 0.6666666666666666,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8351625634040925
+      },
+      "latency_ms": 9.36,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "glute_kickback",
+          "score": 0.03701
+        },
+        {
+          "kind": "exercise",
+          "id": "single_leg_glute_bridge",
+          "score": 0.03678
+        },
+        {
+          "kind": "exercise",
+          "id": "glute_bridge",
+          "score": 0.03591
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_hip_thrust",
+          "score": 0.03464
+        },
+        {
+          "kind": "exercise",
+          "id": "dead_bug",
+          "score": 0.03438
+        },
+        {
+          "kind": "exercise",
+          "id": "good_morning",
+          "score": 0.03408
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_glute_bridge",
+          "score": 0.03358
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_shoulder_press",
+          "score": 0.03136
+        },
+        {
+          "kind": "exercise",
+          "id": "standing_dumbbell_press",
+          "score": 0.03078
+        },
+        {
+          "kind": "knowledge",
+          "id": "knee_safety",
+          "score": 0.02792
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "barbell_hip_thrust",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "glute_bridge",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "single_leg_glute_bridge",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "glute_kickback",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "romanian_deadlift",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_back_squat",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.6666666666666666,
+          "recall@10": 0.6666666666666666,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8351625634040925
+        }
+      }
+    },
+    {
+      "id": "q007",
+      "query": "упражнения на заднюю поверхность бедра",
+      "category": "exercise_by_muscle",
+      "metrics": {
+        "recall@5": 0.16666666666666666,
+        "recall@10": 0.3333333333333333,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.2917883373452058
+      },
+      "latency_ms": 14.54,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "glute_bridge",
+          "score": 0.03631
+        },
+        {
+          "kind": "exercise",
+          "id": "good_morning",
+          "score": 0.036
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_hip_thrust",
+          "score": 0.03558
+        },
+        {
+          "kind": "exercise",
+          "id": "sumo_deadlift",
+          "score": 0.03433
+        },
+        {
+          "kind": "exercise",
+          "id": "band_good_morning",
+          "score": 0.03378
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_glute_bridge",
+          "score": 0.03321
+        },
+        {
+          "kind": "exercise",
+          "id": "romanian_deadlift",
+          "score": 0.03297
+        },
+        {
+          "kind": "exercise",
+          "id": "reverse_hyperextension",
+          "score": 0.03268
+        },
+        {
+          "kind": "exercise",
+          "id": "kettlebell_one_leg_deadlift",
+          "score": 0.03227
+        },
+        {
+          "kind": "knowledge",
+          "id": "knee_safety",
+          "score": 0.02802
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "romanian_deadlift",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "stiff_leg_deadlift",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "lying_leg_curl",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "seated_leg_curl",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "glute_ham_raise",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "good_morning",
+          "grade": 2
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.16666666666666666,
+          "recall@10": 0.3333333333333333,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.2917883373452058
+        }
+      }
+    },
+    {
+      "id": "q008",
+      "query": "упражнения на плечи и дельты",
+      "category": "exercise_by_muscle",
+      "metrics": {
+        "recall@5": 0.3333333333333333,
+        "recall@10": 0.3333333333333333,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.32124463208930537
+      },
+      "latency_ms": 11.03,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "reverse_machine_fly",
+          "score": 0.038
+        },
+        {
+          "kind": "exercise",
+          "id": "reverse_fly",
+          "score": 0.03586
+        },
+        {
+          "kind": "exercise",
+          "id": "machine_shoulder_press",
+          "score": 0.03578
+        },
+        {
+          "kind": "exercise",
+          "id": "side_lateral_raise",
+          "score": 0.03519
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_rear_delt_fly",
+          "score": 0.03488
+        },
+        {
+          "kind": "knowledge",
+          "id": "ppl_5_6_days",
+          "score": 0.03252
+        },
+        {
+          "kind": "exercise",
+          "id": "plank",
+          "score": 0.03229
+        },
+        {
+          "kind": "knowledge",
+          "id": "shoulder_safety",
+          "score": 0.03227
+        },
+        {
+          "kind": "exercise",
+          "id": "seated_rear_delt_raise",
+          "score": 0.03117
+        },
+        {
+          "kind": "knowledge",
+          "id": "upper_lower_4_days",
+          "score": 0.02615
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "standing_military_press",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_shoulder_press",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "side_lateral_raise",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "arnold_press",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "reverse_fly",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "face_pull",
+          "grade": 2
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.3333333333333333,
+          "recall@10": 0.3333333333333333,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.32124463208930537
+        }
+      }
+    },
+    {
+      "id": "q009",
+      "query": "упражнения на пресс",
+      "category": "exercise_by_muscle",
+      "metrics": {
+        "recall@5": 0.3333333333333333,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.5943907508440193
+      },
+      "latency_ms": 8.65,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "crunch",
+          "score": 0.0363
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_crunch",
+          "score": 0.03626
+        },
+        {
+          "kind": "exercise",
+          "id": "machine_shoulder_press",
+          "score": 0.0361
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_ab_rollout",
+          "score": 0.03532
+        },
+        {
+          "kind": "exercise",
+          "id": "ab_crunch_machine",
+          "score": 0.035
+        },
+        {
+          "kind": "exercise",
+          "id": "exercise_ball_crunch",
+          "score": 0.03432
+        },
+        {
+          "kind": "exercise",
+          "id": "plank",
+          "score": 0.03401
+        },
+        {
+          "kind": "exercise",
+          "id": "arnold_press",
+          "score": 0.03351
+        },
+        {
+          "kind": "exercise",
+          "id": "standing_dumbbell_press",
+          "score": 0.0322
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_shoulder_press",
+          "score": 0.03191
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "plank",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "crunch",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "hanging_leg_raise",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_crunch",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "dead_bug",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "sit_up",
+          "grade": 2
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.3333333333333333,
+          "recall@10": 0.5,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.5943907508440193
+        }
+      }
+    },
+    {
+      "id": "q010",
+      "query": "упражнения на косые мышцы живота",
+      "category": "exercise_by_muscle",
+      "metrics": {
+        "recall@5": 0.2,
+        "recall@10": 0.4,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.3347975674340218
+      },
+      "latency_ms": 10.14,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "crunch",
+          "score": 0.03852
+        },
+        {
+          "kind": "exercise",
+          "id": "oblique_crunch",
+          "score": 0.03752
+        },
+        {
+          "kind": "exercise",
+          "id": "exercise_ball_crunch",
+          "score": 0.0358
+        },
+        {
+          "kind": "exercise",
+          "id": "plank",
+          "score": 0.03578
+        },
+        {
+          "kind": "exercise",
+          "id": "reverse_crunch",
+          "score": 0.03554
+        },
+        {
+          "kind": "exercise",
+          "id": "side_plank",
+          "score": 0.03516
+        },
+        {
+          "kind": "exercise",
+          "id": "dead_bug",
+          "score": 0.03438
+        },
+        {
+          "kind": "exercise",
+          "id": "sit_up",
+          "score": 0.03408
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_crunch",
+          "score": 0.03304
+        },
+        {
+          "kind": "knowledge",
+          "id": "breathing_and_bracing",
+          "score": 0.02813
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "side_plank",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "russian_twist",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "pallof_press",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_wood_chop",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "oblique_crunch",
+          "grade": 2
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.2,
+          "recall@10": 0.4,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.3347975674340218
+        }
+      }
+    },
+    {
+      "id": "q011",
+      "query": "как качать икры",
+      "category": "exercise_by_muscle",
+      "metrics": {
+        "recall@5": 0.6,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.956591277102318
+      },
+      "latency_ms": 12.41,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "standing_calf_raise",
+          "score": 0.03879
+        },
+        {
+          "kind": "exercise",
+          "id": "seated_calf_raise",
+          "score": 0.03675
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_seated_calf_raise",
+          "score": 0.03626
+        },
+        {
+          "kind": "exercise",
+          "id": "band_calf_raise",
+          "score": 0.03601
+        },
+        {
+          "kind": "exercise",
+          "id": "smith_machine_calf_raise",
+          "score": 0.03455
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_calf_raise",
+          "score": 0.03354
+        },
+        {
+          "kind": "exercise",
+          "id": "calf_press_leg_press",
+          "score": 0.03308
+        },
+        {
+          "kind": "exercise",
+          "id": "glute_kickback",
+          "score": 0.03158
+        },
+        {
+          "kind": "exercise",
+          "id": "seated_rear_delt_raise",
+          "score": 0.03117
+        },
+        {
+          "kind": "exercise",
+          "id": "zercher_squat",
+          "score": 0.02806
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "standing_calf_raise",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "seated_calf_raise",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_calf_raise",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "calf_press_leg_press",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_seated_calf_raise",
+          "grade": 2
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.6,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.956591277102318
+        }
+      }
+    },
+    {
+      "id": "q012",
+      "query": "упражнения для предплечий и силы хвата",
+      "category": "exercise_by_muscle",
+      "metrics": {
+        "recall@5": 0.2,
+        "recall@10": 0.4,
+        "mrr@10": 0.25,
+        "ndcg@10": 0.2839597232684595
+      },
+      "latency_ms": 13.35,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "lat_pulldown",
+          "score": 0.039
+        },
+        {
+          "kind": "exercise",
+          "id": "pull_up",
+          "score": 0.03726
+        },
+        {
+          "kind": "exercise",
+          "id": "close_grip_lat_pulldown",
+          "score": 0.03702
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_wrist_curl",
+          "score": 0.03683
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_reverse_wrist_curl",
+          "score": 0.03678
+        },
+        {
+          "kind": "exercise",
+          "id": "chin_up",
+          "score": 0.03457
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_wrist_curl",
+          "score": 0.03342
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_wrist_curl",
+          "score": 0.03285
+        },
+        {
+          "kind": "exercise",
+          "id": "overhead_barbell_extension",
+          "score": 0.03259
+        },
+        {
+          "kind": "exercise",
+          "id": "seated_barbell_military_press",
+          "score": 0.03122
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "barbell_wrist_curl",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_wrist_curl",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "farmers_walk",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "reverse_barbell_curl",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "hammer_curl",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.2,
+          "recall@10": 0.4,
+          "mrr@10": 0.25,
+          "ndcg@10": 0.2839597232684595
+        }
+      }
+    },
+    {
+      "id": "q013",
+      "query": "упражнения на верх спины и трапеции",
+      "category": "exercise_by_muscle",
+      "metrics": {
+        "recall@5": 0.16666666666666666,
+        "recall@10": 0.16666666666666666,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.19092086617893467
+      },
+      "latency_ms": 13.55,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "overhead_squat",
+          "score": 0.03238
+        },
+        {
+          "kind": "exercise",
+          "id": "seated_cable_row",
+          "score": 0.03228
+        },
+        {
+          "kind": "knowledge",
+          "id": "upper_lower_4_days",
+          "score": 0.03132
+        },
+        {
+          "kind": "exercise",
+          "id": "bent_over_dumbbell_row",
+          "score": 0.03107
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_hip_thrust",
+          "score": 0.03103
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_deadlift",
+          "score": 0.03099
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_glute_bridge",
+          "score": 0.02971
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_ab_rollout",
+          "score": 0.0296
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_shoulder_press",
+          "score": 0.02808
+        },
+        {
+          "kind": "knowledge",
+          "id": "breathing_and_bracing",
+          "score": 0.02692
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "bent_over_barbell_row",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "seated_cable_row",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "one_arm_dumbbell_row",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_shrug",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_shrug",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "face_pull",
+          "grade": 2
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.16666666666666666,
+          "recall@10": 0.16666666666666666,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.19092086617893467
+        }
+      }
+    },
+    {
+      "id": "q014",
+      "query": "упражнения для укрепления поясницы",
+      "category": "exercise_by_muscle",
+      "metrics": {
+        "recall@5": 0.2,
+        "recall@10": 0.2,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.41607037852292533
+      },
+      "latency_ms": 9.85,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "hyperextension",
+          "score": 0.03413
+        },
+        {
+          "kind": "exercise",
+          "id": "dead_bug",
+          "score": 0.03358
+        },
+        {
+          "kind": "exercise",
+          "id": "seated_cable_row",
+          "score": 0.03311
+        },
+        {
+          "kind": "knowledge",
+          "id": "lower_back_safety",
+          "score": 0.03227
+        },
+        {
+          "kind": "exercise",
+          "id": "oblique_crunch",
+          "score": 0.03215
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_hip_thrust",
+          "score": 0.02964
+        },
+        {
+          "kind": "exercise",
+          "id": "exercise_ball_crunch",
+          "score": 0.02932
+        },
+        {
+          "kind": "exercise",
+          "id": "front_squat",
+          "score": 0.02876
+        },
+        {
+          "kind": "knowledge",
+          "id": "upper_lower_4_days",
+          "score": 0.02603
+        },
+        {
+          "kind": "knowledge",
+          "id": "stretching_mobility",
+          "score": 0.02522
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "hyperextension",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "rack_pulls",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_deadlift",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "good_morning",
+          "grade": 1
+        },
+        {
+          "kind": "exercise",
+          "id": "romanian_deadlift",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.2,
+          "recall@10": 0.2,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.41607037852292533
+        }
+      }
+    },
+    {
+      "id": "q015",
+      "query": "упражнения на средние дельты",
+      "category": "exercise_by_muscle",
+      "metrics": {
+        "recall@5": 0.16666666666666666,
+        "recall@10": 0.16666666666666666,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.3260308032532214
+      },
+      "latency_ms": 9.67,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "side_lateral_raise",
+          "score": 0.03952
+        },
+        {
+          "kind": "exercise",
+          "id": "reverse_machine_fly",
+          "score": 0.03751
+        },
+        {
+          "kind": "exercise",
+          "id": "reverse_fly",
+          "score": 0.03608
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_rear_delt_fly",
+          "score": 0.03602
+        },
+        {
+          "kind": "exercise",
+          "id": "seated_rear_delt_raise",
+          "score": 0.03291
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_bench_press",
+          "score": 0.03275
+        },
+        {
+          "kind": "exercise",
+          "id": "front_squat",
+          "score": 0.03136
+        },
+        {
+          "kind": "knowledge",
+          "id": "ppl_5_6_days",
+          "score": 0.03132
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_deadlift",
+          "score": 0.0308
+        },
+        {
+          "kind": "knowledge",
+          "id": "upper_lower_4_days",
+          "score": 0.02778
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "side_lateral_raise",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "seated_side_lateral_raise",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_lateral_raise",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "band_lateral_raise",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "upright_row",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "arnold_press",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.16666666666666666,
+          "recall@10": 0.16666666666666666,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.3260308032532214
+        }
+      }
+    },
+    {
+      "id": "q016",
+      "query": "упражнение на грудь без штанги",
+      "category": "equipment",
+      "metrics": {
+        "recall@5": 0.0,
+        "recall@10": 0.3333333333333333,
+        "mrr@10": 0.16666666666666666,
+        "ndcg@10": 0.2086566256907821
+      },
+      "latency_ms": 10.95,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "barbell_bench_press",
+          "score": 0.04026
+        },
+        {
+          "kind": "exercise",
+          "id": "incline_barbell_bench_press",
+          "score": 0.03879
+        },
+        {
+          "kind": "exercise",
+          "id": "standing_military_press",
+          "score": 0.03754
+        },
+        {
+          "kind": "exercise",
+          "id": "close_grip_bench_press",
+          "score": 0.03701
+        },
+        {
+          "kind": "exercise",
+          "id": "decline_barbell_bench_press",
+          "score": 0.03675
+        },
+        {
+          "kind": "exercise",
+          "id": "push_up",
+          "score": 0.03478
+        },
+        {
+          "kind": "exercise",
+          "id": "chest_dips",
+          "score": 0.03222
+        },
+        {
+          "kind": "exercise",
+          "id": "power_clean",
+          "score": 0.03201
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_shoulder_press",
+          "score": 0.03142
+        },
+        {
+          "kind": "knowledge",
+          "id": "ppl_5_6_days",
+          "score": 0.02901
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "dumbbell_bench_press",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "incline_dumbbell_press",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "push_up",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_crossover",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "machine_bench_press",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "chest_dips",
+          "grade": 2
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.0,
+          "recall@10": 0.3333333333333333,
+          "mrr@10": 0.16666666666666666,
+          "ndcg@10": 0.2086566256907821
+        }
+      }
+    },
+    {
+      "id": "q017",
+      "query": "чем качать спину дома, если есть только гантели и резинки",
+      "category": "equipment",
+      "metrics": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.6594889048333293
+      },
+      "latency_ms": 12.27,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "one_arm_dumbbell_row",
+          "score": 0.03662
+        },
+        {
+          "kind": "exercise",
+          "id": "incline_dumbbell_press",
+          "score": 0.03337
+        },
+        {
+          "kind": "knowledge",
+          "id": "home_workout_dumbbells_bands",
+          "score": 0.03279
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_bench_press",
+          "score": 0.03255
+        },
+        {
+          "kind": "exercise",
+          "id": "seated_triceps_press",
+          "score": 0.03186
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_shoulder_press",
+          "score": 0.03112
+        },
+        {
+          "kind": "knowledge",
+          "id": "shoulder_safety",
+          "score": 0.03101
+        },
+        {
+          "kind": "knowledge",
+          "id": "home_workout_no_equipment",
+          "score": 0.03083
+        },
+        {
+          "kind": "knowledge",
+          "id": "warmup",
+          "score": 0.02921
+        },
+        {
+          "kind": "knowledge",
+          "id": "lower_back_safety",
+          "score": 0.02694
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "one_arm_dumbbell_row",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "bent_over_dumbbell_row",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "band_pull_apart",
+          "grade": 1
+        },
+        {
+          "kind": "knowledge",
+          "id": "home_workout_dumbbells_bands",
+          "grade": 2
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.3333333333333333,
+          "recall@10": 0.3333333333333333,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.5562983930884396
+        },
+        "knowledge": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        }
+      }
+    },
+    {
+      "id": "q018",
+      "query": "упражнения на ноги без тренажёров",
+      "category": "equipment",
+      "metrics": {
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0
+      },
+      "latency_ms": 12.11,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "leg_extension",
+          "score": 0.0371
+        },
+        {
+          "kind": "exercise",
+          "id": "leg_press",
+          "score": 0.03531
+        },
+        {
+          "kind": "exercise",
+          "id": "calf_press_leg_press",
+          "score": 0.03337
+        },
+        {
+          "kind": "exercise",
+          "id": "bodyweight_walking_lunge",
+          "score": 0.03328
+        },
+        {
+          "kind": "exercise",
+          "id": "seated_calf_raise",
+          "score": 0.03242
+        },
+        {
+          "kind": "exercise",
+          "id": "seated_leg_curl",
+          "score": 0.0324
+        },
+        {
+          "kind": "knowledge",
+          "id": "upper_lower_4_days",
+          "score": 0.03175
+        },
+        {
+          "kind": "knowledge",
+          "id": "knee_safety",
+          "score": 0.02912
+        },
+        {
+          "kind": "knowledge",
+          "id": "home_workout_no_equipment",
+          "score": 0.02889
+        },
+        {
+          "kind": "knowledge",
+          "id": "lower_back_safety",
+          "score": 0.02683
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "goblet_squat",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_lunge",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "split_squat_dumbbell",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "bodyweight_squat",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_back_squat",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "romanian_deadlift",
+          "grade": 2
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        }
+      }
+    },
+    {
+      "id": "q019",
+      "query": "упражнения только с собственным весом",
+      "category": "equipment",
+      "metrics": {
+        "recall@5": 0.16666666666666666,
+        "recall@10": 0.16666666666666666,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.3026024134988135
+      },
+      "latency_ms": 9.71,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "bodyweight_squat",
+          "score": 0.03852
+        },
+        {
+          "kind": "exercise",
+          "id": "ez_bar_curl",
+          "score": 0.03365
+        },
+        {
+          "kind": "knowledge",
+          "id": "home_workout_no_equipment",
+          "score": 0.03252
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_hammer_curl",
+          "score": 0.03152
+        },
+        {
+          "kind": "exercise",
+          "id": "hammer_curl",
+          "score": 0.02871
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_shoulder_press",
+          "score": 0.02681
+        },
+        {
+          "kind": "exercise",
+          "id": "kettlebell_one_leg_deadlift",
+          "score": 0.0255
+        },
+        {
+          "kind": "knowledge",
+          "id": "full_body_2_3_days",
+          "score": 0.02543
+        },
+        {
+          "kind": "knowledge",
+          "id": "bulking_guide",
+          "score": 0.0242
+        },
+        {
+          "kind": "knowledge",
+          "id": "breathing_and_bracing",
+          "score": 0.02263
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "push_up",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "bodyweight_squat",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "plank",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "glute_bridge",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "dead_bug",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "bodyweight_walking_lunge",
+          "grade": 2
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.16666666666666666,
+          "recall@10": 0.16666666666666666,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.3026024134988135
+        }
+      }
+    },
+    {
+      "id": "q020",
+      "query": "упражнения с гирей",
+      "category": "equipment",
+      "metrics": {
+        "recall@5": 0.8333333333333334,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0000000000000002
+      },
+      "latency_ms": 10.05,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "goblet_squat",
+          "score": 0.03825
+        },
+        {
+          "kind": "exercise",
+          "id": "kettlebell_thruster",
+          "score": 0.03652
+        },
+        {
+          "kind": "exercise",
+          "id": "kettlebell_overhead_extension",
+          "score": 0.03626
+        },
+        {
+          "kind": "exercise",
+          "id": "one_arm_kettlebell_swing",
+          "score": 0.03551
+        },
+        {
+          "kind": "exercise",
+          "id": "kettlebell_pistol_squat",
+          "score": 0.03502
+        },
+        {
+          "kind": "exercise",
+          "id": "kettlebell_one_leg_deadlift",
+          "score": 0.03454
+        },
+        {
+          "kind": "exercise",
+          "id": "reverse_fly",
+          "score": 0.03437
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_floor_press",
+          "score": 0.03263
+        },
+        {
+          "kind": "exercise",
+          "id": "bent_over_dumbbell_row",
+          "score": 0.03259
+        },
+        {
+          "kind": "exercise",
+          "id": "standing_dumbbell_press",
+          "score": 0.03101
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "goblet_squat",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "one_arm_kettlebell_swing",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "kettlebell_thruster",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "kettlebell_pistol_squat",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "kettlebell_one_leg_deadlift",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "kettlebell_overhead_extension",
+          "grade": 2
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.8333333333333334,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0000000000000002
+        }
+      }
+    },
+    {
+      "id": "q021",
+      "query": "упражнения на грудь с гантелями",
+      "category": "equipment",
+      "metrics": {
+        "recall@5": 0.8,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9692497500753633
+      },
+      "latency_ms": 11.27,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "dumbbell_fly",
+          "score": 0.03826
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_bench_press",
+          "score": 0.03705
+        },
+        {
+          "kind": "exercise",
+          "id": "incline_dumbbell_press",
+          "score": 0.03589
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_pullover",
+          "score": 0.03451
+        },
+        {
+          "kind": "exercise",
+          "id": "bent_arm_dumbbell_pullover",
+          "score": 0.0345
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_floor_press",
+          "score": 0.03333
+        },
+        {
+          "kind": "exercise",
+          "id": "incline_dumbbell_fly",
+          "score": 0.03297
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_shoulder_press",
+          "score": 0.03262
+        },
+        {
+          "kind": "knowledge",
+          "id": "home_workout_dumbbells_bands",
+          "score": 0.02986
+        },
+        {
+          "kind": "knowledge",
+          "id": "ppl_5_6_days",
+          "score": 0.02844
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "dumbbell_bench_press",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "incline_dumbbell_press",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_fly",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "incline_dumbbell_fly",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_pullover",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.8,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9692497500753633
+        }
+      }
+    },
+    {
+      "id": "q022",
+      "query": "упражнения на спину на турнике",
+      "category": "equipment",
+      "metrics": {
+        "recall@5": 0.3333333333333333,
+        "recall@10": 0.3333333333333333,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.4692787260227565
+      },
+      "latency_ms": 11.69,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "pull_up",
+          "score": 0.03827
+        },
+        {
+          "kind": "exercise",
+          "id": "hanging_leg_raise",
+          "score": 0.03405
+        },
+        {
+          "kind": "exercise",
+          "id": "glute_bridge",
+          "score": 0.03275
+        },
+        {
+          "kind": "exercise",
+          "id": "seated_cable_row",
+          "score": 0.03263
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_hip_thrust",
+          "score": 0.03262
+        },
+        {
+          "kind": "knowledge",
+          "id": "home_workout_no_equipment",
+          "score": 0.03178
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_glute_bridge",
+          "score": 0.03126
+        },
+        {
+          "kind": "exercise",
+          "id": "good_morning",
+          "score": 0.03099
+        },
+        {
+          "kind": "exercise",
+          "id": "overhead_squat",
+          "score": 0.02904
+        },
+        {
+          "kind": "knowledge",
+          "id": "upper_lower_4_days",
+          "score": 0.02861
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "pull_up",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "chin_up",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "inverted_row",
+          "grade": 2
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.3333333333333333,
+          "recall@10": 0.3333333333333333,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.4692787260227565
+        }
+      }
+    },
+    {
+      "id": "q023",
+      "query": "упражнения на ягодицы и заднюю поверхность бедра без штанги и без нагрузки на колени",
+      "category": "equipment",
+      "metrics": {
+        "recall@5": 0.2857142857142857,
+        "recall@10": 0.2857142857142857,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.39325912586965384
+      },
+      "latency_ms": 16.87,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "glute_bridge",
+          "score": 0.03725
+        },
+        {
+          "kind": "exercise",
+          "id": "good_morning",
+          "score": 0.03652
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_hip_thrust",
+          "score": 0.03605
+        },
+        {
+          "kind": "exercise",
+          "id": "single_leg_glute_bridge",
+          "score": 0.0353
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_glute_bridge",
+          "score": 0.03475
+        },
+        {
+          "kind": "exercise",
+          "id": "romanian_deadlift",
+          "score": 0.03399
+        },
+        {
+          "kind": "exercise",
+          "id": "bodyweight_walking_lunge",
+          "score": 0.03322
+        },
+        {
+          "kind": "exercise",
+          "id": "power_clean",
+          "score": 0.03219
+        },
+        {
+          "kind": "exercise",
+          "id": "stiff_leg_deadlift",
+          "score": 0.03178
+        },
+        {
+          "kind": "knowledge",
+          "id": "knee_safety",
+          "score": 0.03178
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "glute_bridge",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "single_leg_glute_bridge",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "glute_kickback",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "lying_leg_curl",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "seated_leg_curl",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "pull_through",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_kickback",
+          "grade": 2
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.2857142857142857,
+          "recall@10": 0.2857142857142857,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.39325912586965384
+        }
+      }
+    },
+    {
+      "id": "q024",
+      "query": "упражнения на плечи без жимов над головой",
+      "category": "equipment",
+      "metrics": {
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0
+      },
+      "latency_ms": 11.88,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "overhead_barbell_extension",
+          "score": 0.03509
+        },
+        {
+          "kind": "exercise",
+          "id": "push_press",
+          "score": 0.03383
+        },
+        {
+          "kind": "exercise",
+          "id": "kettlebell_overhead_extension",
+          "score": 0.03353
+        },
+        {
+          "kind": "knowledge",
+          "id": "shoulder_safety",
+          "score": 0.03279
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_shoulder_press",
+          "score": 0.03254
+        },
+        {
+          "kind": "exercise",
+          "id": "machine_shoulder_press",
+          "score": 0.03236
+        },
+        {
+          "kind": "exercise",
+          "id": "standing_dumbbell_press",
+          "score": 0.03199
+        },
+        {
+          "kind": "exercise",
+          "id": "seated_barbell_military_press",
+          "score": 0.03167
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_floor_press",
+          "score": 0.03126
+        },
+        {
+          "kind": "knowledge",
+          "id": "ppl_5_6_days",
+          "score": 0.02807
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "side_lateral_raise",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "seated_side_lateral_raise",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_lateral_raise",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "band_lateral_raise",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "reverse_fly",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "face_pull",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "band_pull_apart",
+          "grade": 2
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        }
+      }
+    },
+    {
+      "id": "q025",
+      "query": "какие упражнения можно делать только на тренажёрах",
+      "category": "equipment",
+      "metrics": {
+        "recall@5": 0.375,
+        "recall@10": 0.625,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.6524593195875756
+      },
+      "latency_ms": 13.62,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "leg_extension",
+          "score": 0.03583
+        },
+        {
+          "kind": "exercise",
+          "id": "seated_leg_curl",
+          "score": 0.03575
+        },
+        {
+          "kind": "exercise",
+          "id": "lying_leg_curl",
+          "score": 0.03555
+        },
+        {
+          "kind": "exercise",
+          "id": "machine_shoulder_press",
+          "score": 0.0342
+        },
+        {
+          "kind": "exercise",
+          "id": "ab_crunch_machine",
+          "score": 0.03302
+        },
+        {
+          "kind": "exercise",
+          "id": "seated_calf_raise",
+          "score": 0.03258
+        },
+        {
+          "kind": "exercise",
+          "id": "leg_press",
+          "score": 0.03128
+        },
+        {
+          "kind": "exercise",
+          "id": "machine_bicep_curl",
+          "score": 0.03055
+        },
+        {
+          "kind": "knowledge",
+          "id": "home_workout_no_equipment",
+          "score": 0.02763
+        },
+        {
+          "kind": "knowledge",
+          "id": "home_workout_dumbbells_bands",
+          "score": 0.02586
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "machine_bench_press",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "machine_shoulder_press",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "leverage_high_row",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "leg_press",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "leg_extension",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "lying_leg_curl",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "machine_bicep_curl",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "reverse_machine_fly",
+          "grade": 2
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.375,
+          "recall@10": 0.625,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6524593195875756
+        }
+      }
+    },
+    {
+      "id": "q026",
+      "query": "румынка техника",
+      "category": "slang",
+      "metrics": {
+        "recall@5": 0.3333333333333333,
+        "recall@10": 0.3333333333333333,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.7262287617954056
+      },
+      "latency_ms": 10.61,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "romanian_deadlift",
+          "score": 0.03779
+        },
+        {
+          "kind": "exercise",
+          "id": "face_pull",
+          "score": 0.03462
+        },
+        {
+          "kind": "exercise",
+          "id": "pull_through",
+          "score": 0.03288
+        },
+        {
+          "kind": "exercise",
+          "id": "band_pull_apart",
+          "score": 0.03269
+        },
+        {
+          "kind": "exercise",
+          "id": "reverse_machine_fly",
+          "score": 0.03223
+        },
+        {
+          "kind": "exercise",
+          "id": "machine_bicep_curl",
+          "score": 0.0315
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_shrug",
+          "score": 0.03136
+        },
+        {
+          "kind": "exercise",
+          "id": "plank",
+          "score": 0.03063
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_hammer_curl",
+          "score": 0.02996
+        },
+        {
+          "kind": "knowledge",
+          "id": "beginner_first_month",
+          "score": 0.02996
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "romanian_deadlift",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "stiff_leg_deadlift",
+          "grade": 1
+        },
+        {
+          "kind": "knowledge",
+          "id": "lower_back_safety",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8262346571285599
+        },
+        "knowledge": {
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        }
+      }
+    },
+    {
+      "id": "q027",
+      "query": "как делать французский жим на трицепс",
+      "category": "slang",
+      "metrics": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.924133208028394
+      },
+      "latency_ms": 10.12,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "ez_bar_skullcrusher",
+          "score": 0.03686
+        },
+        {
+          "kind": "exercise",
+          "id": "seated_triceps_press",
+          "score": 0.03675
+        },
+        {
+          "kind": "exercise",
+          "id": "overhead_rope_extension",
+          "score": 0.03675
+        },
+        {
+          "kind": "exercise",
+          "id": "overhead_barbell_extension",
+          "score": 0.03601
+        },
+        {
+          "kind": "exercise",
+          "id": "lying_triceps_extension",
+          "score": 0.03552
+        },
+        {
+          "kind": "exercise",
+          "id": "kettlebell_overhead_extension",
+          "score": 0.03508
+        },
+        {
+          "kind": "exercise",
+          "id": "close_grip_bench_press",
+          "score": 0.03438
+        },
+        {
+          "kind": "exercise",
+          "id": "triceps_dips",
+          "score": 0.03427
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_floor_press",
+          "score": 0.03162
+        },
+        {
+          "kind": "exercise",
+          "id": "machine_triceps_extension",
+          "score": 0.03162
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "ez_bar_skullcrusher",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "overhead_barbell_extension",
+          "grade": 1
+        },
+        {
+          "kind": "exercise",
+          "id": "lying_triceps_extension",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.924133208028394
+        }
+      }
+    },
+    {
+      "id": "q028",
+      "query": "болгарка: как правильно выполнять",
+      "category": "slang",
+      "metrics": {
+        "recall@5": 0.3333333333333333,
+        "recall@10": 0.3333333333333333,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.7262287617954056
+      },
+      "latency_ms": 9.48,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "split_squat_dumbbell",
+          "score": 0.03927
+        },
+        {
+          "kind": "exercise",
+          "id": "side_plank",
+          "score": 0.0325
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_back_squat",
+          "score": 0.03208
+        },
+        {
+          "kind": "exercise",
+          "id": "plank",
+          "score": 0.03171
+        },
+        {
+          "kind": "exercise",
+          "id": "dead_bug",
+          "score": 0.0311
+        },
+        {
+          "kind": "exercise",
+          "id": "pallof_press",
+          "score": 0.03105
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_chest_press",
+          "score": 0.03063
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_lunge",
+          "score": 0.02815
+        },
+        {
+          "kind": "exercise",
+          "id": "hanging_leg_raise",
+          "score": 0.02727
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_shoulder_press",
+          "score": 0.02704
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "split_squat_dumbbell",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_lunge",
+          "grade": 1
+        },
+        {
+          "kind": "knowledge",
+          "id": "knee_safety",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8262346571285599
+        },
+        "knowledge": {
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        }
+      }
+    },
+    {
+      "id": "q029",
+      "query": "бицуха: какие упражнения качать",
+      "category": "slang",
+      "metrics": {
+        "recall@5": 0.2,
+        "recall@10": 0.2,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@10": 0.06194503641517457
+      },
+      "latency_ms": 13.26,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "oblique_crunch",
+          "score": 0.03297
+        },
+        {
+          "kind": "exercise",
+          "id": "dead_bug",
+          "score": 0.03233
+        },
+        {
+          "kind": "exercise",
+          "id": "chin_up",
+          "score": 0.03059
+        },
+        {
+          "kind": "exercise",
+          "id": "sit_up",
+          "score": 0.03004
+        },
+        {
+          "kind": "exercise",
+          "id": "bench_dips",
+          "score": 0.02903
+        },
+        {
+          "kind": "exercise",
+          "id": "plank",
+          "score": 0.0285
+        },
+        {
+          "kind": "exercise",
+          "id": "reverse_crunch",
+          "score": 0.02804
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_shrug",
+          "score": 0.02684
+        },
+        {
+          "kind": "knowledge",
+          "id": "home_workout_no_equipment",
+          "score": 0.02268
+        },
+        {
+          "kind": "knowledge",
+          "id": "upper_lower_4_days",
+          "score": 0.02171
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "barbell_curl",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_bicep_curl",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "hammer_curl",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "preacher_curl",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "chin_up",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.2,
+          "recall@10": 0.2,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.06194503641517457
+        }
+      }
+    },
+    {
+      "id": "q030",
+      "query": "трицепс на блоке",
+      "category": "slang",
+      "metrics": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9220370325520013
+      },
+      "latency_ms": 13.18,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "triceps_pushdown",
+          "score": 0.03927
+        },
+        {
+          "kind": "exercise",
+          "id": "overhead_rope_extension",
+          "score": 0.03752
+        },
+        {
+          "kind": "exercise",
+          "id": "rope_pushdown",
+          "score": 0.03654
+        },
+        {
+          "kind": "exercise",
+          "id": "triceps_dips",
+          "score": 0.03605
+        },
+        {
+          "kind": "exercise",
+          "id": "vbar_pushdown",
+          "score": 0.03554
+        },
+        {
+          "kind": "exercise",
+          "id": "tricep_kickback",
+          "score": 0.03481
+        },
+        {
+          "kind": "exercise",
+          "id": "machine_triceps_extension",
+          "score": 0.03391
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_preacher_curl",
+          "score": 0.0319
+        },
+        {
+          "kind": "exercise",
+          "id": "kettlebell_overhead_extension",
+          "score": 0.03179
+        },
+        {
+          "kind": "exercise",
+          "id": "lying_triceps_extension",
+          "score": 0.03078
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "triceps_pushdown",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "rope_pushdown",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "vbar_pushdown",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "overhead_rope_extension",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9220370325520013
+        }
+      }
+    },
+    {
+      "id": "q031",
+      "query": "как накачать квадры",
+      "category": "slang",
+      "metrics": {
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0
+      },
+      "latency_ms": 12.64,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "seated_calf_raise",
+          "score": 0.03085
+        },
+        {
+          "kind": "exercise",
+          "id": "band_calf_raise",
+          "score": 0.02972
+        },
+        {
+          "kind": "exercise",
+          "id": "side_lateral_raise",
+          "score": 0.02859
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_shrug",
+          "score": 0.02676
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_lateral_raise",
+          "score": 0.02664
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_seated_calf_raise",
+          "score": 0.0265
+        },
+        {
+          "kind": "exercise",
+          "id": "band_lateral_raise",
+          "score": 0.0258
+        },
+        {
+          "kind": "knowledge",
+          "id": "home_workout_no_equipment",
+          "score": 0.02573
+        },
+        {
+          "kind": "knowledge",
+          "id": "stretching_mobility",
+          "score": 0.02488
+        },
+        {
+          "kind": "knowledge",
+          "id": "beginner_first_month",
+          "score": 0.02445
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "barbell_back_squat",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "front_squat",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "leg_press",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "hack_squat",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "leg_extension",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "goblet_squat",
+          "grade": 2
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        }
+      }
+    },
+    {
+      "id": "q032",
+      "query": "прокачать банку без железа",
+      "category": "slang",
+      "metrics": {
+        "recall@5": 0.0,
+        "recall@10": 0.2,
+        "mrr@10": 0.14285714285714285,
+        "ndcg@10": 0.11305340175787205
+      },
+      "latency_ms": 10.59,
+      "retrieved": [
+        {
+          "kind": "knowledge",
+          "id": "home_workout_no_equipment",
+          "score": 0.03252
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_bench_press",
+          "score": 0.03205
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_chest_press",
+          "score": 0.03063
+        },
+        {
+          "kind": "exercise",
+          "id": "machine_bench_press",
+          "score": 0.02968
+        },
+        {
+          "kind": "exercise",
+          "id": "incline_barbell_bench_press",
+          "score": 0.02941
+        },
+        {
+          "kind": "exercise",
+          "id": "decline_barbell_bench_press",
+          "score": 0.0285
+        },
+        {
+          "kind": "exercise",
+          "id": "incline_push_up",
+          "score": 0.02822
+        },
+        {
+          "kind": "knowledge",
+          "id": "meal_prep_tips",
+          "score": 0.02569
+        },
+        {
+          "kind": "knowledge",
+          "id": "bulking_guide",
+          "score": 0.0248
+        },
+        {
+          "kind": "knowledge",
+          "id": "shoulder_safety",
+          "score": 0.0241
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "push_up",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "wide_push_up",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "incline_push_up",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "decline_push_up",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "chest_dips",
+          "grade": 2
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.0,
+          "recall@10": 0.2,
+          "mrr@10": 0.16666666666666666,
+          "ndcg@10": 0.12081130269949421
+        }
+      }
+    },
+    {
+      "id": "q033",
+      "query": "молотки на руки",
+      "category": "slang",
+      "metrics": {
+        "recall@5": 0.6666666666666666,
+        "recall@10": 0.6666666666666666,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9072836011519267
+      },
+      "latency_ms": 8.27,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "hammer_curl",
+          "score": 0.03879
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_hammer_curl",
+          "score": 0.037
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_crossover",
+          "score": 0.03563
+        },
+        {
+          "kind": "exercise",
+          "id": "straight_arm_pulldown",
+          "score": 0.03301
+        },
+        {
+          "kind": "exercise",
+          "id": "pallof_press",
+          "score": 0.03233
+        },
+        {
+          "kind": "exercise",
+          "id": "handstand_push_up",
+          "score": 0.03208
+        },
+        {
+          "kind": "exercise",
+          "id": "reverse_fly",
+          "score": 0.03088
+        },
+        {
+          "kind": "exercise",
+          "id": "incline_push_up",
+          "score": 0.03028
+        },
+        {
+          "kind": "exercise",
+          "id": "incline_dumbbell_press",
+          "score": 0.03027
+        },
+        {
+          "kind": "exercise",
+          "id": "chest_dips",
+          "score": 0.02885
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "hammer_curl",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_hammer_curl",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "zottman_curl",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.6666666666666666,
+          "recall@10": 0.6666666666666666,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9072836011519267
+        }
+      }
+    },
+    {
+      "id": "q034",
+      "query": "махи в стороны на среднюю дельту",
+      "category": "slang",
+      "metrics": {
+        "recall@5": 0.5,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8477774488692932
+      },
+      "latency_ms": 10.28,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "side_lateral_raise",
+          "score": 0.03979
+        },
+        {
+          "kind": "exercise",
+          "id": "reverse_machine_fly",
+          "score": 0.03726
+        },
+        {
+          "kind": "exercise",
+          "id": "seated_side_lateral_raise",
+          "score": 0.03625
+        },
+        {
+          "kind": "exercise",
+          "id": "reverse_fly",
+          "score": 0.03564
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_rear_delt_fly",
+          "score": 0.03521
+        },
+        {
+          "kind": "exercise",
+          "id": "band_lateral_raise",
+          "score": 0.03486
+        },
+        {
+          "kind": "exercise",
+          "id": "seated_rear_delt_raise",
+          "score": 0.03426
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_lateral_raise",
+          "score": 0.03421
+        },
+        {
+          "kind": "exercise",
+          "id": "glute_kickback",
+          "score": 0.03359
+        },
+        {
+          "kind": "exercise",
+          "id": "one_arm_kettlebell_swing",
+          "score": 0.03208
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "side_lateral_raise",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "seated_side_lateral_raise",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_lateral_raise",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "band_lateral_raise",
+          "grade": 2
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8477774488692932
+        }
+      }
+    },
+    {
+      "id": "q035",
+      "query": "становая: какие мышцы работают",
+      "category": "slang",
+      "metrics": {
+        "recall@5": 0.5,
+        "recall@10": 0.75,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8364301117011402
+      },
+      "latency_ms": 14.38,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "barbell_deadlift",
+          "score": 0.037
+        },
+        {
+          "kind": "exercise",
+          "id": "kettlebell_one_leg_deadlift",
+          "score": 0.03579
+        },
+        {
+          "kind": "exercise",
+          "id": "sumo_deadlift",
+          "score": 0.03299
+        },
+        {
+          "kind": "exercise",
+          "id": "stiff_leg_deadlift",
+          "score": 0.03288
+        },
+        {
+          "kind": "exercise",
+          "id": "stiff_leg_dumbbell_deadlift",
+          "score": 0.03165
+        },
+        {
+          "kind": "exercise",
+          "id": "rack_pulls",
+          "score": 0.03086
+        },
+        {
+          "kind": "knowledge",
+          "id": "ppl_5_6_days",
+          "score": 0.02837
+        },
+        {
+          "kind": "knowledge",
+          "id": "lower_back_safety",
+          "score": 0.02797
+        },
+        {
+          "kind": "knowledge",
+          "id": "breathing_and_bracing",
+          "score": 0.02758
+        },
+        {
+          "kind": "knowledge",
+          "id": "upper_lower_4_days",
+          "score": 0.02722
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "barbell_deadlift",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "sumo_deadlift",
+          "grade": 1
+        },
+        {
+          "kind": "exercise",
+          "id": "romanian_deadlift",
+          "grade": 1
+        },
+        {
+          "kind": "knowledge",
+          "id": "lower_back_safety",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.6666666666666666,
+          "recall@10": 0.6666666666666666,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8472668887613066
+        },
+        "knowledge": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575
+        }
+      }
+    },
+    {
+      "id": "q036",
+      "query": "замена приседу при боли в колене",
+      "category": "safety",
+      "metrics": {
+        "recall@5": 0.2,
+        "recall@10": 0.2,
+        "mrr@10": 0.25,
+        "ndcg@10": 0.16006965043811028
+      },
+      "latency_ms": 10.22,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "goblet_squat",
+          "score": 0.0385
+        },
+        {
+          "kind": "exercise",
+          "id": "split_squat_dumbbell",
+          "score": 0.03579
+        },
+        {
+          "kind": "exercise",
+          "id": "bodyweight_squat",
+          "score": 0.03324
+        },
+        {
+          "kind": "knowledge",
+          "id": "knee_safety",
+          "score": 0.03279
+        },
+        {
+          "kind": "exercise",
+          "id": "front_squat",
+          "score": 0.03159
+        },
+        {
+          "kind": "exercise",
+          "id": "kettlebell_pistol_squat",
+          "score": 0.03142
+        },
+        {
+          "kind": "knowledge",
+          "id": "lower_back_safety",
+          "score": 0.03102
+        },
+        {
+          "kind": "knowledge",
+          "id": "pain_red_flags",
+          "score": 0.03101
+        },
+        {
+          "kind": "exercise",
+          "id": "kettlebell_thruster",
+          "score": 0.03007
+        },
+        {
+          "kind": "knowledge",
+          "id": "stretching_mobility",
+          "score": 0.02927
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "knee_safety",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_hip_thrust",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "glute_bridge",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "lying_leg_curl",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "glute_kickback",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "knowledge": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        }
+      }
+    },
+    {
+      "id": "q037",
+      "query": "болит колено после приседаний, что делать",
+      "category": "safety",
+      "metrics": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6590018048024133
+      },
+      "latency_ms": 11.21,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "split_squat_dumbbell",
+          "score": 0.03478
+        },
+        {
+          "kind": "knowledge",
+          "id": "knee_safety",
+          "score": 0.03279
+        },
+        {
+          "kind": "knowledge",
+          "id": "pain_red_flags",
+          "score": 0.03226
+        },
+        {
+          "kind": "knowledge",
+          "id": "soreness",
+          "score": 0.03125
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_lunge",
+          "score": 0.03075
+        },
+        {
+          "kind": "knowledge",
+          "id": "lower_back_safety",
+          "score": 0.03054
+        },
+        {
+          "kind": "knowledge",
+          "id": "breathing_and_bracing",
+          "score": 0.03009
+        },
+        {
+          "kind": "knowledge",
+          "id": "stretching_mobility",
+          "score": 0.02964
+        },
+        {
+          "kind": "knowledge",
+          "id": "shoulder_safety",
+          "score": 0.02899
+        },
+        {
+          "kind": "knowledge",
+          "id": "missed_workouts_and_illness",
+          "score": 0.02762
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "knee_safety",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "pain_red_flags",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "knowledge": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        }
+      }
+    },
+    {
+      "id": "q038",
+      "query": "боль в пояснице после становой тяги",
+      "category": "safety",
+      "metrics": {
+        "recall@5": 0.6666666666666666,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6208778922003421
+      },
+      "latency_ms": 12.0,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "barbell_deadlift",
+          "score": 0.0339
+        },
+        {
+          "kind": "knowledge",
+          "id": "lower_back_safety",
+          "score": 0.03279
+        },
+        {
+          "kind": "exercise",
+          "id": "stiff_leg_deadlift",
+          "score": 0.03244
+        },
+        {
+          "kind": "exercise",
+          "id": "kettlebell_one_leg_deadlift",
+          "score": 0.03244
+        },
+        {
+          "kind": "knowledge",
+          "id": "pain_red_flags",
+          "score": 0.03175
+        },
+        {
+          "kind": "knowledge",
+          "id": "breathing_and_bracing",
+          "score": 0.0308
+        },
+        {
+          "kind": "knowledge",
+          "id": "shoulder_safety",
+          "score": 0.03033
+        },
+        {
+          "kind": "knowledge",
+          "id": "soreness",
+          "score": 0.02908
+        },
+        {
+          "kind": "knowledge",
+          "id": "stretching_mobility",
+          "score": 0.02886
+        },
+        {
+          "kind": "knowledge",
+          "id": "knee_safety",
+          "score": 0.02859
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "lower_back_safety",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "breathing_and_bracing",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "pain_red_flags",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "knowledge": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9514426589871553
+        }
+      }
+    },
+    {
+      "id": "q039",
+      "query": "какие упражнения на ноги можно при боли в пояснице",
+      "category": "safety",
+      "metrics": {
+        "recall@5": 0.16666666666666666,
+        "recall@10": 0.16666666666666666,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.22458666962325746
+      },
+      "latency_ms": 12.57,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "barbell_hip_thrust",
+          "score": 0.03328
+        },
+        {
+          "kind": "knowledge",
+          "id": "lower_back_safety",
+          "score": 0.03279
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_glute_bridge",
+          "score": 0.03204
+        },
+        {
+          "kind": "knowledge",
+          "id": "upper_lower_4_days",
+          "score": 0.03175
+        },
+        {
+          "kind": "knowledge",
+          "id": "knee_safety",
+          "score": 0.03128
+        },
+        {
+          "kind": "exercise",
+          "id": "pull_through",
+          "score": 0.03117
+        },
+        {
+          "kind": "exercise",
+          "id": "bodyweight_squat",
+          "score": 0.03056
+        },
+        {
+          "kind": "knowledge",
+          "id": "pain_red_flags",
+          "score": 0.02929
+        },
+        {
+          "kind": "exercise",
+          "id": "handstand_push_up",
+          "score": 0.02833
+        },
+        {
+          "kind": "knowledge",
+          "id": "ppl_5_6_days",
+          "score": 0.02401
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "lower_back_safety",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "leg_press",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "hack_squat",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "lying_leg_curl",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_step_up",
+          "grade": 1
+        },
+        {
+          "kind": "exercise",
+          "id": "split_squat_dumbbell",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "knowledge": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        }
+      }
+    },
+    {
+      "id": "q040",
+      "query": "жим над головой при боли в плече — можно или нет",
+      "category": "safety",
+      "metrics": {
+        "recall@5": 0.5,
+        "recall@10": 1.0,
+        "mrr@10": 0.2,
+        "ndcg@10": 0.39924298909821465
+      },
+      "latency_ms": 15.57,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "overhead_barbell_extension",
+          "score": 0.03555
+        },
+        {
+          "kind": "exercise",
+          "id": "kettlebell_overhead_extension",
+          "score": 0.03467
+        },
+        {
+          "kind": "exercise",
+          "id": "seated_triceps_press",
+          "score": 0.03451
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_floor_press",
+          "score": 0.03308
+        },
+        {
+          "kind": "knowledge",
+          "id": "shoulder_safety",
+          "score": 0.03279
+        },
+        {
+          "kind": "exercise",
+          "id": "seated_barbell_military_press",
+          "score": 0.03241
+        },
+        {
+          "kind": "exercise",
+          "id": "push_press",
+          "score": 0.03219
+        },
+        {
+          "kind": "exercise",
+          "id": "handstand_push_up",
+          "score": 0.03153
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_shoulder_press",
+          "score": 0.03038
+        },
+        {
+          "kind": "knowledge",
+          "id": "pain_red_flags",
+          "score": 0.02879
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "shoulder_safety",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "pain_red_flags",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "knowledge": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        }
+      }
+    },
+    {
+      "id": "q041",
+      "query": "как правильно дышать и напрягать пресс во время приседания со штангой",
+      "category": "safety",
+      "metrics": {
+        "recall@5": 0.3333333333333333,
+        "recall@10": 0.6666666666666666,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.4606928949461313
+      },
+      "latency_ms": 13.47,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "barbell_back_squat",
+          "score": 0.03841
+        },
+        {
+          "kind": "exercise",
+          "id": "standing_military_press",
+          "score": 0.03758
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_ab_rollout",
+          "score": 0.03602
+        },
+        {
+          "kind": "exercise",
+          "id": "seated_barbell_military_press",
+          "score": 0.03426
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_shoulder_press",
+          "score": 0.03305
+        },
+        {
+          "kind": "exercise",
+          "id": "good_morning",
+          "score": 0.0329
+        },
+        {
+          "kind": "exercise",
+          "id": "push_press",
+          "score": 0.03181
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_lunge",
+          "score": 0.03131
+        },
+        {
+          "kind": "knowledge",
+          "id": "breathing_and_bracing",
+          "score": 0.03068
+        },
+        {
+          "kind": "exercise",
+          "id": "ab_crunch_machine",
+          "score": 0.03021
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "breathing_and_bracing",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "lower_back_safety",
+          "grade": 1
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_back_squat",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "knowledge": {
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8262346571285599
+        }
+      }
+    },
+    {
+      "id": "q042",
+      "query": "резкая боль в груди и нехватка воздуха на тренировке",
+      "category": "safety",
+      "metrics": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6309297535714574
+      },
+      "latency_ms": 12.05,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "push_up",
+          "score": 0.03369
+        },
+        {
+          "kind": "knowledge",
+          "id": "pain_red_flags",
+          "score": 0.03279
+        },
+        {
+          "kind": "knowledge",
+          "id": "breathing_and_bracing",
+          "score": 0.032
+        },
+        {
+          "kind": "exercise",
+          "id": "chest_dips",
+          "score": 0.03158
+        },
+        {
+          "kind": "knowledge",
+          "id": "stress_and_recovery",
+          "score": 0.03126
+        },
+        {
+          "kind": "knowledge",
+          "id": "plateau",
+          "score": 0.02991
+        },
+        {
+          "kind": "knowledge",
+          "id": "knee_safety",
+          "score": 0.02872
+        },
+        {
+          "kind": "knowledge",
+          "id": "missed_workouts_and_illness",
+          "score": 0.02724
+        },
+        {
+          "kind": "knowledge",
+          "id": "soreness",
+          "score": 0.02699
+        },
+        {
+          "kind": "knowledge",
+          "id": "upper_lower_4_days",
+          "score": 0.02675
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "pain_red_flags",
+          "grade": 2
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "knowledge": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        }
+      }
+    },
+    {
+      "id": "q043",
+      "query": "можно ли тренироваться при температуре и простуде",
+      "category": "safety",
+      "metrics": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0
+      },
+      "latency_ms": 11.17,
+      "retrieved": [
+        {
+          "kind": "knowledge",
+          "id": "missed_workouts_and_illness",
+          "score": 0.03279
+        },
+        {
+          "kind": "knowledge",
+          "id": "pain_red_flags",
+          "score": 0.03151
+        },
+        {
+          "kind": "knowledge",
+          "id": "warmup",
+          "score": 0.0308
+        },
+        {
+          "kind": "knowledge",
+          "id": "home_workout_no_equipment",
+          "score": 0.02947
+        },
+        {
+          "kind": "knowledge",
+          "id": "lower_back_safety",
+          "score": 0.02941
+        },
+        {
+          "kind": "knowledge",
+          "id": "plateau",
+          "score": 0.02939
+        },
+        {
+          "kind": "knowledge",
+          "id": "knee_safety",
+          "score": 0.02921
+        },
+        {
+          "kind": "knowledge",
+          "id": "hydration",
+          "score": 0.02848
+        },
+        {
+          "kind": "knowledge",
+          "id": "breathing_and_bracing",
+          "score": 0.02845
+        },
+        {
+          "kind": "knowledge",
+          "id": "beginner_first_month",
+          "score": 0.02838
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "missed_workouts_and_illness",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "pain_red_flags",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "knowledge": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        }
+      }
+    },
+    {
+      "id": "q044",
+      "query": "отжимания — болят запястья, чем заменить",
+      "category": "safety",
+      "metrics": {
+        "recall@5": 0.2,
+        "recall@10": 0.2,
+        "mrr@10": 0.2,
+        "ndcg@10": 0.04792722246291238
+      },
+      "latency_ms": 13.43,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "barbell_wrist_curl",
+          "score": 0.03609
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_reverse_wrist_curl",
+          "score": 0.03485
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_wrist_curl",
+          "score": 0.03412
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_wrist_curl",
+          "score": 0.03279
+        },
+        {
+          "kind": "knowledge",
+          "id": "pain_red_flags",
+          "score": 0.03252
+        },
+        {
+          "kind": "exercise",
+          "id": "incline_push_up",
+          "score": 0.03242
+        },
+        {
+          "kind": "knowledge",
+          "id": "shoulder_safety",
+          "score": 0.03202
+        },
+        {
+          "kind": "exercise",
+          "id": "barbell_ab_rollout",
+          "score": 0.0312
+        },
+        {
+          "kind": "knowledge",
+          "id": "soreness",
+          "score": 0.03102
+        },
+        {
+          "kind": "knowledge",
+          "id": "plateau",
+          "score": 0.02788
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "exercise",
+          "id": "dumbbell_bench_press",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "machine_bench_press",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_crossover",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_fly",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "pain_red_flags",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "knowledge": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        }
+      }
+    },
+    {
+      "id": "q045",
+      "query": "можно ли качать пресс при боли в пояснице",
+      "category": "safety",
+      "metrics": {
+        "recall@5": 0.0,
+        "recall@10": 0.2,
+        "mrr@10": 0.16666666666666666,
+        "ndcg@10": 0.13239160306052003
+      },
+      "latency_ms": 10.42,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "barbell_ab_rollout",
+          "score": 0.03396
+        },
+        {
+          "kind": "exercise",
+          "id": "handstand_push_up",
+          "score": 0.03378
+        },
+        {
+          "kind": "exercise",
+          "id": "crunch",
+          "score": 0.03331
+        },
+        {
+          "kind": "exercise",
+          "id": "ab_crunch_machine",
+          "score": 0.03331
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_crunch",
+          "score": 0.03318
+        },
+        {
+          "kind": "knowledge",
+          "id": "lower_back_safety",
+          "score": 0.03252
+        },
+        {
+          "kind": "exercise",
+          "id": "exercise_ball_crunch",
+          "score": 0.03244
+        },
+        {
+          "kind": "knowledge",
+          "id": "pain_red_flags",
+          "score": 0.03202
+        },
+        {
+          "kind": "exercise",
+          "id": "arnold_press",
+          "score": 0.02958
+        },
+        {
+          "kind": "knowledge",
+          "id": "shoulder_safety",
+          "score": 0.02759
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "lower_back_safety",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "dead_bug",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "plank",
+          "grade": 2
+        },
+        {
+          "kind": "exercise",
+          "id": "side_plank",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "breathing_and_bracing",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "exercise": {
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "knowledge": {
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8262346571285599
+        }
+      }
+    },
+    {
+      "id": "q046",
+      "query": "программа на 3 дня для новичка на массу",
+      "category": "goal",
+      "metrics": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9475083622890744
+      },
+      "latency_ms": 9.6,
+      "retrieved": [
+        {
+          "kind": "knowledge",
+          "id": "full_body_2_3_days",
+          "score": 0.03279
+        },
+        {
+          "kind": "knowledge",
+          "id": "bulking_guide",
+          "score": 0.032
+        },
+        {
+          "kind": "knowledge",
+          "id": "beginner_first_month",
+          "score": 0.032
+        },
+        {
+          "kind": "knowledge",
+          "id": "cutting_guide",
+          "score": 0.02848
+        },
+        {
+          "kind": "knowledge",
+          "id": "progressive_overload",
+          "score": 0.02808
+        },
+        {
+          "kind": "knowledge",
+          "id": "plateau",
+          "score": 0.02804
+        },
+        {
+          "kind": "knowledge",
+          "id": "ppl_5_6_days",
+          "score": 0.02782
+        },
+        {
+          "kind": "knowledge",
+          "id": "maintenance_guide",
+          "score": 0.02759
+        },
+        {
+          "kind": "knowledge",
+          "id": "missed_workouts_and_illness",
+          "score": 0.02686
+        },
+        {
+          "kind": "knowledge",
+          "id": "cardio_and_steps",
+          "score": 0.02684
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "full_body_2_3_days",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "beginner_first_month",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "bulking_guide",
+          "grade": 1
+        },
+        {
+          "kind": "knowledge",
+          "id": "progressive_overload",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "knowledge": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9475083622890744
+        }
+      }
+    },
+    {
+      "id": "q047",
+      "query": "программа на 4–5 дней в неделю для среднего уровня: upper/lower или PPL",
+      "category": "goal",
+      "metrics": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9790187994940358
+      },
+      "latency_ms": 19.22,
+      "retrieved": [
+        {
+          "kind": "knowledge",
+          "id": "ppl_5_6_days",
+          "score": 0.03279
+        },
+        {
+          "kind": "knowledge",
+          "id": "upper_lower_4_days",
+          "score": 0.03226
+        },
+        {
+          "kind": "knowledge",
+          "id": "full_body_2_3_days",
+          "score": 0.03175
+        },
+        {
+          "kind": "knowledge",
+          "id": "plateau",
+          "score": 0.03125
+        },
+        {
+          "kind": "knowledge",
+          "id": "progressive_overload",
+          "score": 0.02985
+        },
+        {
+          "kind": "knowledge",
+          "id": "missed_workouts_and_illness",
+          "score": 0.02947
+        },
+        {
+          "kind": "knowledge",
+          "id": "deload",
+          "score": 0.02941
+        },
+        {
+          "kind": "knowledge",
+          "id": "rir_rpe",
+          "score": 0.02867
+        },
+        {
+          "kind": "knowledge",
+          "id": "bulking_guide",
+          "score": 0.02858
+        },
+        {
+          "kind": "knowledge",
+          "id": "beginner_first_month",
+          "score": 0.02854
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "upper_lower_4_days",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "ppl_5_6_days",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "progressive_overload",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "knowledge": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9790187994940358
+        }
+      }
+    },
+    {
+      "id": "q048",
+      "query": "нужна ли разминка перед тренировкой и растяжка после неё",
+      "category": "goal",
+      "metrics": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6934264036172708
+      },
+      "latency_ms": 15.31,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "band_pull_apart",
+          "score": 0.03478
+        },
+        {
+          "kind": "knowledge",
+          "id": "warmup",
+          "score": 0.03252
+        },
+        {
+          "kind": "knowledge",
+          "id": "stretching_mobility",
+          "score": 0.03252
+        },
+        {
+          "kind": "knowledge",
+          "id": "knee_safety",
+          "score": 0.0315
+        },
+        {
+          "kind": "knowledge",
+          "id": "pain_red_flags",
+          "score": 0.0308
+        },
+        {
+          "kind": "knowledge",
+          "id": "missed_workouts_and_illness",
+          "score": 0.02927
+        },
+        {
+          "kind": "knowledge",
+          "id": "full_body_2_3_days",
+          "score": 0.02633
+        },
+        {
+          "kind": "knowledge",
+          "id": "lower_back_safety",
+          "score": 0.02571
+        },
+        {
+          "kind": "knowledge",
+          "id": "soreness",
+          "score": 0.02515
+        },
+        {
+          "kind": "knowledge",
+          "id": "home_workout_no_equipment",
+          "score": 0.02445
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "warmup",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "stretching_mobility",
+          "grade": 2
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "knowledge": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        }
+      }
+    },
+    {
+      "id": "q049",
+      "query": "тренировка дома без инвентаря",
+      "category": "goal",
+      "metrics": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8262346571285599
+      },
+      "latency_ms": 11.02,
+      "retrieved": [
+        {
+          "kind": "knowledge",
+          "id": "home_workout_no_equipment",
+          "score": 0.03279
+        },
+        {
+          "kind": "exercise",
+          "id": "bodyweight_squat",
+          "score": 0.0325
+        },
+        {
+          "kind": "knowledge",
+          "id": "warmup",
+          "score": 0.03226
+        },
+        {
+          "kind": "exercise",
+          "id": "bodyweight_walking_lunge",
+          "score": 0.03225
+        },
+        {
+          "kind": "exercise",
+          "id": "glute_bridge",
+          "score": 0.03165
+        },
+        {
+          "kind": "knowledge",
+          "id": "home_workout_dumbbells_bands",
+          "score": 0.03031
+        },
+        {
+          "kind": "exercise",
+          "id": "incline_push_up",
+          "score": 0.02995
+        },
+        {
+          "kind": "exercise",
+          "id": "machine_bench_press",
+          "score": 0.0263
+        },
+        {
+          "kind": "exercise",
+          "id": "cable_chest_press",
+          "score": 0.0252
+        },
+        {
+          "kind": "knowledge",
+          "id": "cardio_and_steps",
+          "score": 0.02453
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "home_workout_no_equipment",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "full_body_2_3_days",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "knowledge": {
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8262346571285599
+        }
+      }
+    },
+    {
+      "id": "q050",
+      "query": "домашняя тренировка с гантелями и резинками",
+      "category": "goal",
+      "metrics": {
+        "recall@5": 0.5,
+        "recall@10": 1.0,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@10": 0.5049211793563422
+      },
+      "latency_ms": 11.34,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "dumbbell_bicep_curl",
+          "score": 0.03419
+        },
+        {
+          "kind": "exercise",
+          "id": "side_lateral_raise",
+          "score": 0.03407
+        },
+        {
+          "kind": "knowledge",
+          "id": "home_workout_dumbbells_bands",
+          "score": 0.03279
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_shoulder_press",
+          "score": 0.03267
+        },
+        {
+          "kind": "exercise",
+          "id": "concentration_curl",
+          "score": 0.03233
+        },
+        {
+          "kind": "exercise",
+          "id": "incline_dumbbell_fly",
+          "score": 0.0314
+        },
+        {
+          "kind": "knowledge",
+          "id": "home_workout_no_equipment",
+          "score": 0.03126
+        },
+        {
+          "kind": "exercise",
+          "id": "dumbbell_pullover",
+          "score": 0.03097
+        },
+        {
+          "kind": "knowledge",
+          "id": "ppl_5_6_days",
+          "score": 0.0308
+        },
+        {
+          "kind": "exercise",
+          "id": "seated_triceps_press",
+          "score": 0.03069
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "home_workout_dumbbells_bands",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "home_workout_no_equipment",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "knowledge": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        }
+      }
+    },
+    {
+      "id": "q051",
+      "query": "как прогрессировать нагрузку: двойная прогрессия",
+      "category": "goal",
+      "metrics": {
+        "recall@5": 0.6666666666666666,
+        "recall@10": 0.6666666666666666,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.7958830702855284
+      },
+      "latency_ms": 12.82,
+      "retrieved": [
+        {
+          "kind": "knowledge",
+          "id": "double_progression",
+          "score": 0.03279
+        },
+        {
+          "kind": "knowledge",
+          "id": "full_body_2_3_days",
+          "score": 0.032
+        },
+        {
+          "kind": "knowledge",
+          "id": "home_workout_no_equipment",
+          "score": 0.03125
+        },
+        {
+          "kind": "knowledge",
+          "id": "progressive_overload",
+          "score": 0.03105
+        },
+        {
+          "kind": "knowledge",
+          "id": "home_workout_dumbbells_bands",
+          "score": 0.02996
+        },
+        {
+          "kind": "knowledge",
+          "id": "stress_and_recovery",
+          "score": 0.02669
+        },
+        {
+          "kind": "knowledge",
+          "id": "bulking_guide",
+          "score": 0.02643
+        },
+        {
+          "kind": "knowledge",
+          "id": "beginner_first_month",
+          "score": 0.02625
+        },
+        {
+          "kind": "knowledge",
+          "id": "deload",
+          "score": 0.02568
+        },
+        {
+          "kind": "knowledge",
+          "id": "maintenance_guide",
+          "score": 0.02512
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "double_progression",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "progressive_overload",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "rir_rpe",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "knowledge": {
+          "recall@5": 0.6666666666666666,
+          "recall@10": 0.6666666666666666,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.7958830702855284
+        }
+      }
+    },
+    {
+      "id": "q052",
+      "query": "что такое RIR и RPE",
+      "category": "goal",
+      "metrics": {
+        "recall@5": 0.6666666666666666,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9518340867055421
+      },
+      "latency_ms": 10.57,
+      "retrieved": [
+        {
+          "kind": "knowledge",
+          "id": "rir_rpe",
+          "score": 0.03279
+        },
+        {
+          "kind": "knowledge",
+          "id": "progressive_overload",
+          "score": 0.032
+        },
+        {
+          "kind": "knowledge",
+          "id": "stress_and_recovery",
+          "score": 0.032
+        },
+        {
+          "kind": "exercise",
+          "id": "reverse_machine_fly",
+          "score": 0.03133
+        },
+        {
+          "kind": "knowledge",
+          "id": "full_body_2_3_days",
+          "score": 0.03101
+        },
+        {
+          "kind": "knowledge",
+          "id": "double_progression",
+          "score": 0.03055
+        },
+        {
+          "kind": "knowledge",
+          "id": "home_workout_dumbbells_bands",
+          "score": 0.03031
+        },
+        {
+          "kind": "knowledge",
+          "id": "upper_lower_4_days",
+          "score": 0.02964
+        },
+        {
+          "kind": "knowledge",
+          "id": "deload",
+          "score": 0.02899
+        },
+        {
+          "kind": "knowledge",
+          "id": "beginner_first_month",
+          "score": 0.02778
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "rir_rpe",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "progressive_overload",
+          "grade": 1
+        },
+        {
+          "kind": "knowledge",
+          "id": "deload",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "knowledge": {
+          "recall@5": 0.6666666666666666,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9553284286534458
+        }
+      }
+    },
+    {
+      "id": "q053",
+      "query": "когда делать разгрузочную неделю",
+      "category": "goal",
+      "metrics": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9514426589871553
+      },
+      "latency_ms": 9.09,
+      "retrieved": [
+        {
+          "kind": "knowledge",
+          "id": "deload",
+          "score": 0.03279
+        },
+        {
+          "kind": "knowledge",
+          "id": "stress_and_recovery",
+          "score": 0.032
+        },
+        {
+          "kind": "knowledge",
+          "id": "plateau",
+          "score": 0.03151
+        },
+        {
+          "kind": "knowledge",
+          "id": "ppl_5_6_days",
+          "score": 0.03125
+        },
+        {
+          "kind": "knowledge",
+          "id": "full_body_2_3_days",
+          "score": 0.03008
+        },
+        {
+          "kind": "knowledge",
+          "id": "cutting_guide",
+          "score": 0.02927
+        },
+        {
+          "kind": "knowledge",
+          "id": "upper_lower_4_days",
+          "score": 0.02885
+        },
+        {
+          "kind": "knowledge",
+          "id": "beginner_first_month",
+          "score": 0.02878
+        },
+        {
+          "kind": "knowledge",
+          "id": "meal_prep_tips",
+          "score": 0.02862
+        },
+        {
+          "kind": "knowledge",
+          "id": "missed_workouts_and_illness",
+          "score": 0.02858
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "deload",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "plateau",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "stress_and_recovery",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "knowledge": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9514426589871553
+        }
+      }
+    },
+    {
+      "id": "q054",
+      "query": "вес не растёт несколько недель, что делать",
+      "category": "goal",
+      "metrics": {
+        "recall@5": 0.75,
+        "recall@10": 0.75,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8228827683267327
+      },
+      "latency_ms": 9.96,
+      "retrieved": [
+        {
+          "kind": "knowledge",
+          "id": "plateau",
+          "score": 0.03175
+        },
+        {
+          "kind": "knowledge",
+          "id": "bulking_guide",
+          "score": 0.03151
+        },
+        {
+          "kind": "knowledge",
+          "id": "progressive_overload",
+          "score": 0.03058
+        },
+        {
+          "kind": "knowledge",
+          "id": "deload",
+          "score": 0.03058
+        },
+        {
+          "kind": "knowledge",
+          "id": "full_body_2_3_days",
+          "score": 0.03048
+        },
+        {
+          "kind": "knowledge",
+          "id": "stress_and_recovery",
+          "score": 0.02973
+        },
+        {
+          "kind": "knowledge",
+          "id": "maintenance_guide",
+          "score": 0.02944
+        },
+        {
+          "kind": "knowledge",
+          "id": "missed_workouts_and_illness",
+          "score": 0.0289
+        },
+        {
+          "kind": "knowledge",
+          "id": "bmr_tdee_formulas",
+          "score": 0.02862
+        },
+        {
+          "kind": "knowledge",
+          "id": "rir_rpe",
+          "score": 0.02748
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "plateau",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "deload",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "sleep",
+          "grade": 1
+        },
+        {
+          "kind": "knowledge",
+          "id": "progressive_overload",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "knowledge": {
+          "recall@5": 0.75,
+          "recall@10": 0.75,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8228827683267327
+        }
+      }
+    },
+    {
+      "id": "q055",
+      "query": "как похудеть и не потерять мышцы",
+      "category": "goal",
+      "metrics": {
+        "recall@5": 0.0,
+        "recall@10": 0.5,
+        "mrr@10": 0.14285714285714285,
+        "ndcg@10": 0.21975366620369594
+      },
+      "latency_ms": 10.74,
+      "retrieved": [
+        {
+          "kind": "exercise",
+          "id": "plank",
+          "score": 0.03358
+        },
+        {
+          "kind": "knowledge",
+          "id": "stress_and_recovery",
+          "score": 0.032
+        },
+        {
+          "kind": "knowledge",
+          "id": "bulking_guide",
+          "score": 0.03151
+        },
+        {
+          "kind": "knowledge",
+          "id": "progressive_overload",
+          "score": 0.03055
+        },
+        {
+          "kind": "knowledge",
+          "id": "stretching_mobility",
+          "score": 0.02963
+        },
+        {
+          "kind": "knowledge",
+          "id": "hydration",
+          "score": 0.02886
+        },
+        {
+          "kind": "knowledge",
+          "id": "cardio_and_steps",
+          "score": 0.02831
+        },
+        {
+          "kind": "knowledge",
+          "id": "cutting_guide",
+          "score": 0.02776
+        },
+        {
+          "kind": "knowledge",
+          "id": "breathing_and_bracing",
+          "score": 0.02735
+        },
+        {
+          "kind": "knowledge",
+          "id": "ppl_5_6_days",
+          "score": 0.0267
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "cutting_guide",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "energy_balance",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "protein_fats_carbs",
+          "grade": 1
+        },
+        {
+          "kind": "knowledge",
+          "id": "cardio_and_steps",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "knowledge": {
+          "recall@5": 0.0,
+          "recall@10": 0.5,
+          "mrr@10": 0.16666666666666666,
+          "ndcg@10": 0.23288660555585358
+        }
+      }
+    },
+    {
+      "id": "q056",
+      "query": "как набрать мышечную массу без лишнего жира",
+      "category": "goal",
+      "metrics": {
+        "recall@5": 0.3333333333333333,
+        "recall@10": 0.6666666666666666,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.7171046914674696
+      },
+      "latency_ms": 17.28,
+      "retrieved": [
+        {
+          "kind": "knowledge",
+          "id": "bulking_guide",
+          "score": 0.03279
+        },
+        {
+          "kind": "exercise",
+          "id": "push_up",
+          "score": 0.03278
+        },
+        {
+          "kind": "knowledge",
+          "id": "cutting_guide",
+          "score": 0.03226
+        },
+        {
+          "kind": "knowledge",
+          "id": "protein_fats_carbs",
+          "score": 0.03016
+        },
+        {
+          "kind": "knowledge",
+          "id": "maintenance_guide",
+          "score": 0.03009
+        },
+        {
+          "kind": "knowledge",
+          "id": "hydration",
+          "score": 0.02996
+        },
+        {
+          "kind": "knowledge",
+          "id": "plateau",
+          "score": 0.02878
+        },
+        {
+          "kind": "knowledge",
+          "id": "full_body_2_3_days",
+          "score": 0.02821
+        },
+        {
+          "kind": "knowledge",
+          "id": "cardio_and_steps",
+          "score": 0.02808
+        },
+        {
+          "kind": "knowledge",
+          "id": "energy_balance",
+          "score": 0.02692
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "bulking_guide",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "energy_balance",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "progressive_overload",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "knowledge": {
+          "recall@5": 0.3333333333333333,
+          "recall@10": 0.6666666666666666,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.7237608959477324
+        }
+      }
+    },
+    {
+      "id": "q057",
+      "query": "как поддерживать вес и улучшать состав тела",
+      "category": "goal",
+      "metrics": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9726097514324383
+      },
+      "latency_ms": 10.28,
+      "retrieved": [
+        {
+          "kind": "knowledge",
+          "id": "maintenance_guide",
+          "score": 0.03252
+        },
+        {
+          "kind": "knowledge",
+          "id": "energy_balance",
+          "score": 0.03227
+        },
+        {
+          "kind": "knowledge",
+          "id": "cutting_guide",
+          "score": 0.03175
+        },
+        {
+          "kind": "knowledge",
+          "id": "bulking_guide",
+          "score": 0.03012
+        },
+        {
+          "kind": "knowledge",
+          "id": "protein_fats_carbs",
+          "score": 0.02964
+        },
+        {
+          "kind": "knowledge",
+          "id": "cardio_and_steps",
+          "score": 0.02872
+        },
+        {
+          "kind": "knowledge",
+          "id": "meal_timing",
+          "score": 0.02857
+        },
+        {
+          "kind": "knowledge",
+          "id": "special_diets",
+          "score": 0.02791
+        },
+        {
+          "kind": "knowledge",
+          "id": "full_body_2_3_days",
+          "score": 0.02735
+        },
+        {
+          "kind": "knowledge",
+          "id": "lower_back_safety",
+          "score": 0.02721
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "maintenance_guide",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "energy_balance",
+          "grade": 1
+        },
+        {
+          "kind": "knowledge",
+          "id": "protein_fats_carbs",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "knowledge": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9726097514324383
+        }
+      }
+    },
+    {
+      "id": "q058",
+      "query": "сколько белка на кг веса при похудении",
+      "category": "nutrition",
+      "metrics": {
+        "recall@5": 0.6666666666666666,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8576940028509106
+      },
+      "latency_ms": 10.04,
+      "retrieved": [
+        {
+          "kind": "knowledge",
+          "id": "protein_fats_carbs",
+          "score": 0.03279
+        },
+        {
+          "kind": "knowledge",
+          "id": "meal_timing",
+          "score": 0.03226
+        },
+        {
+          "kind": "knowledge",
+          "id": "maintenance_guide",
+          "score": 0.03102
+        },
+        {
+          "kind": "knowledge",
+          "id": "cutting_guide",
+          "score": 0.03102
+        },
+        {
+          "kind": "knowledge",
+          "id": "bmr_tdee_formulas",
+          "score": 0.03101
+        },
+        {
+          "kind": "knowledge",
+          "id": "hydration",
+          "score": 0.02991
+        },
+        {
+          "kind": "knowledge",
+          "id": "bulking_guide",
+          "score": 0.02963
+        },
+        {
+          "kind": "knowledge",
+          "id": "energy_balance",
+          "score": 0.02838
+        },
+        {
+          "kind": "knowledge",
+          "id": "beginner_first_month",
+          "score": 0.02821
+        },
+        {
+          "kind": "knowledge",
+          "id": "plateau",
+          "score": 0.02808
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "protein_fats_carbs",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "cutting_guide",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "bulking_guide",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "knowledge": {
+          "recall@5": 0.6666666666666666,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8576940028509106
+        }
+      }
+    },
+    {
+      "id": "q059",
+      "query": "сколько калорий мне нужно в день: BMR и TDEE",
+      "category": "nutrition",
+      "metrics": {
+        "recall@5": 0.6666666666666666,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8261910772252947
+      },
+      "latency_ms": 11.52,
+      "retrieved": [
+        {
+          "kind": "knowledge",
+          "id": "bmr_tdee_formulas",
+          "score": 0.03279
+        },
+        {
+          "kind": "knowledge",
+          "id": "protein_fats_carbs",
+          "score": 0.0315
+        },
+        {
+          "kind": "knowledge",
+          "id": "meal_timing",
+          "score": 0.03128
+        },
+        {
+          "kind": "knowledge",
+          "id": "cutting_guide",
+          "score": 0.03105
+        },
+        {
+          "kind": "knowledge",
+          "id": "maintenance_guide",
+          "score": 0.03101
+        },
+        {
+          "kind": "knowledge",
+          "id": "energy_balance",
+          "score": 0.03054
+        },
+        {
+          "kind": "knowledge",
+          "id": "cardio_and_steps",
+          "score": 0.02996
+        },
+        {
+          "kind": "knowledge",
+          "id": "plateau",
+          "score": 0.02899
+        },
+        {
+          "kind": "knowledge",
+          "id": "beginner_first_month",
+          "score": 0.02858
+        },
+        {
+          "kind": "knowledge",
+          "id": "full_body_2_3_days",
+          "score": 0.02822
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "bmr_tdee_formulas",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "energy_balance",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "maintenance_guide",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "knowledge": {
+          "recall@5": 0.6666666666666666,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8261910772252947
+        }
+      }
+    },
+    {
+      "id": "q060",
+      "query": "сколько раз в день есть и как распределить белок по приёмам",
+      "category": "nutrition",
+      "metrics": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0
+      },
+      "latency_ms": 11.85,
+      "retrieved": [
+        {
+          "kind": "knowledge",
+          "id": "meal_timing",
+          "score": 0.03279
+        },
+        {
+          "kind": "knowledge",
+          "id": "protein_fats_carbs",
+          "score": 0.03175
+        },
+        {
+          "kind": "knowledge",
+          "id": "maintenance_guide",
+          "score": 0.03126
+        },
+        {
+          "kind": "knowledge",
+          "id": "cutting_guide",
+          "score": 0.03105
+        },
+        {
+          "kind": "knowledge",
+          "id": "meal_prep_tips",
+          "score": 0.03058
+        },
+        {
+          "kind": "knowledge",
+          "id": "bulking_guide",
+          "score": 0.03055
+        },
+        {
+          "kind": "knowledge",
+          "id": "beginner_first_month",
+          "score": 0.02964
+        },
+        {
+          "kind": "knowledge",
+          "id": "cardio_and_steps",
+          "score": 0.02837
+        },
+        {
+          "kind": "knowledge",
+          "id": "progressive_overload",
+          "score": 0.02762
+        },
+        {
+          "kind": "knowledge",
+          "id": "energy_balance",
+          "score": 0.0276
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "meal_timing",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "protein_fats_carbs",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "knowledge": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        }
+      }
+    },
+    {
+      "id": "q061",
+      "query": "сколько воды пить во время тренировки",
+      "category": "nutrition",
+      "metrics": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0
+      },
+      "latency_ms": 9.41,
+      "retrieved": [
+        {
+          "kind": "knowledge",
+          "id": "hydration",
+          "score": 0.03279
+        },
+        {
+          "kind": "knowledge",
+          "id": "meal_timing",
+          "score": 0.03226
+        },
+        {
+          "kind": "knowledge",
+          "id": "beginner_first_month",
+          "score": 0.03175
+        },
+        {
+          "kind": "knowledge",
+          "id": "cardio_and_steps",
+          "score": 0.03101
+        },
+        {
+          "kind": "knowledge",
+          "id": "breathing_and_bracing",
+          "score": 0.0292
+        },
+        {
+          "kind": "knowledge",
+          "id": "protein_fats_carbs",
+          "score": 0.02878
+        },
+        {
+          "kind": "knowledge",
+          "id": "home_workout_no_equipment",
+          "score": 0.02826
+        },
+        {
+          "kind": "knowledge",
+          "id": "soreness",
+          "score": 0.02775
+        },
+        {
+          "kind": "knowledge",
+          "id": "pain_red_flags",
+          "score": 0.02665
+        },
+        {
+          "kind": "knowledge",
+          "id": "cutting_guide",
+          "score": 0.02612
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "hydration",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "meal_timing",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "knowledge": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        }
+      }
+    },
+    {
+      "id": "q062",
+      "query": "как питаться вегетарианцу с непереносимостью лактозы",
+      "category": "nutrition",
+      "metrics": {
+        "recall@5": 0.5,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9091417955461737
+      },
+      "latency_ms": 11.92,
+      "retrieved": [
+        {
+          "kind": "knowledge",
+          "id": "special_diets",
+          "score": 0.03279
+        },
+        {
+          "kind": "knowledge",
+          "id": "beginner_first_month",
+          "score": 0.03101
+        },
+        {
+          "kind": "knowledge",
+          "id": "bulking_guide",
+          "score": 0.02963
+        },
+        {
+          "kind": "knowledge",
+          "id": "maintenance_guide",
+          "score": 0.02921
+        },
+        {
+          "kind": "knowledge",
+          "id": "meal_timing",
+          "score": 0.02861
+        },
+        {
+          "kind": "knowledge",
+          "id": "meal_prep_tips",
+          "score": 0.02847
+        },
+        {
+          "kind": "knowledge",
+          "id": "cutting_guide",
+          "score": 0.02765
+        },
+        {
+          "kind": "knowledge",
+          "id": "double_progression",
+          "score": 0.02686
+        },
+        {
+          "kind": "knowledge",
+          "id": "protein_fats_carbs",
+          "score": 0.02607
+        },
+        {
+          "kind": "knowledge",
+          "id": "hydration",
+          "score": 0.02605
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "special_diets",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "protein_fats_carbs",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "knowledge": {
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9091417955461737
+        }
+      }
+    },
+    {
+      "id": "q063",
+      "query": "как готовить еду заранее на несколько дней",
+      "category": "nutrition",
+      "metrics": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0
+      },
+      "latency_ms": 11.62,
+      "retrieved": [
+        {
+          "kind": "knowledge",
+          "id": "meal_prep_tips",
+          "score": 0.03279
+        },
+        {
+          "kind": "knowledge",
+          "id": "meal_timing",
+          "score": 0.03041
+        },
+        {
+          "kind": "knowledge",
+          "id": "beginner_first_month",
+          "score": 0.03009
+        },
+        {
+          "kind": "knowledge",
+          "id": "deload",
+          "score": 0.02879
+        },
+        {
+          "kind": "knowledge",
+          "id": "full_body_2_3_days",
+          "score": 0.02858
+        },
+        {
+          "kind": "knowledge",
+          "id": "missed_workouts_and_illness",
+          "score": 0.02819
+        },
+        {
+          "kind": "knowledge",
+          "id": "ppl_5_6_days",
+          "score": 0.02814
+        },
+        {
+          "kind": "knowledge",
+          "id": "shoulder_safety",
+          "score": 0.02764
+        },
+        {
+          "kind": "knowledge",
+          "id": "plateau",
+          "score": 0.02667
+        },
+        {
+          "kind": "knowledge",
+          "id": "double_progression",
+          "score": 0.02649
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "meal_prep_tips",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "meal_timing",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "knowledge": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        }
+      }
+    },
+    {
+      "id": "q064",
+      "query": "как наладить сон и справиться со стрессом",
+      "category": "nutrition",
+      "metrics": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9197207891481876
+      },
+      "latency_ms": 11.59,
+      "retrieved": [
+        {
+          "kind": "knowledge",
+          "id": "stress_and_recovery",
+          "score": 0.03279
+        },
+        {
+          "kind": "knowledge",
+          "id": "plateau",
+          "score": 0.03175
+        },
+        {
+          "kind": "knowledge",
+          "id": "sleep",
+          "score": 0.03151
+        },
+        {
+          "kind": "knowledge",
+          "id": "lower_back_safety",
+          "score": 0.03031
+        },
+        {
+          "kind": "knowledge",
+          "id": "progressive_overload",
+          "score": 0.02991
+        },
+        {
+          "kind": "knowledge",
+          "id": "maintenance_guide",
+          "score": 0.02983
+        },
+        {
+          "kind": "knowledge",
+          "id": "beginner_first_month",
+          "score": 0.02769
+        },
+        {
+          "kind": "knowledge",
+          "id": "soreness",
+          "score": 0.0274
+        },
+        {
+          "kind": "knowledge",
+          "id": "double_progression",
+          "score": 0.02722
+        },
+        {
+          "kind": "knowledge",
+          "id": "breathing_and_bracing",
+          "score": 0.02697
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "sleep",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "stress_and_recovery",
+          "grade": 2
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "knowledge": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9197207891481876
+        }
+      }
+    },
+    {
+      "id": "q065",
+      "query": "что делать при крепатуре после тренировки",
+      "category": "nutrition",
+      "metrics": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8262346571285599
+      },
+      "latency_ms": 13.57,
+      "retrieved": [
+        {
+          "kind": "knowledge",
+          "id": "soreness",
+          "score": 0.03279
+        },
+        {
+          "kind": "knowledge",
+          "id": "beginner_first_month",
+          "score": 0.032
+        },
+        {
+          "kind": "knowledge",
+          "id": "pain_red_flags",
+          "score": 0.032
+        },
+        {
+          "kind": "knowledge",
+          "id": "missed_workouts_and_illness",
+          "score": 0.03077
+        },
+        {
+          "kind": "knowledge",
+          "id": "breathing_and_bracing",
+          "score": 0.03008
+        },
+        {
+          "kind": "knowledge",
+          "id": "shoulder_safety",
+          "score": 0.02991
+        },
+        {
+          "kind": "knowledge",
+          "id": "plateau",
+          "score": 0.02899
+        },
+        {
+          "kind": "knowledge",
+          "id": "lower_back_safety",
+          "score": 0.02859
+        },
+        {
+          "kind": "knowledge",
+          "id": "stretching_mobility",
+          "score": 0.02817
+        },
+        {
+          "kind": "knowledge",
+          "id": "stress_and_recovery",
+          "score": 0.02791
+        }
+      ],
+      "relevant": [
+        {
+          "kind": "knowledge",
+          "id": "soreness",
+          "grade": 2
+        },
+        {
+          "kind": "knowledge",
+          "id": "sleep",
+          "grade": 1
+        }
+      ],
+      "detected_filters": {},
+      "expansions": [],
+      "kind": "all",
+      "kind_metrics": {
+        "knowledge": {
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8262346571285599
+        }
+      }
+    }
+  ]
+}

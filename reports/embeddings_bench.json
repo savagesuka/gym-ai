@@ -1,0 +1,36 @@
+{
+  "docs": 55,
+  "queries": 12,
+  "results": [
+    {
+      "model": "intfloat/multilingual-e5-small",
+      "dim": 384,
+      "n_docs": 55,
+      "n_queries": 12,
+      "recall@3": 0.6681,
+      "encode_100_texts_sec": 2.435,
+      "index_build_sec": 8.015,
+      "model_size_mb": 583.7
+    },
+    {
+      "model": "intfloat/multilingual-e5-base",
+      "dim": 768,
+      "n_docs": 55,
+      "n_queries": 12,
+      "recall@3": 0.6097,
+      "encode_100_texts_sec": 6.595,
+      "index_build_sec": 136.527,
+      "model_size_mb": 1082.0
+    },
+    {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "dim": 384,
+      "n_docs": 55,
+      "n_queries": 12,
+      "recall@3": 0.6069,
+      "encode_100_texts_sec": 0.869,
+      "index_build_sec": 66.374,
+      "model_size_mb": 457.5
+    }
+  ]
+}
