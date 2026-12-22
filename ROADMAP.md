@@ -914,3 +914,136 @@ Closes #
 - UI: U-10 (P2) можно снять первым; U-5/U-6/U-7 — P1, но нужны для полного демо.
 - DATA: после G1 свободное время — помощь с golden set/фикстурами под новые сценарии, которые просят AGENT и UI.
 
+---
+
+## 16. Follow-up: что доделать/переделать DATA и RAG (статус на 2026-12-22)
+
+**Статус к этой дате:**
+- DATA: PR #2 (`data-v1.0`, D-1…D-8, K-3) в `main`; `validate_data.py` проходит, тесты 11/11.
+- RAG: PR #4 (`feat/r-rag-retrieval`, R-0…R-8, K-1) открыт, CI зелёный; тег `retrieval-v1.0`
+  не выставлен — Recall@5 0.668 при пороге 0.80 из-за неполной разметки golden set.
+- AGENT: K-2 и A-0…A-9 сделаны (этот PR): контракты, LLM-клиент/MockLLM, калькуляторы,
+  `agent_rules.md`, планировщик, адаптация, особые случаи, питание, оркестратор,
+  `scripts/eval_agent.py`, `reports/agent_eval.md` (все пороги выполнены на mock-прогоне).
+  A-10 (поддержка) и реальная интеграция A-6 — после мержа PR RAG и интеграции UI.
+- UI: ещё не начинал; для старта экранов на моках нужен только этот PR (K-2).
+
+### DATA-9 · Переразметка golden set D-6 и протокол метрик (follow-up)
+`role:data` · `stage:1` · `P0` · ~1–2 ч · зависит: PR #2 · блокирует: RAG-11, G2
+- **Как делать:**
+  1. Для 15 запросов `exercise_by_muscle` разметить **все** упражнения каталога с целевой мышцей:
+     `primary_muscles` → `grade 2`, `secondary_muscles` → `grade 1` (скриптом из `data/exercises.json`,
+     затем выборочная ручная проверка). Сейчас 35/35 результатов в топ-5 — валидные упражнения,
+     но не размеченные (см. `reports/retrieval_eval.md`).
+  2. Смешанные `safety`-запросы (q036/q039/q044/q045): размечать отдельно упражнения и KB либо
+     зафиксировать в протоколе раздельную оценку по `kind` (топ-5 на каждый kind).
+  3. Обновить `reports/retrieval_eval_protocol.md`: полная разметка multi-relevant запросов;
+     убрать потолок Recall@5 для запросов с >5 релевантными — ввести справочную `Hit@5` как
+     основную recall-метрику (≥0.95) и/или считать Recall@5 от `min(5, |relevant|)`;
+     MRR@10 и nDCG@10 оставить.
+  4. Прогнать `validate_data.py` (id/grade/дубли/≥1 relevant) и передать RAG на переоценку.
+- **Выход:** обновлённые `data/eval/retrieval_queries.json` и `reports/retrieval_eval_protocol.md`.
+- **Готово, когда:** разметка полная по `exercise_by_muscle`, протокол однозначно определяет
+  метрики, RAG подтвердил и перезапустил оценку (RAG-11).
+
+### DATA-10 · Каталог: `home_basic` у упражнения и шаблонные ошибки
+`role:data` · `stage:1` · `P1` · ~1–2 ч · зависит: PR #2 · блокирует: — (желательно до демо)
+- **Как делать:**
+  1. `exercise_ball_crunch` имеет `equipment: ["home_basic"]` (`data/exercises.json:7230`).
+     `home_basic` — пресет, а не инвентарь: у зала (9 единиц без `home_basic`) упражнение не
+     проходит `include_equipment`. Добавить `exercise_ball` в `data/taxonomy.json` (и при
+     необходимости в пресет дома) либо убрать упражнение из каталога; в `validate_data.py`
+     запретить `home_basic` в `exercises[].equipment`.
+  2. Шаблонные «частые ошибки»: 20 упражнений делят один набор, из-за чего `push_up`,
+     `chest_dips`, `bench_dips` получили «Не отрывайте таз от скамьи» и «без резкого падения
+     на грудь». Исправить ошибки для упражнений без скамьи/с собственным весом (как минимум
+     для push-up и dips), лучше — генерировать по техникам/паттерну, а не один список на группу.
+  3. Пересобрать `python scripts/build_exercises.py --offline`, обновить статистику в
+     `docs/DATA_CARD.md`, прогнать `validate_data.py`.
+- **Выход:** исправленные `data/exercises.json`, `data/taxonomy.json`/`selected_exercises.json`,
+  `validate_data.py`, обновлённый `DATA_CARD.md`.
+- **Готово, когда:** валидатор запрещает `home_basic` в оборудовании упражнений; ошибки
+  push-up/dips корректны; `build_exercises.py --offline` воспроизводим.
+
+### DATA-11 · Вычитка техники топ-20–30 упражнений (качество контента)
+`role:data` · `stage:1` · `P1` · ~2–4 ч · зависит: DATA-10 · блокирует: — (не блокирует G2)
+- **Как делать:**
+  1. Техника — сырой машинный перевод: медиана ~645 символов, максимум 1799 (`zercher_squat`),
+     отдельные «шаги» до 782 символов; артефакты: «опускание гири» в жиме штанги, «опустите
+     штангу» в тяге блока, «36 дюймов» в отжиманиях. Сжать до 4–7 коротких шагов (≤200 символов)
+     в повелительном наклонении для топ-20–30 упражнений из планов/seed/демо (присед, жим лёжа,
+     становая, румынская, подтягивания, тяга блока, отжимания, жим стоя, выпады, планка и т.п.).
+  2. Проверить `mistakes` и `contraindications` у этих же упражнений.
+  3. Пересобрать каталог (`build_exercises.py --offline`/кэш переводов), `validate_data.py`,
+     дописать ограничение в `docs/DATA_CARD.md` (если часть техники осталась машинной).
+- **Выход:** обновлённые карточки топ-20–30 упражнений, `DATA_CARD.md`.
+- **Готово, когда:** шаги короткие и императивные, артефактов перевода нет; остальные карточки
+  честно помечены как машинный черновик.
+
+### DATA-12 · Гигиена данных, документация и тег `data-v1.0`
+`role:data` · `stage:1` · `P2` · ~30 мин · зависит: PR #2 · блокирует: формальный G1-тег
+- **Как делать:**
+  1. `docs/DATA_CARD.md:50`: «153 уникальных упражнения в планах» — неверно: `validate_data.py:1225`
+     складывает размер множеств по каждому плану (153), всего вхождений 156, глобально уникальных 55.
+     Поправить формулировку/подсчёт и подпись в `scripts/validate_data.py`.
+  2. `data/raw/` в `.gitignore`, но `data/raw/exercises_raw.json` (~1 МБ) добавлен через
+     `git add -f`. Узаконить: исключение `!data/raw/exercises_raw.json` в `.gitignore` (или
+     убрать `data/raw/` из игнора и описать в DATA_CARD).
+  3. Согласовать `data/kb/safety/knee_safety.md` (советует жим ногами/гакк как щадящие) с тегами
+     `knee_load` у этих упражнений — добавить оговорку «если не вызывает боли».
+  4. Создать git-тег `data-v1.0` на текущем `main` (его ещё нет); убедиться, что CI job
+     `data-validate` из PR RAG зелёный на `main`.
+- **Выход:** исправленные docs/ignore/validator, тег `data-v1.0`.
+- **Готово, когда:** тег стоит, CI зелёный, несоответствий в DATA_CARD нет.
+
+### RAG-10 · Ревью и мерж PR #4, совместимость с контрактами K-2
+`role:rag` · `stage:2` · `P0` · ~1 ч · зависит: PR #4 (ветка `feat/r-rag-retrieval`) · блокирует: G2, RAG-11, RAG-12, UI-8
+- **Как делать:**
+  1. Провести ревью PR #4 (RAG↔AGENT: точки стыковки — `RetrievedDoc`, `SearchFilters`,
+     `RetrievalService`), влить в `main`.
+  2. Убедиться, что `src/gym_ai/services.py` (AGENT) работает с реальным фасадом:
+     `GymServices(use_mocks=False, retrieval=RetrievalService(index_dir=...))`:
+     `find_exercises(query, filters, k)`, `find_knowledge`, `substitute_exercise(exercise_id, reason, constraints, k)`
+     принимают `schemas.SearchFilters` (Pydantic) и `dict`; поля `RetrievedDoc` совпадают.
+     Если RAG-модели конфликтуют с `schemas.py` — оставить один набор (общий `schemas.py`),
+     RAG-импорты перевести на него без ломающих изменений.
+  3. Совместить тестовую инфраструктуру: RAG добавляет `pytest.ini` и `tests/conftest.py`,
+     AGENT — `pyproject.toml` (`pythonpath`) и `tests/agent_support.py`. После мержа прогнать
+     `pytest -q -m "not slow"` (должны пройти оба набора), `ruff check src scripts tests`.
+  4. Собрать индекс (`python scripts/build_index.py --exercises data/exercises.json --kb data/kb --out artifacts/index --force`)
+     и прогнать smoke: `GymServices(use_mocks=False)` → `generate_plan_options("p01")`,
+     `submit_workout(log)`, `ask_agent("p01", "замени присед из-за колена")`.
+- **Выход:** PR #4 в `main`, зелёный объединённый CI, smoke реального retrieval с AGENT.
+- **Готово, когда:** оба набора тестов и линтер зелёные; `RetrievalService` совместим с K-2;
+  `USE_MOCKS=0` работает на собранном индексе.
+
+### RAG-11 · Переоценка retrieval после DATA-9 и тег `retrieval-v1.0`
+`role:rag` · `stage:2` · `P0` · ~1 ч · зависит: RAG-10, DATA-9 · блокирует: G2, UI-8 (финальное демо)
+- **Как делать:**
+  1. После обновления golden set (DATA-9) перезапустить `scripts/eval_retrieval.py` на полном
+     индексе `data-v1.0` по обновлённому протоколу (Recall@5/10, Hit@5, MRR@10, nDCG@10, latency).
+  2. Обновить `reports/retrieval_eval.md` и `reports/rag_handoff.md` (таблица конфигов, метрики,
+     вывод, что разметка исправлена); сравнить с прошлым прогоном (MRR 0.940, nDCG 0.771).
+  3. Если пороги достигнуты — поставить тег `retrieval-v1.0`, закрыть G2; если нет — error
+     analysis и issues DATA/RAG по конкретным запросам (не подгонять разметку под выдачу).
+- **Выход:** обновлённые отчёты, тег `retrieval-v1.0`, закрытый G2.
+- **Готово, когда:** метрики ≥ порогов на обновлённом golden set, отчёт воспроизводим, тег стоит.
+
+### RAG-12 · R-9: поддержка после интеграции AGENT/UI
+`role:rag` · `stage:2` · `P1` · ~4 ч · зависит: RAG-10, A-6 · блокирует: A-10, UI-8, G4
+- **Как делать:**
+  1. Добавить `@pytest.mark.slow` интеграционный тест: реальный `RetrievalService` +
+     `GymServices(use_mocks=False)` + `MockLLM` → 3 плана на 2–3 профилях фикстур
+     (`A-6`: валидность, отсутствие запрещённых упражнений, citations из KB).
+  2. Прогнать реальные запросы планировщика по слотам (`squat`, `hinge`, `horizontal_push`,
+     `vertical_pull`, `shoulders_rear`, `core` и т.д.) и `substitute_exercise` при
+     `knee_pain`/`lower_back_pain`/`equipment`: убедиться, что фильтры R-4/R-6 работают с
+     `schemas.SearchFilters` и `home_context`, а замены не возвращают `knee_load`/`lower_back_load`.
+  3. Производительность и холодный старт для демо: загрузка e5-small + индекса, `st.cache_resource`
+     на стороне UI (U-8), инструкция сборки индекса в README, поведение при отсутствии индекса.
+  4. Закрыть `handoff`-issues от AGENT/UI по поиску (R-9), обновить `reports/retrieval_eval.md`
+     после правок (не хуже `retrieval-v1.0`).
+- **Выход:** интеграционный тест, исправления поиска, README/инструкции.
+- **Готово, когда:** A-6 принят на реальном retrieval, все `handoff`-issues по retrieval закрыты,
+  холодный старт задокументирован, eval не деградировал.
+

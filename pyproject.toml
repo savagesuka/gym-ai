@@ -1,0 +1,13 @@
+[project]
+name = "gym-ai"
+version = "0.1.0"
+description = "Neural IR + RAG-агент для персональных тренировок и питания (Streamlit)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests"]
+testpaths = ["tests"]
+markers = [
+    "slow: тяжёлые тесты с реальными моделями/индексом",
+    "real_retrieval: интеграция с RetrievalService RAG (после мержа PR RAG)",
+]
