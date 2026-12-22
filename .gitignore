@@ -18,8 +18,7 @@ venv/
 data/raw/
 data/app.db
 *.sqlite3
-artifacts/cache/
-artifacts/index/
+artifacts/
 
 # IDE / OS
 .vscode/
