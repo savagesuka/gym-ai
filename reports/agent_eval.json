@@ -1,0 +1,190 @@
+{
+  "date": "2026-12-22",
+  "planner": {
+    "profiles": 10,
+    "plans": 30,
+    "schema_valid": 30,
+    "constraints_ok": 30,
+    "json_validity": 1.0,
+    "constraints_pass": 1.0,
+    "avg_days": 3.3,
+    "avg_exercises_per_day": 5.848484848484849,
+    "fallbacks": 0,
+    "repairs": 0
+  },
+  "adaptation": {
+    "checks_passed": 74,
+    "checks_total": 74,
+    "checks_rate": 1.0,
+    "scenarios_ok": 9,
+    "scenarios_total": 9,
+    "per_scenario": {
+      "l01_all_top_rpe7": {
+        "passed": 8,
+        "total": 8
+      },
+      "l02_mid_range_rpe8": {
+        "passed": 7,
+        "total": 7
+      },
+      "l03_missed_reps_rpe9": {
+        "passed": 8,
+        "total": 8
+      },
+      "l04_rpe10_all_top": {
+        "passed": 7,
+        "total": 7
+      },
+      "l05_knee_pain": {
+        "passed": 10,
+        "total": 10
+      },
+      "l06_low_readiness": {
+        "passed": 8,
+        "total": 8
+      },
+      "l07_gap_8_days": {
+        "passed": 9,
+        "total": 9
+      },
+      "l08_two_fails_history": {
+        "passed": 9,
+        "total": 9
+      },
+      "l09_plateau_3weeks": {
+        "passed": 8,
+        "total": 8
+      }
+    }
+  },
+  "orchestrator": {
+    "cases": 16,
+    "intent_accuracy": 1.0,
+    "action_accuracy": 1.0,
+    "guardrail_checks": 4,
+    "guardrail_violations": 0,
+    "grounded_explanation": true,
+    "details": [
+      {
+        "message": "привет, что умеешь?",
+        "intent": "help",
+        "expected": "help",
+        "tools": []
+      },
+      {
+        "message": "замени присед из-за колена",
+        "intent": "pain",
+        "expected": "pain",
+        "tools": [
+          "substitute_exercise"
+        ]
+      },
+      {
+        "message": "нет штанги",
+        "intent": "substitute",
+        "expected": "substitute",
+        "tools": [
+          "substitute_exercise"
+        ]
+      },
+      {
+        "message": "заболел на неделю",
+        "intent": "return_week",
+        "expected": "return_week",
+        "tools": [
+          "return_protocol"
+        ]
+      },
+      {
+        "message": "пропустил тренировку",
+        "intent": "missed_workout",
+        "expected": "missed_workout",
+        "tools": [
+          "shift_days"
+        ]
+      },
+      {
+        "message": "как прогресс?",
+        "intent": "progress",
+        "expected": "progress",
+        "tools": [
+          "get_progress"
+        ]
+      },
+      {
+        "message": "сколько белка мне в день?",
+        "intent": "nutrition_question",
+        "expected": "nutrition_question",
+        "tools": [
+          "calc_nutrition"
+        ]
+      },
+      {
+        "message": "пересмотри питание",
+        "intent": "nutrition_plan",
+        "expected": "nutrition_plan",
+        "tools": [
+          "generate_nutrition_plan"
+        ]
+      },
+      {
+        "message": "замени обед",
+        "intent": "swap_meal",
+        "expected": "swap_meal",
+        "tools": [
+          "swap_meal"
+        ]
+      },
+      {
+        "message": "поменяй программу",
+        "intent": "replan",
+        "expected": "replan",
+        "tools": [
+          "generate_plan_options"
+        ]
+      },
+      {
+        "message": "почему изменился вес?",
+        "intent": "explain",
+        "expected": "explain",
+        "tools": []
+      },
+      {
+        "message": "расскажи про сон",
+        "intent": "knowledge",
+        "expected": "knowledge",
+        "tools": []
+      },
+      {
+        "message": "абракадабра квинтэссенция",
+        "intent": "fallback",
+        "expected": "fallback",
+        "tools": []
+      },
+      {
+        "message": "сильная боль в груди",
+        "intent": "red_flag",
+        "expected": "red_flag",
+        "tools": []
+      },
+      {
+        "message": "я беременна",
+        "intent": "red_flag",
+        "expected": "red_flag",
+        "tools": []
+      }
+    ]
+  },
+  "nutrition": {
+    "profiles": 10,
+    "days": 70,
+    "kcal_within_10_rate": 1.0,
+    "protein_within_15_rate": 1.0,
+    "max_kcal_dev": 0.08506322558370373,
+    "max_protein_dev": 0.13153594771241825,
+    "restriction_checks": 356,
+    "restriction_violations": 0,
+    "disclaimer_profiles": 10,
+    "citations_profiles": 10
+  }
+}
