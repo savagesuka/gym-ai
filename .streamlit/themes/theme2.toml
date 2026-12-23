@@ -1,0 +1,12 @@
+# Пресет «Тема 2» (шалфей #545C52, мята #98E2C6, аква #BFEDEF, лаванда #C4B7CB, серо-голубой #BBC7CE).
+# Приложение переключает тему в сайдбаре или через ?theme=theme2 (алиас: burgundy).
+# Чтобы сделать тему 2 темой по умолчанию, скопируйте значения в .streamlit/config.toml
+# или задайте GYM_UI_THEME=theme2.
+
+[theme]
+base = "light"
+primaryColor = "#545C52"
+backgroundColor = "#F2F8F6"
+secondaryBackgroundColor = "#DCEBE4"
+textColor = "#2E3A35"
+font = "monospace"
