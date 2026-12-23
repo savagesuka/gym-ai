@@ -1,0 +1,298 @@
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from gym_ai.storage import SqliteStore  # noqa: E402
+from scripts.seed_demo import seed_demo  # noqa: E402
+
+APP_PATH = ROOT / "src" / "gym_ai" / "ui" / "app.py"
+SCREENS = {
+    "onboarding": "screens/onboarding.py",
+    "program": "screens/program.py",
+    "workout": "screens/workout.py",
+    "nutrition": "screens/nutrition.py",
+    "progress": "screens/progress.py",
+    "chat": "screens/chat.py",
+}
+
+
+@pytest.fixture()
+def app_env(tmp_path, monkeypatch):
+    db = tmp_path / "app.db"
+    monkeypatch.setenv("GYM_DB_PATH", str(db))
+    monkeypatch.setenv("USE_MOCKS", "1")
+    monkeypatch.setenv("GYM_UI_THEME", "theme1")
+    monkeypatch.delenv("INDEX_DIR", raising=False)
+    return db
+
+
+@pytest.fixture()
+def seeded_env(app_env):
+    seed_demo(app_env, reset=True)
+    return app_env
+
+
+def _start_app(timeout: float = 120.0):
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(str(APP_PATH), default_timeout=timeout)
+    at.run()
+    assert not at.exception, [e.value for e in at.exception]
+    return at
+
+
+def _open(at, page_key: str):
+    at.switch_page(SCREENS[page_key])
+    at.run()
+    assert not at.exception, [e.value for e in at.exception]
+    return at
+
+
+def _button_keys(at) -> set[str]:
+    return {str(b.key) for b in at.button if b.key is not None}
+
+
+def _click_label(at, text: str) -> None:
+    for button in at.button:
+        if text in str(button.label):
+            button.click()
+            return
+    raise AssertionError(f"Кнопка с текстом {text!r} не найдена")
+
+
+def test_all_pages_render_without_errors(seeded_env):
+    at = _start_app()
+    assert "profile_edit" in _button_keys(at)
+
+    _open(at, "program")
+    assert "program_regenerate" in _button_keys(at)
+    assert "program_to_workout" in _button_keys(at)
+
+    _open(at, "workout")
+    keys = _button_keys(at)
+    assert "wk_submit" in keys
+    assert any(key.startswith("add|") for key in keys)
+    slider_keys = {str(s.key) for s in at.slider}
+    assert {"wk_sleep", "wk_soreness", "wk_energy", "wk_stress"} <= slider_keys
+
+    _open(at, "nutrition")
+    assert any(key.startswith("swap|") for key in _button_keys(at))
+    assert "nutrition_change_goal" in _button_keys(at)
+
+    _open(at, "progress")
+    assert any("Сохранить вес" in str(b.label) for b in at.button)
+
+    _open(at, "chat")
+    assert "chat_suggest_0" in _button_keys(at)
+
+    _open(at, "onboarding")
+    assert "profile_edit" in _button_keys(at)
+
+
+def test_theme_switcher_toggles_design(seeded_env):
+    at = _start_app()
+    assert at.session_state["theme"] == "theme1"
+    at.sidebar.button(key="theme_btn_theme2").click().run()
+    assert not at.exception
+    assert at.session_state["theme"] == "theme2"
+    at.sidebar.button(key="theme_btn_theme1").click().run()
+    assert not at.exception
+    assert at.session_state["theme"] == "theme1"
+
+
+def test_onboarding_wizard_saves_profile_and_generates_plan(app_env):
+    at = _start_app()
+    assert "ob_next" in _button_keys(at)
+
+    at.text_input(key="ob_name").set_value("Тест")
+    at.number_input(key="ob_age").set_value(30)
+    at.button(key="ob_next").click().run()
+    assert not at.exception
+    assert at.session_state["ob_step"] == 1
+
+    at.multiselect(key="ob_equipment").set_value([])
+    at.button(key="ob_next").click().run()
+    assert not at.exception
+    assert at.session_state["ob_step"] == 1
+    at.button(key="ob_preset_gym").click().run()
+    assert not at.exception
+    assert at.session_state["ob_equipment"] == [
+        "barbell",
+        "dumbbell",
+        "machine",
+        "cable",
+        "bodyweight",
+        "kettlebell",
+        "bands",
+        "pullup_bar",
+        "bench",
+    ]
+    at.button(key="ob_next").click().run()
+    assert not at.exception
+    assert at.session_state["ob_step"] == 2
+
+    at.button(key="ob_next").click().run()
+    assert at.session_state["ob_step"] == 3
+    at.button(key="ob_next").click().run()
+    assert at.session_state["ob_step"] == 4
+
+    at.button(key="ob_next").click().run()
+    assert not at.exception
+    assert "Профиль сохранён" in [t.value for t in at.toast]
+    assert at.session_state["profile_complete"] is True
+    stored = SqliteStore(app_env).repo.get_profile("demo")
+    assert stored is not None and stored.name == "Тест" and stored.age == 30
+
+    # после сохранения онбординг сам открывает «Программу»; AppTest не запоминает
+    # серверный st.switch_page между запусками, поэтому переключаем страницу явно
+    at.switch_page(SCREENS["program"])
+    at.run()
+    assert not at.exception
+    assert "program_generate" in _button_keys(at)
+    at.button(key="program_generate").click().run()
+    assert not at.exception
+    options = at.session_state["plan_options"]
+    assert options is not None and len(options) == 3
+    choose_keys = sorted(key for key in _button_keys(at) if key.startswith("choose_"))
+    assert len(choose_keys) == 3
+    at.button(key=choose_keys[1]).click().run()
+    assert not at.exception
+    assert at.session_state["plan_options"] is None
+    assert "wk_submit" in _button_keys(at)
+
+
+def test_workout_validation_submit_and_adaptation(seeded_env):
+    store = SqliteStore(seeded_env)
+    at = _start_app()
+    _open(at, "workout")
+    assert at.expander  # упражнения и история отрисованы
+
+    at.number_input(key="w|barbell_back_squat|0|reps").set_value(0)
+    at.button(key="wk_submit").click().run()
+    assert not at.exception
+    assert "adapt_ok" not in _button_keys(at)
+    assert len(store.repo.list_workout_logs("demo")) == 9
+
+    at.number_input(key="w|barbell_back_squat|0|reps").set_value(8)
+    for selectbox in at.selectbox:
+        if str(selectbox.key).endswith("|rpe"):
+            selectbox.set_value("7.5")
+    at.slider(key="wk_sleep").set_value(4)
+    at.slider(key="wk_energy").set_value(4)
+    at.slider(key="wk_soreness").set_value(2)
+    at.button(key="wk_submit").click().run()
+    assert not at.exception
+    assert "adapt_ok" in _button_keys(at)
+    assert at.session_state["pending_adaptation"] is not None
+    assert len(store.repo.list_workout_logs("demo")) == 10
+
+    at.button(key="adapt_ok").click().run()
+    assert not at.exception
+    assert at.session_state["pending_adaptation"] is None
+    assert "wk_submit" in _button_keys(at)
+    assert any("История · 10" in str(tab.label) for tab in at.tabs)
+    plan = store.repo.get_plan(store.repo.get_active_plan_id("demo"))
+    assert plan is not None
+    day1 = next(d for d in plan.days if d.day_index == 1)
+    squat = next(e for e in day1.exercises if e.exercise_id == "barbell_back_squat")
+    assert squat.target_weight_kg == 75.0
+
+
+def test_nutrition_swap_and_goal_change(seeded_env):
+    store = SqliteStore(seeded_env)
+    at = _start_app()
+    _open(at, "nutrition")
+
+    before = store.repo.get_nutrition_plan("demo")
+    assert before is not None
+    swap_buttons = [b for b in at.button if str(b.key).startswith("swap|")]
+    assert swap_buttons
+    day_index, meal_index = (int(x) for x in str(swap_buttons[0].key).split("|")[1:3])
+    day_pos = next(i for i, d in enumerate(before.days) if d.day_index == day_index)
+    old_meal = before.days[day_pos].meals[meal_index].name
+    swap_buttons[0].click().run()
+    assert not at.exception
+    after = store.repo.get_nutrition_plan("demo")
+    assert after.days[day_pos].meals[meal_index].name != old_meal
+
+    at.selectbox(key="nutrition_goal_cut").set_value("maintain")
+    at.button(key="nutrition_change_goal").click().run()
+    assert not at.exception
+    profile = store.repo.get_profile("demo")
+    assert profile is not None and profile.goal == "maintain"
+    new_plan = store.repo.get_nutrition_plan("demo")
+    assert new_plan is not None and new_plan.goal == "maintain"
+    assert at.session_state["needs_replan"] is True
+
+
+def test_progress_add_body_weight(seeded_env):
+    store = SqliteStore(seeded_env)
+    at = _start_app()
+    _open(at, "progress")
+    before = store.repo.list_body_weights("demo")
+    assert len(before) == 4
+
+    at.number_input(key="bw_weight").set_value(70.1)
+    _click_label(at, "Сохранить вес")
+    at.run()
+    assert not at.exception
+    after = store.repo.list_body_weights("demo")
+    assert len(after) == 5
+    assert after[-1].weight_kg == 70.1
+
+
+def test_chat_suggestion_actions_and_retry(seeded_env):
+    store = SqliteStore(seeded_env)
+    at = _start_app()
+    _open(at, "chat")
+    assert len(store.repo.list_chat_messages("demo")) == 6
+
+    at.button(key="chat_suggest_0").click().run()
+    assert not at.exception
+    history = store.repo.list_chat_messages("demo")
+    assert len(history) == 8
+    assert history[-1]["role"] == "assistant"
+    assert "Приседания" in history[-1]["content"]
+    plan_id = store.repo.get_active_plan_id("demo")
+    plan = store.repo.get_plan(plan_id)
+    assert plan is not None
+    assert all(
+        pe.exercise_id != "barbell_back_squat"
+        for day in plan.days
+        for pe in day.exercises
+    )
+
+    at.chat_input[0].set_value("Какой у меня прогресс?").run()
+    assert not at.exception
+    history = store.repo.list_chat_messages("demo")
+    assert len(history) == 10
+    assert "Тренировок" in history[-1]["content"]
+
+    at.session_state["chat_failed"] = "тестовый сбой"
+    at.run()
+    assert not at.exception
+    assert "chat_retry" in _button_keys(at)
+    at.button(key="chat_retry").click().run()
+    assert not at.exception
+    assert at.session_state["chat_failed"] is None
+    assert len(store.repo.list_chat_messages("demo")) == 12
+
+
+def test_real_mode_error_has_mock_fallback(app_env, tmp_path, monkeypatch):
+    monkeypatch.setenv("USE_MOCKS", "0")
+    monkeypatch.setenv("INDEX_DIR", str(tmp_path / "missing_index"))
+    at = _start_app()
+    assert "fallback_mock" in _button_keys(at)
+    at.button(key="fallback_mock").click().run()
+    assert not at.exception
+    assert at.session_state["force_mocks"] is True
+    assert "ob_next" in _button_keys(at)
