@@ -24,7 +24,7 @@ def test_build_index_idempotent(tmp_path):
     from conftest import FakeEmbedder
 
     root = Path(__file__).resolve().parents[1]
-    out = tmp_path / "idx"
+    out = tmp_path / "индекс"
     m1 = build_index(
         root / "data/seed/exercises.json", root / "data/seed/kb", out,
         embedder=FakeEmbedder(), verbose=False,

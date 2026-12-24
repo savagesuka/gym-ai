@@ -60,7 +60,8 @@ class Retriever:
 
         import faiss
 
-        self.faiss_index = faiss.read_index(str(self.index_dir / "index.faiss"))
+        with (self.index_dir / "index.faiss").open("rb") as stream:
+            self.faiss_index = faiss.read_index(faiss.PyCallbackIOReader(stream.read))
         self._bm25 = None
         self._bm25_docs: list[dict[str, Any]] = self.docs
         self._reranker = None

@@ -87,7 +87,9 @@ def build_index(
     faiss_index.add(vectors)
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    faiss.write_index(faiss_index, str(index_path))
+    # Python handles Unicode paths on Windows where FAISS uses narrow filenames.
+    with index_path.open("wb") as stream:
+        faiss.write_index(faiss_index, faiss.PyCallbackIOWriter(stream.write))
 
     with meta_path.open("w", encoding="utf-8") as fh:
         for doc in docs:
