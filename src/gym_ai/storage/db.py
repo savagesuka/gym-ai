@@ -17,6 +17,8 @@ from ..data_access import repo_root
 DEFAULT_DB_PATH = "data/app.db"
 
 SCHEMA = """
+CREATE TABLE IF NOT EXISTS accounts (user_id TEXT PRIMARY KEY);
+
 CREATE TABLE IF NOT EXISTS profiles (
     user_id TEXT PRIMARY KEY,
     data TEXT NOT NULL,

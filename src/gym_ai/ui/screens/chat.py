@@ -7,7 +7,6 @@ from typing import Any
 
 import streamlit as st
 
-from gym_ai.schemas import AgentReply
 from gym_ai.ui import components as C
 from gym_ai.ui import labels as L
 from gym_ai.ui import state as S
@@ -109,17 +108,6 @@ def _autoscroll() -> None:
         pass
 
 
-def _last_reply_payload(reply: AgentReply, user_message: str) -> dict[str, Any]:
-    return {
-        "user_message": user_message,
-        "text": reply.text,
-        "intent": reply.intent,
-        "actions": reply.actions,
-        "citations": [doc.model_dump() for doc in reply.citations],
-        "updated_entities": reply.updated_entities,
-    }
-
-
 def render() -> None:
     S.init_session()
     profile = S.guard_profile(icon="💬")
@@ -161,6 +149,14 @@ def render() -> None:
                     st.rerun()
 
     history = services.get_chat_history(user_id)
+    if (history or failed) and not pending:
+        with st.popover("Удалить чат"):
+            st.write("Удалить всю переписку этого аккаунта? Отменить удаление нельзя.")
+            if st.button("Да, удалить", key="chat_delete", type="primary"):
+                services.clear_chat(user_id)
+                for key in ("chat_pending", "chat_failed", "chat_failed_error", "chat_updates", "chat_limit"):
+                    st.session_state.pop(key, None)
+                st.rerun()
     limit = int(st.session_state.get("chat_limit", 50) or 50)
     if len(history) > limit:
         hidden = len(history) - limit
@@ -169,25 +165,19 @@ def render() -> None:
             st.rerun()
     visible = history[-limit:] if limit > 0 else history
 
-    last_reply = st.session_state.get("chat_last_reply") or {}
-    last_assistant_idx: int | None = None
-    for idx, message in enumerate(visible):
-        if message.get("role") == "assistant":
-            last_assistant_idx = idx
-
     if not visible and not pending and not failed:
         with st.chat_message("assistant", avatar="🤖"):
             st.markdown(WELCOME_TEXT)
 
-    for idx, message in enumerate(visible):
+    for message in visible:
         role = str(message.get("role") or "assistant")
         with st.chat_message(role, avatar="🤖" if role == "assistant" else "👤"):
             st.markdown(str(message.get("content") or ""))
             actions = message.get("actions") or []
             if role == "assistant" and actions:
                 C.render(_actions_html(actions))
-            if role == "assistant" and idx == last_assistant_idx and last_reply.get("citations"):
-                C.render(_citations_html(last_reply["citations"]))
+            if role == "assistant" and message.get("citations"):
+                C.render(_citations_html(message["citations"]))
 
     if failed:
         with st.chat_message("user", avatar="👤"):
@@ -225,7 +215,6 @@ def render() -> None:
                     st.session_state["chat_failed_error"] = str(exc)
                     st.session_state["chat_pending"] = None
                     st.rerun()
-                st.session_state["chat_last_reply"] = _last_reply_payload(reply, pending)
                 st.session_state["chat_pending"] = None
                 st.session_state["chat_failed"] = None
                 st.session_state["chat_failed_error"] = None

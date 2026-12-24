@@ -283,9 +283,13 @@ class GymServices:
                 "content": reply.text,
                 "intent": reply.intent,
                 "actions": reply.actions,
+                "citations": [doc.model_dump(mode="json") for doc in reply.citations],
             }
         )
         return reply
+
+    def clear_chat(self, user_id: str) -> None:
+        self.store.chat_history[user_id] = []
 
     def get_chat_history(self, user_id: str) -> list[dict[str, Any]]:
         return [dict(x) for x in self.store.chat_history.get(user_id, [])]

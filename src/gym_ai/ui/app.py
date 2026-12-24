@@ -53,6 +53,26 @@ def _render_service_error(exc: Exception) -> None:
 
 
 def _render_sidebar(services: object, theme_key: str) -> None:
+    repo = services.store.repo
+    current = S.current_user_id()
+    accounts = sorted({S.USER_ID, current, *repo.list_accounts()}, key=str.casefold)
+    selected = st.selectbox("Аккаунт", accounts, index=accounts.index(current), key="account_picker")
+    if selected and selected != current:
+        S.switch_account(selected)
+        st.rerun()
+    with st.expander("Создать аккаунт"):
+        st.caption("Локальные аккаунты без пароля доступны всем пользователям приложения.")
+        with st.form("create_account"):
+            name = st.text_input("Логин", max_chars=32, key="account_name")
+            if st.form_submit_button("Создать", key="account_create"):
+                try:
+                    account = repo.create_account(name)
+                except ValueError as exc:
+                    st.error(str(exc))
+                else:
+                    S.switch_account(account)
+                    S.go("onboarding")
+
     st.html('<div class="ga-side-label" style="margin-top:4px">Темы</div>')
     for key in THEME_ORDER:
         option = get_theme(key)
