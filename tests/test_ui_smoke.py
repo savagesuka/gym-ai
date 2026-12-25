@@ -296,3 +296,28 @@ def test_real_mode_error_has_mock_fallback(app_env, tmp_path, monkeypatch):
     assert not at.exception
     assert at.session_state["force_mocks"] is True
     assert "ob_next" in _button_keys(at)
+
+
+def test_account_switch_and_chat_delete(seeded_env):
+    store = SqliteStore(seeded_env)
+    at = _start_app()
+    at.text_input(key="account_name").input("Лена")
+    at.button(key="account_create").click().run()
+    assert not at.exception
+    assert at.session_state["user_id"] == "Лена"
+    assert not at.session_state["profile_complete"]
+    assert "Лена" in SqliteStore(seeded_env).repo.list_accounts()
+    with pytest.raises(ValueError):
+        store.repo.create_account(" лЕНА ")
+    store.chat_history["Лена"] = [{"role": "user", "content": "Привет"}]
+    at.session_state["chat_failed"] = "черновик"
+    at.selectbox(key="account_picker").select("demo").run()
+    assert at.session_state["user_id"] == "demo"
+    assert not at.session_state["chat_failed"]
+    _open(at, "chat")
+    assert store.chat_history.get("demo")
+    at.button(key="chat_delete").click().run()
+    assert not at.exception
+    assert not store.chat_history.get("demo")
+    assert store.chat_history.get("Лена")[0]["content"] == "Привет"
+    assert store.profiles.get("demo")

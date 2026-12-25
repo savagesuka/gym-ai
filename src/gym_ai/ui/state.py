@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+from copy import deepcopy
 from typing import Any, Iterable
 
 import streamlit as st
@@ -21,7 +22,6 @@ SESSION_DEFAULTS: dict[str, Any] = {
     "active_plan_id": None,
     "pending_adaptation": None,
     "chat_pending": None,
-    "chat_last_reply": None,
     "chat_failed": None,
     "chat_limit": 50,
     "plan_options": None,
@@ -57,9 +57,17 @@ def get_services() -> GymServices:
 
 def init_session() -> None:
     for key, value in SESSION_DEFAULTS.items():
-        st.session_state.setdefault(key, value)
+        st.session_state.setdefault(key, deepcopy(value))
     if not st.session_state.get("user_id"):
         st.session_state["user_id"] = USER_ID
+
+
+def switch_account(user_id: str) -> None:
+    for key in list(st.session_state):
+        if key not in {"theme", "force_mocks"}:
+            del st.session_state[key]
+    st.session_state["user_id"] = user_id
+    init_session()
 
 
 def current_user_id() -> str:

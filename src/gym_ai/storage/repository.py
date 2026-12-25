@@ -23,6 +23,7 @@ from ..schemas import (
 from .db import connect, default_db_path, init_db
 
 _USER_TABLES = (
+    "accounts",
     "profiles",
     "plans",
     "plan_options",
@@ -56,6 +57,27 @@ class Repository:
             conn.close()
 
     # --- профили --------------------------------------------------------
+    @staticmethod
+    def _account_ids(conn: Any) -> list[str]:
+        rows = conn.execute("SELECT user_id FROM accounts UNION SELECT user_id FROM profiles")
+        return [row[0] for row in rows]
+
+    def list_accounts(self) -> list[str]:
+        with self._tx() as conn:
+            return self._account_ids(conn)
+
+    def create_account(self, name: str) -> str:
+        user_id = name.strip()
+        if not 1 <= len(user_id) <= 32 or not all(c.isalnum() or c in "_-" for c in user_id):
+            raise ValueError("Введите от 1 до 32 символов — буквы, цифры, дефис или подчёркивание.")
+        with self._tx() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            existing = {"demo", *self._account_ids(conn)}
+            if user_id.casefold() in {key.casefold() for key in existing}:
+                raise ValueError("Такой аккаунт уже существует.")
+            conn.execute("INSERT INTO accounts(user_id) VALUES (?)", (user_id,))
+        return user_id
+
     def save_profile(self, profile: UserProfile) -> None:
         with self._tx() as conn:
             conn.execute(
