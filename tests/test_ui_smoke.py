@@ -145,7 +145,7 @@ def test_onboarding_wizard_saves_profile_and_generates_plan(app_env):
     at.button(key="ob_next").click().run()
     assert at.session_state["ob_step"] == 4
 
-    at.button(key="ob_next").click().run()
+    at.button(key="ob_save").click().run()
     assert not at.exception
     assert "Профиль сохранён" in [t.value for t in at.toast]
     assert at.session_state["profile_complete"] is True
@@ -321,3 +321,76 @@ def test_account_switch_and_chat_delete(seeded_env):
     assert not store.chat_history.get("demo")
     assert store.chat_history.get("Лена")[0]["content"] == "Привет"
     assert store.profiles.get("demo")
+
+
+def test_full_profile_survives_new_session(app_env):
+    at = _start_app()
+    at.text_input(key="account_name").set_value("tester")
+    at.button(key="account_create").click().run()
+    assert at.session_state["user_id"] == "tester"
+
+    def advance():
+        step = at.session_state["ob_step"]
+        at.button(key="ob_save" if step == 4 else "ob_next").click().run()
+        assert not at.exception
+        if step == 4:
+            assert "Профиль сохранён" in [t.value for t in at.toast]
+        else:
+            assert at.session_state["ob_step"] == step + 1
+
+    at.text_input(key="ob_name").set_value("Иван")
+    at.radio(key="ob_sex").set_value("male")
+    at.number_input(key="ob_age").set_value(34)
+    at.number_input(key="ob_height_cm").set_value(181.0)
+    at.number_input(key="ob_weight_kg").set_value(78.5)
+    advance()
+    at.radio(key="ob_goal").set_value("bulk").run()
+    at.selectbox(key="ob_experience").set_value("advanced")
+    at.slider(key="ob_days_per_week").set_value(4)
+    at.radio(key="ob_training_place").set_value("home")
+    at.multiselect(key="ob_equipment").set_value(["bands", "bodyweight"])
+    advance()
+    at.multiselect(key="ob_injuries").set_value(["боль в колене"]).run()
+    at.text_input(key="ob_injuries_custom").set_value("стопа")
+    at.text_area(key="ob_medical_notes").set_value("заметка 1\nзаметка 2")
+    at.slider(key="ob_sleep_hours").set_value(8.5)
+    at.number_input(key="ob_steps_per_day").set_value(9500)
+    at.selectbox(key="ob_activity_level").set_value("moderate")
+    advance()
+    at.multiselect(key="ob_dietary").set_value(["vegetarian", "lactose_free"]).run()
+    at.text_input(key="ob_disliked_products").set_value("лук, рис")
+    advance()
+    at.button(key="ob_back").click().run()
+    assert at.multiselect(key="ob_dietary").value == ["vegetarian", "lactose_free"]
+    advance()
+    advance()
+
+    expected = {
+        "user_id": "tester", "name": "Иван", "sex": "male", "age": 34,
+        "height_cm": 181.0, "weight_kg": 78.5, "goal": "bulk", "experience": "advanced",
+        "days_per_week": 4, "training_place": "home", "equipment": ["bands", "bodyweight"],
+        "injuries": ["боль в колене", "стопа"], "medical_notes": ["заметка 1", "заметка 2"],
+        "sleep_hours": 8.5, "steps_per_day": 9500, "activity_level": "moderate",
+        "dietary": ["vegetarian", "lactose_free"], "disliked_products": ["лук", "рис"],
+    }
+    stored = SqliteStore(app_env).repo.get_profile("tester")
+    assert stored is not None
+    assert stored.model_dump(exclude={"updated_at"}) == expected
+
+    at = _start_app()
+    at.selectbox(key="account_picker").select("tester").run()
+    at.button(key="profile_edit").click().run()
+    assert at.text_input(key="ob_name").value == "Иван"
+    at.text_input(key="ob_name").set_value("Ваня")
+    advance()
+    assert at.multiselect(key="ob_equipment").value == expected["equipment"]
+    advance()
+    assert at.multiselect(key="ob_injuries").value == expected["injuries"]
+    advance()
+    assert at.multiselect(key="ob_dietary").value == expected["dietary"]
+    assert at.text_input(key="ob_disliked_products").value == "лук, рис"
+    advance()
+    advance()
+    edited = SqliteStore(app_env).repo.get_profile("tester")
+    assert edited is not None
+    assert edited.model_dump(exclude={"updated_at"}) == {**expected, "name": "Ваня"}

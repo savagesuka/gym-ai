@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from copy import deepcopy
 from datetime import datetime, timezone
 from typing import Any
 
@@ -14,6 +15,13 @@ from gym_ai.ui import labels as L
 from gym_ai.ui import state as S
 
 STEP_TITLES = ("О себе", "Цель и зал", "Здоровье и быт", "Питание", "Проверка")
+STEP_FIELDS = (
+    ("ob_name", "ob_sex", "ob_age", "ob_height_cm", "ob_weight_kg"),
+    ("ob_goal", "ob_experience", "ob_days_per_week", "ob_training_place", "ob_equipment"),
+    ("ob_injuries", "ob_injuries_custom", "ob_medical_notes", "ob_sleep_hours", "ob_steps_per_day", "ob_activity_level"),
+    ("ob_dietary", "ob_disliked_products"),
+    (),  # Проверка
+)
 INJURY_OPTIONS = [
     "боль в колене",
     "боль в пояснице",
@@ -84,24 +92,28 @@ def _reset_wizard_state() -> None:
 def _init_wizard_defaults(profile: UserProfile | None = None) -> None:
     draft = _copy_defaults() if profile is None else _profile_draft(profile)
     st.session_state["ob_draft"] = draft
-    for key, value in draft.items():
-        st.session_state[key] = list(value) if isinstance(value, list) else value
 
 
-def _snapshot_widgets() -> dict[str, Any]:
-    snapshot: dict[str, Any] = {}
-    for key, default in WIZARD_DEFAULTS.items():
-        value = st.session_state.get(key, default)
-        snapshot[key] = list(value) if isinstance(value, list) else value
-    return snapshot
-
-
-def _apply_draft_values(draft: dict[str, Any]) -> None:
-    """Восстанавливает значения шагов, которые Streamlit очистил как неотрисованные."""
-    for key, default in WIZARD_DEFAULTS.items():
+def _restore_step(step: int, draft: dict[str, Any]) -> None:
+    for key in STEP_FIELDS[step]:
         if key not in st.session_state:
-            value = draft.get(key, default)
-            st.session_state[key] = list(value) if isinstance(value, list) else value
+            st.session_state[key] = deepcopy(draft[key])
+
+
+def _change_step(target: int) -> None:
+    draft = st.session_state.get("ob_draft")
+    if draft is None:  # После сохранения или отмены форма уже закрыта.
+        return
+    step = st.session_state["ob_step"]
+    # Streamlit удаляет виджеты скрытых шагов. Их ответы остаются в черновике.
+    for key in STEP_FIELDS[step]:
+        draft[key] = deepcopy(st.session_state[key])
+    if target > step:
+        errors = validate_step(step)
+        if errors:
+            st.session_state["ob_errors"] = errors
+            return
+    st.session_state["ob_step"] = target
 
 
 def _apply_equipment_preset_cb(place: str) -> None:
@@ -114,31 +126,32 @@ def _split_list(raw: str) -> list[str]:
 
 
 def read_form() -> dict[str, Any]:
-    injuries = list(st.session_state.get("ob_injuries", []))
-    for item in _split_list(st.session_state.get("ob_injuries_custom", "")):
+    draft = st.session_state["ob_draft"]
+    injuries = list(draft["ob_injuries"])
+    for item in _split_list(draft["ob_injuries_custom"]):
         if item not in injuries:
             injuries.append(item)
-    notes = [part.strip() for part in re.split(r"[\n;]+", st.session_state.get("ob_medical_notes", "")) if part.strip()]
-    dietary = list(st.session_state.get("ob_dietary", []))
-    disliked = _split_list(st.session_state.get("ob_disliked_products", ""))
+    notes = [part.strip() for part in re.split(r"[\n;]+", draft["ob_medical_notes"]) if part.strip()]
+    dietary = list(draft["ob_dietary"])
+    disliked = _split_list(draft["ob_disliked_products"])
     return {
-        "name": str(st.session_state.get("ob_name", "")).strip(),
-        "sex": st.session_state.get("ob_sex", "female"),
-        "age": int(st.session_state.get("ob_age", 28)),
-        "height_cm": float(st.session_state.get("ob_height_cm", 168.0)),
-        "weight_kg": float(st.session_state.get("ob_weight_kg", 65.0)),
-        "goal": st.session_state.get("ob_goal", "cut"),
-        "experience": st.session_state.get("ob_experience", "beginner"),
-        "days_per_week": int(st.session_state.get("ob_days_per_week", 3)),
-        "training_place": st.session_state.get("ob_training_place", "gym"),
-        "equipment": list(st.session_state.get("ob_equipment", [])),
+        "name": str(draft["ob_name"]).strip(),
+        "sex": draft["ob_sex"],
+        "age": int(draft["ob_age"]),
+        "height_cm": float(draft["ob_height_cm"]),
+        "weight_kg": float(draft["ob_weight_kg"]),
+        "goal": draft["ob_goal"],
+        "experience": draft["ob_experience"],
+        "days_per_week": int(draft["ob_days_per_week"]),
+        "training_place": draft["ob_training_place"],
+        "equipment": list(draft["ob_equipment"]),
         "injuries": injuries,
         "medical_notes": notes,
         "dietary": dietary,
         "disliked_products": disliked,
-        "sleep_hours": float(st.session_state.get("ob_sleep_hours", 7.0)),
-        "steps_per_day": int(st.session_state.get("ob_steps_per_day", 6000)),
-        "activity_level": st.session_state.get("ob_activity_level", "light"),
+        "sleep_hours": float(draft["ob_sleep_hours"]),
+        "steps_per_day": int(draft["ob_steps_per_day"]),
+        "activity_level": draft["ob_activity_level"],
     }
 
 
@@ -504,7 +517,7 @@ def _render_wizard(existing_profile: UserProfile | None) -> None:
     if not isinstance(draft, dict):
         _init_wizard_defaults(existing_profile if st.session_state.get("ob_editing") else None)
         draft = st.session_state["ob_draft"]
-    _apply_draft_values(draft)
+    _restore_step(step, draft)
 
     if st.session_state.get("ob_editing") and existing_profile is not None:
         C.hero(
@@ -534,10 +547,8 @@ def _render_wizard(existing_profile: UserProfile | None) -> None:
     st.markdown("")
     nav_cols = st.columns([1, 1, 1, 1.4])
     with nav_cols[0]:
-        if step > 0 and st.button("← Назад", key="ob_back"):
-            st.session_state["ob_draft"] = _snapshot_widgets()
-            st.session_state["ob_step"] = step - 1
-            st.rerun()
+        if step > 0:
+            st.button("← Назад", key="ob_back", on_click=_change_step, args=(step - 1,))
     with nav_cols[1]:
         if st.session_state.get("ob_editing"):
             if st.button("Отмена", key="ob_cancel"):
@@ -548,17 +559,12 @@ def _render_wizard(existing_profile: UserProfile | None) -> None:
                 _reset_wizard_state()
                 st.rerun()
     with nav_cols[3]:
-        is_last = step == len(STEP_TITLES) - 1
-        label = "💾 Сохранить профиль" if is_last else "Далее →"
-        if st.button(label, type="primary", key="ob_next", use_container_width=True):
-            step_errors = validate_step(step)
-            if step_errors:
-                st.session_state["ob_errors"] = step_errors
-                st.rerun()
-            if not is_last:
-                st.session_state["ob_draft"] = _snapshot_widgets()
-                st.session_state["ob_step"] = step + 1
-                st.rerun()
+        if step < len(STEP_TITLES) - 1:
+            st.button(
+                "Далее →", type="primary", key="ob_next", use_container_width=True,
+                on_click=_change_step, args=(step + 1,),
+            )
+        elif st.button("💾 Сохранить профиль", type="primary", key="ob_save", use_container_width=True):
             profile = build_profile()
             services = S.get_services()
             old_profile = services.get_profile(profile.user_id)
